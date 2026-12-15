@@ -27,3 +27,9 @@ The cases, questions, and rubric are draft teaching materials. Have ICU educator
 ## Course evaluation and student feedback
 
 Open `course-evaluation.html` from the home page to evaluate a course or send a complaint. The module includes a management dashboard, aggregate CSV export, an admin-only inbox, and course management. It uses Supabase Auth and Row Level Security; run `course-evaluation.sql` after the base `supabase-schema.sql` and follow `COURSE-EVALUATION-SETUP.md` before use. Anonymous submissions omit the user ID and email from the response row; platform authentication logs may still contain technical records. Dashboard and CSV suppress groups with fewer than five submissions and exclude free-text responses and contact details.
+
+## เงื่อนไขการใช้ซอร์สโค้ด NurseNote
+
+สงวนสิทธิ์ในโค้ดและเนื้อหาที่เจ้าของโครงการ NurseNote สร้างขึ้น การคัดลอก ดัดแปลง เผยแพร่ หรือนำไปพัฒนาต่อต้องได้รับอนุญาตเป็นลายลักษณ์อักษรจากเจ้าของสิทธิ์ ส่วนประกอบของบุคคลภายนอกอยู่ภายใต้เงื่อนไขของเจ้าของแต่ละรายการ
+
+ติดตั้ง `feedback-usage.sql` หลัง `course-evaluation.sql` เพื่อจำกัดโดเมนอีเมลของโครงการ Supabase และเปิดรายงานการเข้าสู่ระบบในแดชบอร์ดผู้ดูแล สถิตินับการยืนยันตัวตนสำเร็จแยกตามอีเมลและวันตามเวลาไทย รายงานแสดง 30 วันล่าสุดและไม่เชื่อมกับรายการร้องเรียน
