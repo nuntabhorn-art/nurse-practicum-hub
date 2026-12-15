@@ -22,3 +22,8 @@ The cases, questions, and rubric are draft teaching materials. Have ICU educator
 กรณีและข้อสอบ ICU อยู่ต้นไฟล์ `icu-cases.js` ในตัวแปร `cases` แต่ละกรณีมี `scenario` (สถานการณ์), `task` (งานวิเคราะห์), `pre` และ `post` (ข้อสอบก่อน/หลัง), และ `feedback` (ประเด็นเฉลยหลังทำ post-test) คำถามหนึ่งข้อเขียนเป็น `{q:"โจทย์", a:["ตัวเลือกแรก","ตัวเลือกที่สอง","ตัวเลือกที่สาม"], key:1}` โดย `key` นับจากศูนย์: 0=ตัวเลือกแรก, 1=ตัวเลือกที่สอง, 2=ตัวเลือกที่สาม หลังแก้ไฟล์ ให้ commit และ push ไป `main` เพื่อให้ Vercel สร้าง deployment ใหม่ ขณะนี้ยังไม่มีหน้าจอเพิ่ม/แก้ข้อสอบ ICU ในเว็บ และ `feedback` เป็นคำอธิบายรวมของกรณี ไม่ใช่เฉลยรายข้อ
 
 หน้า `exam.html` เป็น **คลังข้อสอบ 8 วิชาแยกจาก ICU Cases** บัญชีอาจารย์มีปุ่ม “เพิ่มข้อสอบ” ให้กรอกโจทย์ ตัวเลือก A–D เฉลย เหตุผล และอ้างอิง แต่ข้อที่เพิ่มผ่านหน้านี้เก็บในเบราว์เซอร์เครื่องนั้น (`localStorage`) จึงไม่กระจายไปยังนักศึกษาหรืออุปกรณ์อื่นโดยอัตโนมัติ ข้อสอบเริ่มต้นที่ทุกคนเห็นอยู่ใน `exam_questions_data.js`
+
+
+## Course evaluation and student feedback
+
+Open `course-evaluation.html` from the home page to evaluate a course or send a complaint. The module includes a management dashboard, aggregate CSV export, an admin-only inbox, and course management. It uses Supabase Auth and Row Level Security; run `course-evaluation.sql` after the base `supabase-schema.sql` and follow `COURSE-EVALUATION-SETUP.md` before use. Anonymous submissions omit the user ID and email from the response row; platform authentication logs may still contain technical records. Dashboard and CSV suppress groups with fewer than five submissions and exclude free-text responses and contact details.
