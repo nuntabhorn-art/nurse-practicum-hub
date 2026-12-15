@@ -139,7 +139,7 @@
         <h3 class="font-bold mt-7 mb-3">คะแนนเฉลี่ยรายด้าน (1–5)</h3>
         <div id="dimensionSummary" class="grid sm:grid-cols-2 gap-3"></div>
         <h3 class="font-bold mt-7 mb-3">ภาพรวมรายวิชาและชั้นปี</h3>
-        <div class="overflow-x-auto"><table class="w-full text-sm border-collapse"><thead><tr class="text-left bg-slate-50"><th class="p-2 border">รายวิชา/ชั้นปี/ภาคเรียน</th><th class="p-2 border">จำนวนผู้ประเมิน</th><th class="p-2 border">คะแนนเฉลี่ย</th><th class="p-2 border">ข้อร้องเรียน</th></tr></thead><tbody id="groupSummary"></tbody></table></div>
+        <div class="overflow-x-auto"><table class="w-full text-sm border-collapse"><thead><tr class="text-left bg-slate-50"><th class="p-2 border">รายวิชา/ชั้นปี/ภาคเรียน</th><th class="p-2 border">จำนวนรายการ</th><th class="p-2 border">คะแนนเฉลี่ย</th><th class="p-2 border">ข้อร้องเรียน</th></tr></thead><tbody id="groupSummary"></tbody></table></div>
         <h3 class="font-bold mt-7 mb-3">ประเภทข้อร้องเรียน (ข้อมูลรวม)</h3>
         <div id="complaintSummary" class="space-y-2"></div>
         <p class="text-xs text-slate-500 mt-5">การดาวน์โหลดมีเฉพาะข้อมูลรวม คะแนน และจำนวนตามประเภท/สถานะ ไม่มีชื่อ อีเมล รหัสนักศึกษา หรือข้อความอิสระ</p>
@@ -358,8 +358,8 @@
     ].map(([k,v])=>`<div class="rounded-2xl border border-slate-200 p-4"><div class="text-xs text-slate-500">${k}</div><div class="text-2xl font-extrabold mt-1">${v}</div></div>`).join("");
     $("dimensionSummary").innerHTML=ratingItems.map(([key,label])=>{
       const scores=evals.map(r=>Number(r.ratings?.[key])).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);
-      const suppressed=scores.length<5,avg=suppressed?null:scores.reduce((a,b)=>a+b,0)/scores.length;
-      return `<div class="rounded-xl border border-slate-200 p-3"><div class="flex justify-between gap-2 text-sm"><span>${escapeHtml(label)}</span><strong>${suppressed?"ซ่อน":avg.toFixed(2)+" / 5"}</strong></div><div class="h-2 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-full bg-blue-600" style="width:${avg?avg*20:0}%"></div></div><div class="text-xs text-slate-500 mt-1">จำนวนผู้ตอบ: ${countLabel(scores.length)}</div></div>`;
+      const suppressed=evals.length<5,avg=suppressed?null:scores.reduce((a,b)=>a+b,0)/scores.length;
+      return `<div class="rounded-xl border border-slate-200 p-3"><div class="flex justify-between gap-2 text-sm"><span>${escapeHtml(label)}</span><strong>${suppressed?"ซ่อน":avg.toFixed(2)+" / 5"}</strong></div><div class="h-2 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-full bg-blue-600" style="width:${avg?avg*20:0}%"></div></div><div class="text-xs text-slate-500 mt-1">จำนวนรายการ: ${countLabel(evals.length)}</div></div>`;
     }).join("");
     const groups=new Map();
     rows.forEach(r=>{
@@ -375,22 +375,41 @@
     const byCategory=new Map(); complaints.forEach(r=>byCategory.set(r.incident_category,(byCategory.get(r.incident_category)||0)+1));
     $("complaintSummary").innerHTML=[...byCategory.entries()].sort((a,b)=>b[1]-a[1]).map(([cat,n])=>`<div class="flex justify-between rounded-xl border p-3 text-sm"><span>${escapeHtml(cat||"ไม่ระบุ")}</span><strong>${countLabel(n)}</strong></div>`).join("")||'<p class="text-sm text-slate-500">ยังไม่มีข้อร้องเรียนในตัวกรองนี้</p>';
   }
+
   function downloadDashboard() {
-    const rows=selectedDashboardRows(),evals=rows.filter(r=>r.response_type==="evaluation"),complaints=rows.filter(r=>r.response_type==="complaint");
-    const courseName=$("dashCourse").selectedOptions[0]?.textContent||"ทุกรายวิชา",term=$("dashTerm").value||"ทุกภาคเรียน";
-    const csv=[["ประเภท","รายวิชา","ภาคเรียน","หัวข้อ","ค่าเฉลี่ย/จำนวน","จำนวนผู้ตอบ"]];
-    for(const [key,label] of ratingItems) {
-      const vals=evals.map(r=>Number(r.ratings?.[key])).filter(n=>n>=1&&n<=5);
-      csv.push(["คะแนนเฉลี่ย",courseName,term,label,vals.length>=5?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2):"ซ่อน (<5)",vals.length>=5?vals.length:"ซ่อน (<5)"]);
-    }
-    const categories=new Map(); complaints.forEach(r=>categories.set(r.incident_category,(categories.get(r.incident_category)||0)+1));
-    for(const [category,n] of categories) csv.push(["ข้อร้องเรียนตามประเภท",courseName,term,category,n>=5?n:"ซ่อน (<5)",n>=5?n:"ซ่อน (<5)"]);
-    for(const [status,label] of [["new","รับเรื่องใหม่"],["reviewing","กำลังพิจารณา"],["resolved","ดำเนินการแล้ว"]]) {
-      const n=complaints.filter(r=>r.status===status).length;
-      csv.push(["สถานะเรื่อง",courseName,term,label,n>=5?n:"ซ่อน (<5)",n>=5?n:"ซ่อน (<5)"]);
+    const rows=selectedDashboardRows(), coursesById=Object.fromEntries(courses.map(c=>[c.id,c]));
+    const groups=new Map();
+    rows.forEach(r=>{
+      const key=[r.course_id,r.year_level,r.term].join("|");
+      if(!groups.has(key)) groups.set(key,{course_id:r.course_id,year_level:r.year_level,term:r.term,evaluations:[],complaints:[]});
+      groups.get(key)[r.response_type==="evaluation"?"evaluations":"complaints"].push(r);
+    });
+    const csv=[["ประเภท","รายวิชา","หลักสูตร","ชั้นปี","ภาคเรียน","หัวข้อ","ค่าเฉลี่ย/จำนวน","จำนวนรายการ"]];
+    for(const g of groups.values()) {
+      const course=coursesById[g.course_id]||{}, courseTitle=course.title||"รายวิชา", program=course.program||"";
+      const evalCount=g.evaluations.length;
+      for(const [key,label] of ratingItems) {
+        const vals=g.evaluations.map(r=>Number(r.ratings?.[key])).filter(n=>n>=1&&n<=5);
+        csv.push(["คะแนนเฉลี่ย",courseTitle,program,g.year_level,g.term,label,
+          evalCount>=5&&vals.length?(vals.reduce((x,y)=>x+y,0)/vals.length).toFixed(2):"ซ่อน (<5)",
+          evalCount>=5?evalCount:"ซ่อน (<5)"]);
+      }
+      if(g.complaints.length>=5) csv.push(["ข้อร้องเรียนรวม",courseTitle,program,g.year_level,g.term,"ข้อร้องเรียน/แจ้งเหตุ",g.complaints.length,g.complaints.length]);
+      else csv.push(["ข้อร้องเรียนรวม",courseTitle,program,g.year_level,g.term,"ข้อร้องเรียน/แจ้งเหตุ","ซ่อน (<5)","ซ่อน (<5)"]);
+      const categories=new Map();g.complaints.forEach(r=>categories.set(r.incident_category,(categories.get(r.incident_category)||0)+1));
+      const hiddenCategories=[];
+      for(const [category,n] of categories) {
+        if(n>=5) csv.push(["ประเภทข้อร้องเรียน",courseTitle,program,g.year_level,g.term,category,n,n]);
+        else hiddenCategories.push(category);
+      }
+      if(hiddenCategories.length) csv.push(["ประเภทข้อร้องเรียน",courseTitle,program,g.year_level,g.term,"หมวดหมู่ที่ซ่อน (แต่ละหมวดมีน้อยกว่า 5)","ซ่อน","ซ่อน"]);
+      for(const [status,label] of [["new","รับเรื่องใหม่"],["reviewing","กำลังพิจารณา"],["resolved","ดำเนินการแล้ว"]]) {
+        const n=g.complaints.filter(r=>r.status===status).length;
+        if(n) csv.push(["สถานะเรื่อง",courseTitle,program,g.year_level,g.term,label,n>=5?n:"ซ่อน (<5)",n>=5?n:"ซ่อน (<5)"]);
+      }
     }
     const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';
-    const blob=new Blob(["\uFEFF"+csv.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+    const blob=new Blob(["\\uFEFF"+csv.map(row=>row.map(quote).join(",")).join("\\r\\n")],{type:"text/csv;charset=utf-8"});
     const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="สรุปผลประเมินรายวิชา_"+new Date().toISOString().slice(0,10)+".csv";link.click();URL.revokeObjectURL(link.href);
   }
 
