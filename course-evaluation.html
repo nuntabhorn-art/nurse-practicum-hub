@@ -413,7 +413,7 @@
       }
     }
     const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';
-    const blob=new Blob(["\\uFEFF"+csv.map(row=>row.map(quote).join(",")).join("\\r\\n")],{type:"text/csv;charset=utf-8"});
+    const blob=new Blob(["\uFEFF"+csv.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
     const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="สรุปผลประเมินรายวิชา_"+new Date().toISOString().slice(0,10)+".csv";link.click();URL.revokeObjectURL(link.href);
   }
 
