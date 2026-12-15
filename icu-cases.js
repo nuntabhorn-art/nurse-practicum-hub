@@ -659,7 +659,7 @@ function renderHome() {
         <div class="flex flex-wrap gap-2 pt-0.5 text-[11px] font-bold text-cyan-800">
           <span class="px-2.5 py-1 rounded-full bg-cyan-100">🎯 CLO 1: Clinical Judgment</span>
           <span class="px-2.5 py-1 rounded-full bg-teal-100">⏱️ Time Pressure Simulation</span>
-          <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">🔬 Research & PSF Evidence</span>
+          <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">🩺 ABCDE & SBAR Practice</span>
         </div>
       </div>
 
@@ -1020,7 +1020,7 @@ function renderAssess() {
         <h2 class="text-base font-black text-slate-800 flex items-center gap-2">
           <span class="clay-icon-badge w-7 h-7 rounded-lg bg-cyan-100 text-xs">📝</span> Rubric ประเมินสำหรับอาจารย์นิเทศก์
         </h2>
-        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 font-bold text-[10px]">PSF Evidence</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 font-bold text-[10px]">Clinical Rubric</span>
       </div>
 
       <div class="p-3.5 bg-cyan-50/60 rounded-2xl border border-cyan-100 space-y-1.5 text-xs">
@@ -1131,7 +1131,7 @@ function renderAssess() {
   }
 }
 
-// ================= 5. ระบบ Export ข้อมูลวิจัยและหลักฐาน PSF (.CSV) =================
+// ================= 5. ระบบ Export รายงานผลการเรียนรู้ (.CSV / .JSON) =================
 function csvCell(value) {
   const s = String(value ?? "");
   return `"${s.replaceAll('"', '""')}"`;
@@ -1187,13 +1187,13 @@ function renderExport() {
     <div class="clay-card p-5 sm:p-6 space-y-4">
       <div class="border-b pb-2 flex items-center justify-between">
         <h2 class="text-base font-black text-slate-800 flex items-center gap-2">
-          <span class="clay-icon-badge w-7 h-7 rounded-lg bg-emerald-100 text-xs">🔬</span> Export ข้อมูลวิจัยและหลักฐานการสอน (SoTL & PSF)
+          <span class="clay-icon-badge w-7 h-7 rounded-lg bg-emerald-100 text-xs">📊</span> Export รายงานผลการเรียนรู้
         </h2>
         <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[10px]">PDPA Compliant</span>
       </div>
 
       <p class="text-xs text-slate-600 font-medium leading-relaxed">
-        ข้อมูลถูกเข้ารหัสแบบ <strong>Anonymized (รหัสสุ่ม ไม่มีชื่อหรือข้อมูลผู้ป่วยจริง)</strong> ประกอบด้วยคะแนน Pre/Post, Gain Score, คะแนนจำลองสถานการณ์ (Clinical Judgment Score), เวลาที่ใช้, Safety Errors และคะแนน Rubric 5 ด้าน พร้อมนำไปวิเคราะห์ใน SPSS/Excel ได้ทันที
+        ข้อมูลถูกเข้ารหัสแบบ <strong>Anonymized (รหัสสุ่ม ไม่มีชื่อหรือข้อมูลผู้ป่วยจริง)</strong> ประกอบด้วยคะแนน Pre/Post, Gain Score, คะแนนจำลองสถานการณ์ (Clinical Judgment Score), เวลาที่ใช้, Safety Errors และคะแนน Rubric 5 ด้าน พร้อมนำไปสรุปผลใน Excel ได้ทันที
       </p>
 
       <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-xs font-bold text-slate-700">
@@ -1205,7 +1205,7 @@ function renderExport() {
       <div class="flex flex-wrap gap-2 pt-2">
         ${session?.isAdmin ? `
           <button id="downloadStudents" class="clay-pill-btn px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-black text-xs shadow-md" ${imported.length ? "" : "disabled"}>
-            📥 ดาวน์โหลด CSV ผลการเรียนนักศึกษา (สำหรับวิจัย/PSF)
+            📥 ดาวน์โหลด CSV ผลการเรียนนักศึกษา
           </button>
           <button id="downloadOwn" class="clay-pill-btn px-4 py-2.5 bg-white border border-slate-300 text-slate-700 font-bold text-xs shadow-xs" ${own.length ? "" : "disabled"}>
             ดาวน์โหลด CSV ผลทดสอบของอาจารย์
@@ -1215,7 +1215,7 @@ function renderExport() {
             📥 ดาวน์โหลด CSV ผลการเรียนของฉัน
           </button>
           <button id="submission" class="clay-pill-btn px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-md" ${own.length ? "" : "disabled"}>
-            📤 ดาวน์โหลดไฟล์ผลงาน JSON ส่งให้อาจารย์
+            📤 ดาวน์โหลดไฟล์ส่งงาน JSON ให้อาจารย์
           </button>
         `}
       </div>
@@ -1225,8 +1225,8 @@ function renderExport() {
   const studentsButton = document.getElementById("downloadStudents");
   if (studentsButton) {
     studentsButton.onclick = () => {
-      exportCsv(imported, `NurseNote_ICU_Cases_Research_Data_${new Date().toISOString().slice(0, 10)}.csv`);
-      Swal.fire({ icon: "success", title: "ดาวน์โหลด CSV สำหรับวิจัยสำเร็จ!", timer: 1400, showConfirmButton: false });
+      exportCsv(imported, `NurseNote_ICU_Cases_Results_${new Date().toISOString().slice(0, 10)}.csv`);
+      Swal.fire({ icon: "success", title: "ดาวน์โหลด CSV สำเร็จ!", timer: 1400, showConfirmButton: false });
     };
   }
 

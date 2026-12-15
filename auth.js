@@ -225,3 +225,137 @@ async function apiSaveTeamGrouping(groupName, teams) {
 async function apiRecordFaceAttendance(imageBase64, coords, name) {
   return await apiPost('recordFaceAttendance', { imageBase64, coords, name });
 }
+
+// ================= ระบบล็อกฟังก์ชันโดยผู้ดูแลระบบ (Admin Feature Access Control) =================
+const FEATURE_LOCKS_KEY = "nursenote_feature_locks";
+const FEATURE_CATALOG = [
+  { key: "practicum", name: "ฝึกปฏิบัติบนวอร์ด", page: "practicum.html", icon: "🩺" },
+  { key: "icu", name: "ICU Virtual Lab", page: "icu-cases.html", icon: "🫀" },
+  { key: "exam", name: "คลังข้อสอบเสมือน", page: "exam.html", icon: "📝" },
+  { key: "knowledge", name: "คลังความรู้พยาบาล", page: "knowledge.html", icon: "📚" },
+  { key: "attendance", name: "สแกนหน้า/GPS", page: "attendance.html", icon: "📍" },
+  { key: "evaluation", name: "ประเมินรายวิชา", page: "course-evaluation.html", icon: "💬" }
+];
+
+function getFeatureLocksLocal() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FEATURE_LOCKS_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      return {
+        locks: raw.locks && typeof raw.locks === "object" ? raw.locks : {},
+        message: typeof raw.message === "string" && raw.message.trim()
+          ? raw.message.trim()
+          : "ผู้ดูแลระบบปิดการเข้าใช้งานฟังก์ชันนี้ชั่วคราว",
+        updatedAt: raw.updatedAt || ""
+      };
+    }
+  } catch (e) {}
+  return {
+    locks: {},
+    message: "ผู้ดูแลระบบปิดการเข้าใช้งานฟังก์ชันนี้ชั่วคราว",
+    updatedAt: ""
+  };
+}
+
+function saveFeatureLocksLocal(data) {
+  const normalized = {
+    locks: (data && data.locks) || {},
+    message: (data && data.message && String(data.message).trim()) || "ผู้ดูแลระบบปิดการเข้าใช้งานฟังก์ชันนี้ชั่วคราว",
+    updatedAt: new Date().toISOString()
+  };
+  localStorage.setItem(FEATURE_LOCKS_KEY, JSON.stringify(normalized));
+  return normalized;
+}
+
+async function fetchFeatureLocks() {
+  let state = getFeatureLocksLocal();
+  try {
+    if (window.NurseSupabase && NurseSupabase.enabled) {
+      const client = await NurseSupabase.init();
+      if (client) {
+        const { data, error } = await client
+          .from("system_settings")
+          .select("value, updated_at")
+          .eq("key", "nursenote_feature_locks")
+          .maybeSingle();
+        if (!error && data && data.value && typeof data.value === "object") {
+          const remoteTs = Date.parse(data.value.updatedAt || data.updated_at || 0) || 0;
+          const localTs = Date.parse(state.updatedAt || 0) || 0;
+          if (remoteTs >= localTs || !state.updatedAt) {
+            state = saveFeatureLocksLocal(data.value);
+          }
+        }
+      }
+    }
+  } catch (e) {}
+  return state;
+}
+
+async function saveFeatureLocks(data) {
+  const saved = saveFeatureLocksLocal(data);
+  let syncedRemote = false;
+  try {
+    if (window.NurseSupabase && NurseSupabase.enabled) {
+      const client = await NurseSupabase.init();
+      if (client) {
+        const { data: sessData } = await client.auth.getSession();
+        if (sessData && sessData.session) {
+          const { error } = await client.from("system_settings").upsert({
+            key: "nursenote_feature_locks",
+            value: saved,
+            description: "ระบบล็อกฟังก์ชันโดยผู้ดูแลระบบ",
+            updated_at: saved.updatedAt
+          }, { onConflict: "key" });
+          if (!error) syncedRemote = true;
+        }
+      }
+    }
+  } catch (e) {}
+  try {
+    const res = await apiPost("saveFeatureLocks", saved);
+    if (res && res.success) syncedRemote = true;
+  } catch (e) {}
+  return { saved, syncedRemote };
+}
+
+function isFeatureLocked(featureKey, state) {
+  const s = state || getFeatureLocksLocal();
+  return Boolean(s && s.locks && s.locks[featureKey]);
+}
+
+function showFeatureLockedScreen(message) {
+  const msg = message || "ผู้ดูแลระบบปิดการเข้าใช้งานฟังก์ชันนี้ชั่วคราว";
+  const blockUi = () => {
+    const overlay = document.createElement("div");
+    overlay.id = "nnFeatureLockOverlay";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.86);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;";
+    overlay.innerHTML = `
+      <div style="background:#fff;border-radius:28px;max-width:380px;width:100%;padding:28px;text-align:center;box-shadow:0 24px 48px rgba(0,0,0,0.35);font-family:'Prompt',sans-serif;">
+        <div style="width:64px;height:64px;margin:0 auto 14px;border-radius:20px;background:#fef2f2;color:#dc2626;display:flex;align-items:center;justify-content:center;font-size:32px;">🔒</div>
+        <h2 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#0f172a;">ฟังก์ชันนี้ถูกล็อกชั่วคราว</h2>
+        <p style="margin:0 0 20px;font-size:13px;color:#475569;line-height:1.6;"></p>
+        <button type="button" onclick="window.location.href='index.html'" style="width:100%;padding:12px 18px;border:none;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">กลับหน้าหลัก Nursenote</button>
+      </div>`;
+    overlay.querySelector("p").textContent = msg;
+    document.body.appendChild(overlay);
+  };
+  if (document.body) blockUi();
+  else document.addEventListener("DOMContentLoaded", blockUi);
+}
+
+function enforceFeatureAccess(featureKey) {
+  const s = getSession();
+  if (s && s.isAdmin) return true;
+  const local = getFeatureLocksLocal();
+  if (isFeatureLocked(featureKey, local)) {
+    showFeatureLockedScreen(local.message);
+    return false;
+  }
+  fetchFeatureLocks().then(remote => {
+    if (isFeatureLocked(featureKey, remote)) {
+      const cur = getSession();
+      if (!cur || !cur.isAdmin) showFeatureLockedScreen(remote.message);
+    }
+  });
+  return true;
+}

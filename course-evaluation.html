@@ -9,6 +9,10 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="auth.js"></script>
+  <script src="protect.js"></script>
+  <script>enforceFeatureAccess("evaluation");</script>
   <style>
     /* ================= NURSENOTE FUTURISTIC GLASS + 3D CLAYMORPHISM DESIGN SYSTEM ================= */
     :root {
@@ -451,7 +455,7 @@
         <form id="courseForm" class="mt-5 grid sm:grid-cols-2 gap-4">
           <label class="block text-sm font-semibold sm:col-span-2">ชื่อรายวิชา<input id="newCourseName" required maxlength="180" class="mt-1 w-full rounded-xl border px-3 py-3"></label>
           <label class="block text-sm font-semibold sm:col-span-2">หลักสูตร<input id="newProgramName" required maxlength="180" value="พยาบาลศาสตรบัณฑิต" class="mt-1 w-full rounded-xl border px-3 py-3"></label>
-          <fieldset class="sm:col-span-2"><legend class="text-sm font-semibold mb-2">ชั้นปีที่เปิดประเมิน</legend><div class="flex gap-5 flex-wrap text-sm">${[1,2,3,4].map(y=>`<label class="flex gap-2 items-center"><input type="checkbox" name="courseYear" value="${y}" ${y===4?"checked":""}>ปี ${y}</label>`).join("")}</div></fieldset>
+          <fieldset class="sm:col-span-2"><legend class="text-sm font-semibold mb-2">ชั้นปีที่เปิดประเมิน</legend><div class="flex gap-5 flex-wrap text-sm"><label class="flex gap-2 items-center"><input type="checkbox" name="courseYear" value="1">ปี 1</label><label class="flex gap-2 items-center"><input type="checkbox" name="courseYear" value="2">ปี 2</label><label class="flex gap-2 items-center"><input type="checkbox" name="courseYear" value="3">ปี 3</label><label class="flex gap-2 items-center"><input type="checkbox" name="courseYear" value="4" checked>ปี 4</label></div></fieldset>
           <button class="sm:col-span-2 rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white">เพิ่มรายวิชา</button>
         </form>
         <div id="courseAdminList" class="mt-6 space-y-2"></div>
@@ -598,7 +602,7 @@
     const course=courses.find(c=>c.id===$("courseSelect").value);
     if (!course) return Swal.fire("ยังไม่มีรายวิชา","ให้ผู้ดูแลเพิ่มรายวิชาก่อน","warning");
     const year=Number($("yearSelect").value);
-    if (!(course.year_levels||[]).includes(year)) return Swal.fire("ชั้นปีไม่ตรงกับรายวิชา","","warning");
+    if (!(course.year_levels||[]).map(Number).includes(year)) return Swal.fire("ชั้นปีไม่ตรงกับรายวิชา","","warning");
     const confidential=document.querySelector('input[name="identityMode"]:checked').value==="confidential";
     if(confidential&&!$("consentCheck").checked) return Swal.fire("กรุณายืนยันความยินยอม","ข้อมูลติดต่อจะเห็นได้เฉพาะผู้ดูแลที่ได้รับอนุญาต","warning");
     const data={
@@ -630,7 +634,8 @@
     if(!data?.length) { $("inboxList").innerHTML='<p class="text-slate-500">ยังไม่มีรายการ</p>'; return; }
     $("inboxList").innerHTML=data.map(row=>{
       const title=row.response_type==="complaint"?"ร้องเรียน/แจ้งเหตุ":"ประเมินรายวิชา";
-      const ratings=row.ratings?Object.entries(row.ratings).map(([k,v])=>`<span class="inline-block rounded-lg bg-blue-50 px-2 py-1 mr-1 mb-1">${escapeHtml(k)}: ${escapeHtml(v)}/5</span>`).join(""):"";
+      const ratingLabelMap=Object.fromEntries(ratingItems);
+      const ratings=row.ratings?Object.entries(row.ratings).map(([k,v])=>`<span class="inline-block rounded-lg bg-blue-50 px-2 py-1 mr-1 mb-1">${escapeHtml(ratingLabelMap[k]||k)}: ${v==="na"?"ไม่มีข้อมูลเพียงพอ":escapeHtml(v)+"/5"}</span>`).join(""):"";
       return `<article class="rounded-2xl border border-slate-200 p-4" data-id="${row.id}">
         <div class="flex flex-wrap justify-between gap-2"><div><span class="font-bold">${title}</span> · ${escapeHtml(row.course_feedback_courses?.title||"รายวิชา")} · ปี ${row.year_level} · ${escapeHtml(row.term||"")}</div><time class="text-xs text-slate-500">${new Date(row.created_at).toLocaleString("th-TH")}</time></div>
         <div class="mt-2 text-xs text-slate-600">${row.is_anonymous?"ไม่ระบุตัวตน":"ปกปิดจากพี่เลี้ยง"} ${row.reporter_email?" · ติดต่อ: "+escapeHtml(row.reporter_email):""} · สถานะ: ${escapeHtml(row.status)}</div>
@@ -688,7 +693,7 @@
     $("dashboardCards").innerHTML=[
       ["แบบประเมิน",countLabel(evals.length)],
       ["ข้อร้องเรียน/แจ้งเหตุ",countLabel(complaints.length)],
-      ["เร���่องที่ยังดำเนินการ",countLabel(complaints.filter(r=>r.status!=="resolved").length)]
+      ["เรื่องที่ยังดำเนินการ",countLabel(complaints.filter(r=>r.status!=="resolved").length)]
     ].map(([k,v])=>`<div class="rounded-2xl border border-slate-200 p-4"><div class="text-xs text-slate-500">${k}</div><div class="text-2xl font-extrabold mt-1">${v}</div></div>`).join("");
     $("dimensionSummary").innerHTML=ratingItems.map(([key,label])=>{
       const scores=evals.map(r=>Number(r.ratings?.[key])).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);
@@ -749,10 +754,17 @@
 
   function renderCourseAdmin() {
     if(!profile||profile.role!=="admin") return;
-    $("courseAdminList").innerHTML=courses.filter(c=>c.is_active).map(c=>`<div class="flex flex-wrap justify-between items-center gap-2 rounded-xl border p-3"><div><strong>${escapeHtml(c.title)}</strong><div class="text-xs text-slate-500">${escapeHtml(c.program)} · ปี ${(c.year_levels||[]).join(", ")}</div></div><button data-archive="${c.id}" class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-700">ปิดรับประเมิน</button></div>`).join("")||'<p class="text-sm text-slate-500">ยังไม่มีรายวิชา</p>';
+    const activeHtml=courses.filter(c=>c.is_active).map(c=>`<div class="flex flex-wrap justify-between items-center gap-2 rounded-xl border p-3"><div><strong>${escapeHtml(c.title)}</strong><div class="text-xs text-slate-500">${escapeHtml(c.program)} · ปี ${(c.year_levels||[]).join(", ")}</div></div><button data-archive="${c.id}" class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-700">ปิดรับประเมิน</button></div>`).join("");
+    const inactiveHtml=courses.filter(c=>!c.is_active).map(c=>`<div class="flex flex-wrap justify-between items-center gap-2 rounded-xl border border-dashed bg-slate-50 p-3 opacity-80"><div><strong>${escapeHtml(c.title)}</strong> <span class="text-xs text-slate-400">(ปิดรับแล้ว)</span><div class="text-xs text-slate-500">${escapeHtml(c.program)} · ปี ${(c.year_levels||[]).join(", ")}</div></div><button data-restore="${c.id}" class="rounded-lg border border-emerald-200 px-3 py-2 text-sm text-emerald-700 bg-white">เปิดรับอีกครั้ง</button></div>`).join("");
+    $("courseAdminList").innerHTML=(activeHtml||'<p class="text-sm text-slate-500">ยังไม่มีรายวิชาที่เปิดรับประเมิน</p>')+(inactiveHtml?`<div class="pt-4 space-y-2"><div class="text-xs font-bold text-slate-400">รายวิชาที่ปิดรับประเมินแล้ว</div>${inactiveHtml}</div>`:"");
     $("courseAdminList").querySelectorAll("[data-archive]").forEach(btn=>btn.addEventListener("click",async()=>{
       if(!(await Swal.fire({title:"ปิดรายวิชานี้?",text:"ผู้เรียนจะไม่เห็นวิชาในแบบประเมิน",icon:"warning",showCancelButton:true,confirmButtonText:"ปิดรับประเมิน",cancelButtonText:"ยกเลิก"})).isConfirmed)return;
       const {error}=await sb.from("course_feedback_courses").update({is_active:false}).eq("id",btn.dataset.archive);
+      if(error) return Swal.fire("ทำรายการไม่สำเร็จ",error.message,"error");
+      await refreshCourses();
+    }));
+    $("courseAdminList").querySelectorAll("[data-restore]").forEach(btn=>btn.addEventListener("click",async()=>{
+      const {error}=await sb.from("course_feedback_courses").update({is_active:true}).eq("id",btn.dataset.restore);
       if(error) return Swal.fire("ทำรายการไม่สำเร็จ",error.message,"error");
       await refreshCourses();
     }));
@@ -762,11 +774,15 @@
     if(!profile||profile.role!=="admin") return;
     const years=[...document.querySelectorAll('input[name="courseYear"]:checked')].map(e=>Number(e.value));
     if(!years.length) return Swal.fire("เลือกชั้นปี","","warning");
-    const {error}=await sb.from("course_feedback_courses").insert({title:$("newCourseName").value.trim(),program:$("newProgramName").value.trim(),year_levels:years,created_by:currentUser.id});
-    if(error) return Swal.fire("เพิ่มรายวิชาไม่สำเร็จ",error.message,"error");
-    $("courseForm").reset(); $("newProgramName").value="พยาบาลศาสตรบัณฑิต";
-    document.querySelector('input[name="courseYear"][value="4"]').checked=true;
-    await refreshCourses(); Swal.fire({icon:"success",title:"เพิ่มรายวิชาแล้ว",timer:1000,showConfirmButton:false});
+    const btn=event.target.querySelector('button[type="submit"], button:not([type])');
+    if(btn) btn.disabled=true;
+    try {
+      const {error}=await sb.from("course_feedback_courses").insert({title:$("newCourseName").value.trim(),program:$("newProgramName").value.trim(),year_levels:years,created_by:currentUser.id});
+      if(error) return Swal.fire("เพิ่มรายวิชาไม่สำเร็จ",error.message,"error");
+      $("courseForm").reset(); $("newProgramName").value="พยาบาลศาสตรบัณฑิต";
+      document.querySelector('input[name="courseYear"][value="4"]').checked=true;
+      await refreshCourses(); Swal.fire({icon:"success",title:"เพิ่มรายวิชาแล้ว",timer:1000,showConfirmButton:false});
+    } finally { if(btn) btn.disabled=false; }
   }
   document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>showKind(b.dataset.kind)));
   document.querySelectorAll("#staffTabs [data-tab]").forEach(b=>b.addEventListener("click",()=>{showView(b.dataset.tab);if(b.dataset.tab==="inbox")loadInbox();if(b.dataset.tab==="dashboard")loadDashboard();}));

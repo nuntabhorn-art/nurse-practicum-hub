@@ -19,6 +19,7 @@
   <script src="supabase-config.js"></script>
   <script src="supabase-client.js"></script>
   <script src="auth.js"></script>
+  <script src="protect.js"></script>
 
   <style>
     * { 
@@ -114,8 +115,8 @@
     <!-- 1. แถบโปรไฟล์ Nursenote ด้านบน -->
     <div class="top-header-glass p-3.5 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 relative">
       
-      <!-- ปุ่ม Admin (แสดงเฉพาะ nuntabhorn@bcnchainat.ac.th) พาไปหน้าตั้งค่าระบบเข้าเวร -->
-      <button onclick="navigateTo('attendance.html')" id="btnAdminShield" title="แผงควบคุมระบบ (Admin)" 
+      <!-- ปุ่ม Admin (แสดงเฉพาะ nuntabhorn@bcnchainat.ac.th) เปิดแผงควบคุมล็อกฟังก์ชัน -->
+      <button onclick="openAdminLockModal()" id="btnAdminShield" title="แผงควบคุมสิทธิ์และล็อกฟังก์ชัน (Admin)" 
               class="hidden absolute top-2.5 right-3 w-8 h-8 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-600 hover:bg-indigo-600 hover:text-white flex items-center justify-center transition active:scale-95 shadow-xs">
         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
       </button>
@@ -195,7 +196,7 @@
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-1">
 
       <!-- 1. ฝึกปฏิบัติบนวอร์ด -->
-      <div onclick="navigateTo('practicum.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+      <div data-feature="practicum" onclick="navigateTo('practicum.html', 'practicum')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
         <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           ปี 2-3-4
         </span>
@@ -211,7 +212,7 @@
       </div>
 
       <!-- 2. ICU Virtual Lab (Body Interact-Style Simulator) -->
-      <div onclick="navigateTo('icu-cases.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+      <div data-feature="icu" onclick="navigateTo('icu-cases.html', 'icu')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
         <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-cyan-600 to-teal-500 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           LIVE SIM
         </span>
@@ -227,7 +228,7 @@
       </div>
 
       <!-- 3. คลังข้อสอบเสมือน -->
-      <div onclick="navigateTo('exam.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+      <div data-feature="exam" onclick="navigateTo('exam.html', 'exam')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
         <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           8 วิชา
         </span>
@@ -243,7 +244,7 @@
       </div>
 
       <!-- 4. คลังความรู้พยาบาล -->
-      <div onclick="navigateTo('knowledge.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+      <div data-feature="knowledge" onclick="navigateTo('knowledge.html', 'knowledge')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
         <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           คลังความรู้
         </span>
@@ -259,7 +260,7 @@
       </div>
 
       <!-- 5. สแกนหน้า/GPS -->
-      <div onclick="navigateTo('attendance.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+      <div data-feature="attendance" onclick="navigateTo('attendance.html', 'attendance')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
         <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-purple-700 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           AI FACE
         </span>
@@ -275,7 +276,7 @@
       </div>
 
       <!-- 6. ประเมินรายวิชาและเสียงนักศึกษา -->
-      <div onclick="navigateTo('course-evaluation.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+      <div data-feature="evaluation" onclick="navigateTo('course-evaluation.html', 'evaluation')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
         <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           เสียงนักศึกษา
         </span>
@@ -304,14 +305,14 @@
         <span>หน้าแรก</span>
       </button>
 
-      <button onclick="navigateTo('exam.html')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 font-medium text-[10px] group transition">
+      <button onclick="navigateTo('exam.html', 'exam')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 font-medium text-[10px] group transition">
         <div class="w-8 h-8 rounded-full flex items-center justify-center mb-0.5 group-hover:bg-slate-100 transition">
           <svg class="w-4 h-4 fill-slate-500" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
         </div>
         <span>คลังข้อสอบ</span>
       </button>
 
-      <button onclick="navigateTo('practicum.html')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 font-medium text-[10px] group transition">
+      <button onclick="navigateTo('practicum.html', 'practicum')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 font-medium text-[10px] group transition">
         <div class="w-8 h-8 rounded-full flex items-center justify-center mb-0.5 group-hover:bg-slate-100 transition">
           <svg class="w-4 h-4 fill-slate-500" viewBox="0 0 24 24"><path d="M19 8c-1.66 0-3 1.34-3 3 0 .55.15 1.07.41 1.51L14.59 14.34C13.82 13.51 12.72 13 11.5 13H10v-3h1c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2s-2 .9-2 2v4c0 1.1.9 2 2 2h1v3H9.5c-1.22 0-2.32.51-3.09 1.34L4.59 12.51C4.85 12.07 5 11.55 5 11c0-1.66-1.34-3-3-3s-3 1.34-3 3 1.34 3 3 3c.55 0 1.07-.15 1.51-.41l1.82 1.82C6.15 16.03 7.74 17 9.5 17h5c1.76 0 3.35-.97 4.17-2.59l1.82-1.82c.44.26.96.41 1.51.41 1.66 0 3-1.34 3-3s-1.34-3-3-3z"/></svg>
         </div>
@@ -375,23 +376,157 @@
     </div>
   </div>
 
+  <!-- MODAL ผู้ดูแลระบบ: ควบคุมการเปิด/ล็อกฟังก์ชัน -->
+  <div id="adminLockModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-[34px] max-w-md w-full p-6 space-y-4 shadow-2xl border border-white max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-lg shadow-md">🛡️</div>
+          <div>
+            <h3 class="text-base font-black text-slate-900">แผงควบคุมสิทธิ์การใช้งาน</h3>
+            <p class="text-[11px] text-slate-500 font-semibold">ล็อกหรือเปิดให้ผู้เรียนเข้าถึงได้เฉพาะบางฟังก์ชัน</p>
+          </div>
+        </div>
+        <button onclick="closeAdminLockModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="setAllFeatureLocks(false)" class="flex-1 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">🔓 เปิดทั้งหมด</button>
+        <button type="button" onclick="setAllFeatureLocks(true)" class="flex-1 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold">🔒 ล็อกทั้งหมด</button>
+      </div>
+
+      <div id="adminLockRows" class="space-y-2"></div>
+
+      <div>
+        <label class="block text-[11px] font-bold text-slate-600 mb-1">ข้อความแจ้งเมื่อฟังก์ชันถูกล็อก</label>
+        <input type="text" id="adminLockMessage" maxlength="180" class="w-full border rounded-xl px-3 py-2 text-xs font-medium bg-slate-50 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="ผู้ดูแลระบบปิดการเข้าใช้งานฟังก์ชันนี้ชั่วคราว">
+      </div>
+
+      <div class="flex flex-col gap-2 pt-1">
+        <button type="button" id="btnSaveFeatureLocks" onclick="handleSaveFeatureLocks()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-cyan-600 hover:opacity-95 text-white font-black rounded-2xl text-xs shadow-md">
+          💾 บันทึกการตั้งค่าล็อกฟังก์ชัน
+        </button>
+        <button type="button" onclick="closeAdminLockModal(); window.location.href='attendance.html';" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl text-xs">
+          📍 ไปหน้าตั้งค่า GPS / สแกนหน้าเข้าเวร
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SOLE_ADMIN_EMAIL = "nuntabhorn@bcnchainat.ac.th";
     let pendingLoginEmail = "";
 
+    let currentFeatureLocks = getFeatureLocksLocal();
+
     window.onload = async function() {
       checkLoginSession();
+      renderFeatureLockBadges();
+      currentFeatureLocks = await fetchFeatureLocks();
+      renderFeatureLockBadges();
       // ถูกส่งมาจากหน้าอื่นเพราะยังไม่ได้ล็อกอิน / เซสชันหมดอายุ
       if (new URLSearchParams(window.location.search).get('login') === '1' && !getSession()) {
         openLoginModal();
       }
     };
 
-    function navigateTo(url) {
+    function renderFeatureLockBadges() {
+      const user = getSession();
+      const isAdmin = Boolean(user && user.isAdmin);
+      document.querySelectorAll('[data-feature]').forEach(card => {
+        const key = card.dataset.feature;
+        const locked = isFeatureLocked(key, currentFeatureLocks);
+        let badge = card.querySelector('.nn-lock-badge');
+        if (locked) {
+          if (!badge) {
+            badge = document.createElement('div');
+            badge.className = 'nn-lock-badge';
+            card.appendChild(badge);
+          }
+          if (isAdmin) {
+            badge.style.cssText = 'position:absolute;top:10px;left:10px;z-index:20;background:rgba(225,29,72,0.92);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.15);';
+            badge.textContent = '🔒 ล็อกผู้เรียน';
+            card.style.opacity = '1';
+          } else {
+            badge.style.cssText = 'position:absolute;inset:0;z-index:20;background:rgba(15,23,42,0.62);backdrop-filter:blur(2px);border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:4px;';
+            badge.innerHTML = '<span style="font-size:26px;">🔒</span><span style="font-size:11px;font-weight:800;background:rgba(225,29,72,0.9);padding:3px 10px;border-radius:999px;">ผู้ดูแลระบบล็อกไว้</span>';
+          }
+        } else if (badge) {
+          badge.remove();
+        }
+      });
+    }
+
+    function openAdminLockModal() {
+      const user = getSession();
+      if (!user || !user.isAdmin) return;
+      currentFeatureLocks = getFeatureLocksLocal();
+      const rowsEl = document.getElementById('adminLockRows');
+      rowsEl.innerHTML = FEATURE_CATALOG.map(f => {
+        const locked = isFeatureLocked(f.key, currentFeatureLocks);
+        return `
+          <label class="flex items-center justify-between p-3 rounded-2xl border ${locked ? 'bg-rose-50/70 border-rose-200' : 'bg-slate-50 border-slate-200'} cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">${f.icon}</span>
+              <div>
+                <div class="text-xs font-black text-slate-800">${f.name}</div>
+                <div class="text-[10px] font-bold ${locked ? 'text-rose-600' : 'text-emerald-600'}">${locked ? '🔒 ล็อกไม่ให้ผู้เรียนเข้า' : '🔓 เปิดให้ใช้งานปกติ'}</div>
+              </div>
+            </div>
+            <input type="checkbox" data-lock-key="${f.key}" ${locked ? 'checked' : ''} class="w-5 h-5 accent-rose-600">
+          </label>
+        `;
+      }).join('');
+      document.getElementById('adminLockMessage').value = currentFeatureLocks.message || '';
+      document.getElementById('adminLockModal').classList.remove('hidden');
+    }
+
+    function closeAdminLockModal() {
+      document.getElementById('adminLockModal').classList.add('hidden');
+    }
+
+    function setAllFeatureLocks(locked) {
+      document.querySelectorAll('#adminLockRows input[data-lock-key]').forEach(cb => {
+        cb.checked = locked;
+      });
+    }
+
+    async function handleSaveFeatureLocks() {
+      const locks = {};
+      document.querySelectorAll('#adminLockRows input[data-lock-key]').forEach(cb => {
+        locks[cb.dataset.lockKey] = cb.checked;
+      });
+      const message = document.getElementById('adminLockMessage').value.trim();
+      const btn = document.getElementById('btnSaveFeatureLocks');
+      btn.disabled = true;
+      btn.textContent = 'กำลังบันทึก...';
+      try {
+        const { saved } = await saveFeatureLocks({ locks, message });
+        currentFeatureLocks = saved;
+        renderFeatureLockBadges();
+        closeAdminLockModal();
+        Swal.fire({ icon: 'success', title: 'บันทึกสิทธิ์การใช้งานแล้ว', timer: 1200, showConfirmButton: false });
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 บันทึกการตั้งค่าล็อกฟังก์ชัน';
+      }
+    }
+
+    function navigateTo(url, featureKey) {
+      const s = getSession();
       // หน้าที่ต้องล็อกอิน: ถ้ายังไม่มี session ให้เปิดหน้าต่าง OTP ก่อน
-      if (!getSession()) {
+      if (!s) {
         Swal.fire({ icon: 'info', title: 'กรุณาเข้าสู่ระบบ', text: 'ต้องยืนยัน OTP ด้วยอีเมลวิทยาลัยก่อนใช้งานเมนูนี้', confirmButtonText: 'เข้าสู่ระบบ' })
           .then(() => openLoginModal());
+        return;
+      }
+      if (featureKey && !s.isAdmin && isFeatureLocked(featureKey, currentFeatureLocks)) {
+        Swal.fire({
+          icon: 'warning',
+          title: '🔒 ฟังก์ชันนี้ถูกล็อกชั่วคราว',
+          text: currentFeatureLocks.message || 'ผู้ดูแลระบบปิดการเข้าใช้งานฟังก์ชันนี้ชั่วคราว',
+          confirmButtonText: 'รับทราบ'
+        });
         return;
       }
       window.location.href = url;

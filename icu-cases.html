@@ -13,7 +13,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
   <script src="auth.js"></script>
+  <script src="protect.js"></script>
+  <script>enforceFeatureAccess("icu");</script>
 
   <style>
     * { 
@@ -119,7 +124,7 @@
             <h1 class="text-base sm:text-lg font-black text-slate-800 tracking-tight leading-none">ICU CLINICAL DECISION LAB</h1>
             <span class="px-2.5 py-0.5 rounded-full bg-cyan-500 text-white font-black text-[10px] shadow-xs">CLO 1</span>
           </div>
-          <p class="text-xs text-cyan-800 font-semibold mt-0.5">การเรียนรู้และประเมินภาคปฏิบัติตาม ADDIE & Thailand PSF • วพบ. ชัยนาท</p>
+          <p class="text-xs text-cyan-800 font-semibold mt-0.5">การเรียนรู้และฝึกตัดสินใจทางคลินิก • วพบ. ชัยนาท</p>
         </div>
       </div>
 
@@ -135,7 +140,7 @@
           <span class="clay-icon-badge w-5 h-5 rounded-lg bg-white text-[11px]">📝</span> <span>Rubric อาจารย์</span>
         </button>
         <button id="exportTab" class="nav-tab-btn">
-          <span class="clay-icon-badge w-5 h-5 rounded-lg bg-white text-[11px]">🔬</span> <span>Export ข้อมูลวิจัย</span>
+          <span class="clay-icon-badge w-5 h-5 rounded-lg bg-white text-[11px]">📊</span> <span>Export รายงานผล</span>
         </button>
       </nav>
     </header>
@@ -147,14 +152,12 @@
 
   </div>
 
-  <!-- Footer แสดงข้อตกลงและหลักวิชาการ -->
+  <!-- Footer แสดงข้อตกลงการใช้งาน -->
   <footer class="max-w-4xl mx-auto w-full text-center py-4 text-slate-500 text-[11px] font-semibold space-y-1">
     <div class="flex items-center justify-center gap-2 text-cyan-700">
       <span>🛡️ ข้อมูลผู้ป่วยจำลอง (Simulated Cases) ปลอดข้อมูล PHI ตามมาตรฐาน PDPA</span>
-      <span>•</span>
-      <span>🎓 Thailand PSF Aligned</span>
     </div>
-    <p>วิทยาลัยพยาบาลบรมราชชนนี ชัยนาท • ใช้เป็นหลักฐานประกอบการประเมินการสอนและวิจัยในชั้นเรียน (SoTL)</p>
+    <p>วิทยาลัยพยาบาลบรมราชชนนี ชัยนาท • ระบบฝึกปฏิบัติการพยาบาลผู้ป่วยวิกฤต</p>
   </footer>
 
   <script src="icu-cases.js"></script>
