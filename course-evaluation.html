@@ -17,27 +17,126 @@
     .rating input { position:absolute;opacity:0;pointer-events:none; }
     .rating label { cursor:pointer; min-height:44px; display:grid; place-items:center; }
     .rating input:checked + span { background:#1d4ed8;color:white;border-color:#1d4ed8; }
+
+    :root{--ink:#193a36;--green:#21695c;--mint:#eaf4ee;--line:#e3e9e5}
+    body{margin:0;background:#f5f7f4;color:#253c36;font-weight:400}
+    .app-header{max-width:1100px;margin:auto;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:600;letter-spacing:-.5px;color:var(--ink)}
+    .brand small{display:block;font-size:8px;letter-spacing:2.2px;font-weight:500;color:#788b83;margin-top:1px}
+    .brand-icon{display:grid;place-items:center;background:var(--green);width:39px;height:42px;border-radius:13px;color:white;font-size:24px;position:relative}
+    .brand-icon span{position:absolute;right:4px;top:1px;font-size:13px;color:#d5e9ad}
+    .back-link{font-size:12px;color:#71817a;display:flex;gap:16px;align-items:center}
+    main.max-w-5xl{max-width:1100px;padding:28px 30px 70px}
+    .experience-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;padding:34px 40px;background:#183e36;border-radius:28px;color:#fff;margin-bottom:14px}
+    .hero-copy{z-index:1;position:relative}.eyebrow{font-size:9px;font-weight:500;letter-spacing:2.5px;color:#bdd1bc;display:flex;align-items:center;gap:8px}
+    .eyebrow span{height:6px;width:6px;border-radius:50%;background:#d5e9ad}
+    .experience-hero h1{font-size:31px;line-height:1.55;font-weight:500;letter-spacing:-.8px;margin:15px 0 9px}
+    .hero-dot{color:#dce8a3}.hero-description{color:#bdcec5;font-size:12px;line-height:1.85}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.hero-tags span{border:1px solid #ffffff24;color:#dbe7dc;font-size:9px;padding:6px 10px;border-radius:30px}
+    .hero-art{width:245px;flex-shrink:0;margin-right:8px}
+    .privacy-note{border:1px solid var(--line);background:#edf2eb;border-radius:14px;margin-bottom:24px;color:#536a5c;font-size:11px}
+    .privacy-note summary{display:flex;align-items:center;gap:9px;cursor:pointer;padding:13px 16px;list-style:none}.privacy-note summary::-webkit-details-marker{display:none}
+    .privacy-mark{color:#2d7359;font-size:17px}.privacy-arrow{margin-left:auto}.privacy-note p{padding:0 18px 16px;line-height:1.9}
+    .panel{background:#fff;border:1px solid var(--line);box-shadow:0 4px 20px #1e443206;border-radius:22px}
+    h2.font-extrabold,h2.font-bold{font-weight:600;font-size:20px;letter-spacing:-.4px}
+    h3.font-bold{font-weight:500;font-size:14px;color:#3a5549}
+    #appPanel>div.panel:first-child{padding:14px 20px;margin-bottom:18px;background:transparent;border:none;box-shadow:none}
+    #appPanel>div.panel:first-child>div{position:relative;padding-left:44px}
+    #appPanel>div.panel:first-child>div:before{content:"N";position:absolute;left:0;top:1px;width:33px;height:33px;border:1px solid #d4dfd4;border-radius:50%;background:#e4eddf;display:grid;place-items:center;font-size:14px;color:#4f6c50}
+    #userLabel{font-weight:500;font-size:13px}#roleLabel{font-size:10px;margin-top:3px}
+    #signOutBtn{font-size:10px;color:#71817a;border-color:#dfe6df;padding:8px 11px;border-radius:10px}
+    #staffTabs{display:flex;gap:5px;padding:6px;background:#e9eee7;border:none;border-radius:15px;box-shadow:none;overflow-x:auto;flex-wrap:nowrap;margin-bottom:22px;scrollbar-width:none}
+    #staffTabs.hidden{display:none}
+    #staffTabs .tab{flex:1;white-space:nowrap;font-size:11px;font-weight:500;padding:13px 12px;color:#748279;border-radius:11px}
+    #staffTabs .tab[aria-selected=true]{background:white;color:#1e5142;box-shadow:0 2px 8px #233c3210}
+    #staffTabs .tab:before{margin-right:7px;font-size:15px;font-weight:400}
+    [data-tab=dashboard]:before{content:"◫"}[data-tab=inbox]:before{content:"▱"}[data-tab=courses]:before{content:"▤"}[data-tab=evaluate]:before{content:"✎"}
+    #evaluateView,#dashboardView,#coursesView,#inboxView{padding:27px}
+    #dashboardView>div:first-child>div:first-child{max-width:560px}
+    #dashboardView>div:first-child p{font-size:10px;line-height:1.8;margin-top:7px}
+    #dashboardView>div:nth-child(2){background:#f6f8f4;padding:15px;border-radius:14px;margin-top:24px;gap:12px}
+    #dashboardView label{font-size:10px;font-weight:500;color:#728178}
+    select,input:not([type=checkbox]):not([type=radio]),textarea{border-color:#e1e7de!important;border-radius:11px!important;background-color:#fff;outline:none;font-size:12px!important;color:#304d40;transition:border-color .18s,box-shadow .18s}
+    input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:#57987b!important;box-shadow:0 0 0 3px #46896514}
+    button{transition:background .18s,transform .18s;min-height:38px}
+    button:active{transform:scale(.98)}button:disabled{opacity:.55;cursor:wait}
+    button:focus-visible,a:focus-visible,summary:focus-visible,.rating label:focus-within{outline:3px solid #83bba0;outline-offset:3px}
+    .bg-blue-700{background:#21695c!important}.hover\:bg-blue-800:hover{background:#174b41!important}
+    .bg-emerald-700{background:#21695c!important}
+    #downloadDashBtn{font-weight:500;font-size:11px;padding:9px 14px;border-radius:10px;box-shadow:0 3px 7px #21695c13}
+    #downloadDashBtn:before{content:"↓";margin-right:8px;font-size:16px}
+    #refreshDashBtn{font-size:11px;font-weight:400;padding:8px 12px;border-radius:10px;color:#6b7f70;border-color:var(--line)}
+    #dashboardNotice{font-size:10px;color:#91a091;margin:14px 0 20px}
+    #dashboardCards{gap:12px}
+    #dashboardCards>div{padding:20px;border-radius:16px;background:#f3f6ef;border:1px solid #e8ede2;position:relative}
+    #dashboardCards>div:nth-child(2){background:#faf4eb;border-color:#f0e9dc}
+    #dashboardCards>div:nth-child(3){background:#eff3f8;border-color:#e3e9ef}
+    #dashboardCards>div:after{content:"↗";position:absolute;right:17px;top:16px;color:#8c9c89;font-size:17px}
+    #dashboardCards>div>div:first-child{color:#6a7f68;font-size:10px}
+    #dashboardCards>div>div:last-child{font-size:30px;font-weight:500;line-height:1.4;margin-top:14px;color:#2c5140}
+    #dimensionSummary{gap:10px}#dimensionSummary>div{border:1px solid #e8ece5;border-radius:13px;padding:15px}
+    #dimensionSummary>div>div:first-child{font-size:11px;line-height:1.8;gap:18px}
+    #dimensionSummary strong{font-size:12px;font-weight:500;white-space:nowrap;color:#748a73}
+    #dimensionSummary .bg-blue-600{background:#77a18a}#dimensionSummary .bg-slate-100{background:#edf2e8;height:5px;margin-top:10px}
+    #dimensionSummary .text-xs{font-size:9px;color:#9ca797;margin-top:7px}
+    #dashboardView table{font-size:10px}#dashboardView th{font-weight:500;background:#f3f6f0;color:#748371;border:0;padding:13px}
+    #dashboardView td{border:0;border-bottom:1px solid #edf0e9;padding:14px;color:#6e8073}
+    #complaintSummary>p{border:1px dashed #dfe5d8;padding:24px;text-align:center;border-radius:12px;font-size:11px;color:#9aa58f}
+    #dashboardView>p:last-child{border-top:1px solid #edf0e9;padding-top:17px;font-size:9px;line-height:1.9;color:#9aa591}
+    #evaluateView [role=tablist]{background:#f0f4ec;padding:5px;border-radius:12px;display:flex;flex-wrap:nowrap}
+    #evaluateView [role=tablist] button{flex:1;font-size:11px;font-weight:500}
+    .tab[aria-selected=true]{background:#21695c;color:white}
+    #submissionForm label{font-weight:500;font-size:11px}#ratingRows fieldset{border-color:#e5eade;padding:16px;border-radius:15px;position:relative}
+    #ratingRows legend{font-size:12px;font-weight:400;line-height:1.8;padding:0 7px}
+    .rating label{min-height:44px;position:relative}.rating label span{font-size:12px;font-weight:500;background:#f7f9f4;border-color:#e6ebdf;min-height:44px;display:grid;place-items:center}
+    .rating input:checked+span{background:#21695c;border-color:#21695c;color:white;box-shadow:0 3px 7px #21695c20}
+    #submitBtn{font-weight:500;font-size:13px;border-radius:12px;padding:16px}
+    #submissionForm>fieldset{border-radius:15px;border-color:#dfe7da;background:#f8faf5}
+    #submissionForm textarea{line-height:1.9}
+    #inboxList>article{border-radius:16px;border-color:#e3eade;background:#fbfcfa;padding:20px}
+    @media(min-width:900px){#dashboardCards{grid-template-columns:repeat(3,1fr)}#dimensionSummary{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){
+      .app-header{padding:18px 20px}.brand{font-size:18px}.brand-icon{height:36px;width:34px;font-size:21px}.back-link{font-size:10px;gap:8px}
+      main.max-w-5xl{padding:18px 16px 48px}
+      .experience-hero{padding:25px 24px 27px;border-radius:24px}.experience-hero h1{font-size:25px;line-height:1.6;margin:15px 0 10px}.eyebrow{font-size:8px;letter-spacing:1.8px}
+      .hero-art{width:125px;position:absolute;right:-28px;top:1px;opacity:.35;transform:rotate(10deg)}.hero-copy{max-width:100%}.hero-description{font-size:10px}
+      .hero-tags{gap:6px;margin-top:17px}.hero-tags span{font-size:8px;padding:5px 8px}.privacy-note{font-size:9px;margin-bottom:12px}
+      #appPanel>div.panel:first-child{padding:12px 3px;margin-bottom:11px}#staffTabs{border-radius:13px;margin-bottom:16px;gap:0;padding:5px}
+      #staffTabs .tab{font-size:9px;padding:10px 8px}#staffTabs .tab:before{display:block;margin:0 0 3px;font-size:16px}
+      #evaluateView,#dashboardView,#coursesView,#inboxView{padding:20px 17px;border-radius:20px}h2.font-extrabold,h2.font-bold{font-size:17px}
+      #dashboardView>div:first-child{gap:14px}#dashboardView>div:first-child>div:last-child{width:100%;justify-content:flex-end}
+      #dashboardCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#dashboardCards>div{padding:12px 9px;border-radius:12px}
+      #dashboardCards>div:after{display:none}#dashboardCards>div>div:first-child{font-size:8px;line-height:1.7;min-height:28px}
+      #dashboardCards>div>div:last-child{font-size:23px;margin-top:7px}#dashboardCards>div>div:last-child small{font-size:9px}
+      #dimensionSummary{grid-template-columns:1fr;gap:8px}#dimensionSummary>div{padding:12px}
+      #ratingRows legend{font-size:11px}#ratingRows fieldset{padding:12px}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
   </style>
 </head>
 <body>
-  <header class="max-w-5xl mx-auto px-4 pt-5">
-    <a href="index.html" class="inline-flex items-center gap-2 text-blue-700 font-bold">← กลับหน้า Nursenote</a>
+  <header class="app-header">
+    <a href="index.html" class="brand"><span class="brand-icon">N<span>+</span></span><span>Nursenote<small>STUDENT EXPERIENCE</small></span></a>
+    <a href="index.html" class="back-link">กลับหน้าหลัก <span aria-hidden="true">↗</span></a>
   </header>
   <main class="max-w-5xl mx-auto px-4 py-6 pb-14">
-    <section class="panel rounded-3xl p-5 sm:p-8 mb-5">
-      <p class="text-sm font-bold text-blue-700">พื้นที่รับฟังเสียงนักศึกษา</p>
-      <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">ประเมินรายวิชาและส่งข้อร้องเรียน</h1>
-      <p class="mt-3 text-slate-600 leading-relaxed">ใช้เพื่อพัฒนาการจัดการเรียนรู้และดูแลความปลอดภัยในการฝึก นักศึกษาสามารถเลือกส่งแบบไม่ระบุตัวตนหรือแบบปกปิดจากพี่เลี้ยง โดยผู้ดูแลที่ได้รับอนุญาตเท่านั้นจะเห็นข้อมูลติดต่อในกรณีเลือกแบบปกปิด</p>
-      <div class="mt-4 rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-950">
-        <strong>เรื่องความเป็นส่วนตัว:</strong> แบบไม่ระบุตัวตนจะไม่บันทึกชื่อ อีเมล หรือรหัสนักศึกษาคู่กับคำตอบ แต่ระบบยืนยันอีเมลและผู้ให้บริการอาจเก็บบันทึกทางเทคนิคได้ จึงไม่ควรใส่ข้อมูลที่ระบุตัวบุคคลในข้อความ หากมีอันตรายเร่งด่วน ให้ติดต่ออาจารย์ที่ไว้ใจหรือช่องทางช่วยเหลือของวิทยาลัยโดยตรง
-      </div>
+    <section class="experience-hero">
+      <div class="hero-copy"><p class="eyebrow"><span></span> EVERY VOICE MATTERS</p>
+      <h1>ทุกเสียงของคุณ<br>ช่วยให้การเรียนรู้ดีขึ้น<span class="hero-dot">.</span></h1>
+      <p class="hero-description">ประเมินประสบการณ์ในรายวิชา ส่งข้อเสนอแนะ<br class="desktop-break"> และแจ้งข้อกังวลในการฝึกปฏิบัติ</p>
+      <div class="hero-tags"><span>นักศึกษาพยาบาล · ปี 1–4</span><span>เลือกการเปิดเผยตัวตนได้</span></div></div>
+      <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 280 220" fill="none"><circle cx="145" cy="110" r="91" stroke="white" stroke-opacity=".1"/><circle cx="145" cy="110" r="65" stroke="white" stroke-opacity=".1"/><rect x="57" y="37" width="150" height="141" rx="26" fill="#f4fffb" transform="rotate(-8 57 37)"/><rect x="85" y="67" width="65" height="9" rx="4.5" fill="#bdd7d0" transform="rotate(-8 85 67)"/><path d="m87 104 10 8 14-22m-19 48 10 8 14-22" stroke="#198875" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="m128 104 47-7m-42 38 47-7" stroke="#d4e5df" stroke-width="7" stroke-linecap="round"/><rect x="166" y="120" width="78" height="58" rx="19" fill="#b9efd7"/><path d="M190 145h31m-31 9h20" stroke="#17634f" stroke-width="5" stroke-linecap="round"/><path d="m183 173-1 13 17-10" fill="#b9efd7"/><circle cx="218" cy="51" r="16" fill="#dce8a3"/><path d="m211 51 5 5 9-10" stroke="#3a5638" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </section>
+    <details class="privacy-note"><summary><span class="privacy-mark" aria-hidden="true">◈</span> ความเป็นส่วนตัวและการดูแลข้อมูล <span class="privacy-arrow" aria-hidden="true">＋</span></summary>
+      <p>เลือกไม่ระบุตัวตนได้ โดยไม่ผูกชื่อ อีเมล หรือรหัสนักศึกษากับคำตอบในฐานข้อมูล หากเลือกแบบปกปิด ผู้ดูแลที่ได้รับอนุญาตจะเห็นอีเมลเพื่อติดตามเรื่อง ทั้งนี้ผู้ให้บริการอาจมีบันทึกทางเทคนิค โปรดหลีกเลี่ยงข้อมูลระบุตัวบุคคลที่ไม่จำเป็นในข้อความ หากมีอันตรายเร่งด่วน ให้ติดต่ออาจารย์ที่ไว้ใจหรือช่องทางช่วยเหลือของวิทยาลัยโดยตรง</p>
+    </details>
 
     <section id="loginPanel" class="panel rounded-3xl p-5 sm:p-8 mb-5">
       <h2 class="text-xl font-bold">เข้าสู่ระบบสำหรับแบบประเมิน</h2>
-      <p class="text-sm text-slate-600 mt-1">ใช้ OTP จาก Supabase เพื่อป้องกันการเข้าถึงกล่องรับเรื่องโดยไม่ได้รับอนุญาต</p>
+      <p class="text-sm text-slate-600 mt-1">ยืนยันตัวตนด้วยอีเมลวิทยาลัย เพื่อเริ่มใช้งานพื้นที่รับฟังเสียงนักศึกษา</p>
       <div class="mt-4 grid sm:grid-cols-[1fr_auto] gap-3">
-        <input id="emailInput" type="email" autocomplete="email" placeholder="อีเมลวิทยาลัย @bcnchainat.ac.th" class="w-full rounded-xl border border-slate-300 px-4 py-3">
+        <input id="emailInput" aria-label="อีเมลวิทยาลัย" type="email" autocomplete="email" placeholder="อีเมลวิทยาลัย @bcnchainat.ac.th" class="w-full rounded-xl border border-slate-300 px-4 py-3">
         <button id="sendOtpBtn" class="rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800">ส่งลิงก์ยืนยัน</button>
       </div>
       <div id="loginMessage" class="text-sm mt-3 text-slate-600" aria-live="polite"></div>
@@ -128,7 +227,7 @@
       <section id="dashboardView" class="hidden panel rounded-3xl p-5 sm:p-8">
         <div class="flex flex-wrap justify-between items-start gap-3">
           <div><h2 class="text-xl font-extrabold">แดชบอร์ดสรุปสำหรับผู้บริหาร</h2><p class="text-sm text-slate-500 mt-1">รายงานเฉพาะข้อมูลรวม ไม่แสดงอีเมลหรือข้อความรายบุคคล และซ่อนกลุ่มที่มีรายการส่งน้อยกว่า 5 รายการ</p></div>
-          <div class="flex gap-2"><button id="refreshDashBtn" class="rounded-xl border px-4 py-2 text-sm font-semibold">โหลดใหม่</button><button id="downloadDashBtn" class="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white">ดาวน์โหลด CSV</button></div>
+          <div class="flex gap-2"><button id="refreshDashBtn" class="rounded-xl border px-4 py-2 text-sm font-semibold">รีเฟรช</button><button id="downloadDashBtn" class="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white">ดาวน์โหลด CSV</button></div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3 mt-5">
           <label class="text-sm font-semibold">รายวิชา<select id="dashCourse" class="mt-1 w-full rounded-xl border px-3 py-2 bg-white"></select></label>
@@ -262,7 +361,8 @@
     $("staffTabs").classList.toggle("hidden",!isStaff);
     document.querySelectorAll("#staffTabs .tab").forEach(b=>b.classList.toggle("hidden",!isStaff&&b.dataset.tab!=="evaluate"));
     try { await refreshCourses(); } catch(e) { Swal.fire("ยังโหลดรายวิชาไม่ได้",e.message,"error"); }
-    showView("evaluate"); showKind("evaluation");
+    showView(isStaff?"dashboard":"evaluate"); showKind("evaluation");
+    if(isStaff) await loadDashboard();
   }
   async function submitForm(event) {
     event.preventDefault();
@@ -326,7 +426,7 @@
   }
 
   let dashboardRows = [];
-  const countLabel = n => n < 5 ? "น้อยกว่า 5 (ซ่อน)" : String(n);
+  const countLabel = n => n === 0 ? "0" : n < 5 ? "< 5" : String(n);
   function selectedDashboardRows() {
     const courseId=$("dashCourse").value, term=$("dashTerm").value;
     return dashboardRows.filter(r=>(!courseId||r.course_id===courseId)&&(!term||r.term===term));
@@ -365,7 +465,7 @@
     $("dimensionSummary").innerHTML=ratingItems.map(([key,label])=>{
       const scores=evals.map(r=>Number(r.ratings?.[key])).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);
       const suppressed=scores.length<5,avg=suppressed?null:scores.reduce((a,b)=>a+b,0)/scores.length;
-      return `<div class="rounded-xl border border-slate-200 p-3"><div class="flex justify-between gap-2 text-sm"><span>${escapeHtml(label)}</span><strong>${suppressed?"ซ่อน":avg.toFixed(2)+" / 5"}</strong></div><div class="h-2 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-full bg-blue-600" style="width:${avg?avg*20:0}%"></div></div><div class="text-xs text-slate-500 mt-1">จำนวนคะแนนที่ใช้คำนวณ: ${countLabel(scores.length)}</div></div>`;
+      return `<div class="rounded-xl border border-slate-200 p-3"><div class="flex justify-between gap-2 text-sm"><span>${escapeHtml(label)}</span><strong>${scores.length===0?"—":suppressed?"< 5 รายการ":avg.toFixed(2)+" / 5"}</strong></div><div class="h-2 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-full bg-blue-600" style="width:${avg?avg*20:0}%"></div></div><div class="text-xs text-slate-500 mt-1">${scores.length===0?"รอข้อมูลการประเมิน":"จำนวนคะแนนที่ใช้คำนวณ: "+countLabel(scores.length)}</div></div>`;
     }).join("");
     const groups=new Map();
     rows.forEach(r=>{
