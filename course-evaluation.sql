@@ -199,12 +199,12 @@ create trigger set_feedback_reporter
 create or replace function public.set_course_feedback_updated_at()
 returns trigger
 language plpgsql
-as $
+as $feedback$
 begin
   new.updated_at := now();
   return new;
 end;
-$;
+$feedback$;
 
 drop trigger if exists update_feedback_course_timestamp on public.course_feedback_courses;
 create trigger update_feedback_course_timestamp
