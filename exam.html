@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>BCN Arena - คลังข้อสอบเสมือน 8 รายวิชา</title>
-  
+  <title>คลังข้อสอบเสมือน 8 วิชา · NurseNote</title>
+  <link rel="icon" type="image/jpeg" href="icon-app-logo.jpg">
+  <meta name="theme-color" content="#e0e7ff">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="supabase-client.js"></script>
@@ -19,132 +23,402 @@
   <script src="exam_questions_data.js"></script>
 
   <style>
-    * { 
-      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif !important; 
-      box-sizing: border-box; 
-      -webkit-tap-highlight-color: transparent; 
+    * {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    body { 
-      background: radial-gradient(circle at 50% 10%, #2e266f 0%, #1a1642 50%, #0d0b24 100%); 
-      min-height: 100vh; 
-      color: white; 
-      font-size: 14px; 
+    body {
+      background: radial-gradient(circle at 12% 15%, #dbeafe 0%, #ede9fe 38%, #fce7f3 72%, #fff1f2 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
     }
-    .glass-box { 
-      background: rgba(255, 255, 255, 0.08); 
-      backdrop-filter: blur(20px); 
+    .clay-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(255, 255, 255, 0.18); 
-      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.5);
+      border-radius: 30px;
+      border: 2px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 18px 38px -12px rgba(79, 70, 229, 0.16), inset 0 -3px 6px rgba(0, 0, 0, 0.02);
     }
-    @keyframes floatHero {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-8px) scale(1.02); }
+    .hero-arena {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 48%, #0e7490 100%);
+      border-radius: 32px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 22px 44px -12px rgba(49, 46, 129, 0.45);
     }
-    .hero-float { animation: floatHero 2.5s ease-in-out infinite; }
-    
-    .subject-tab-active {
-      background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%) !important;
-      color: #ffffff !important;
-      border-color: rgba(255, 255, 255, 0.4) !important;
-      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
+    .clay-pill {
+      border-radius: 18px;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .mobile-scroll::-webkit-scrollbar { height: 4px; }
-    .mobile-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 9999px; }
+    .clay-pill:hover:not(:disabled) { transform: translateY(-2px); }
+    .clay-pill:active:not(:disabled) { transform: scale(0.97); }
+
+    .nav-tab {
+      padding: 9px 14px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 12px;
+      color: #475569;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+    .nav-tab:not(.active):hover { background: #f1f5f9; color: #0f172a; }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-soft { animation: floatSoft 2.6s ease-in-out infinite; }
+
+    @keyframes pulseGreen {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    }
+    .online-lamp-on {
+      animation: pulseGreen 1.6s infinite;
+    }
+
+    .custom-scroll::-webkit-scrollbar { height: 5px; width: 5px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #a5b4fc; border-radius: 9999px; }
   </style>
 </head>
-<body class="flex justify-center items-start pb-24 select-none">
+<body class="pb-24 p-3 sm:p-5 select-none">
 
-  <div class="w-full max-w-lg p-3 sm:p-5 space-y-4">
-    
-    <!-- ส่วนหัว Header ด้านบน -->
-    <div class="flex justify-between items-center bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/15 shadow-lg">
-      <div class="flex items-center gap-2.5">
-        <a href="index.html" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition active:scale-95">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+  <div class="max-w-4xl mx-auto space-y-4">
+
+    <!-- 1. Top Navigation Header -->
+    <header class="clay-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 flex items-center justify-center shadow-xs active:scale-95 transition" title="กลับหน้าแรก">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
         </a>
         <div>
-          <span class="font-black text-sm text-amber-300 tracking-wide block leading-tight">NURSE HERO ARENA</span>
-          <span class="text-[10px] text-indigo-200">คลังข้อสอบ 8 วิชาสภาการพยาบาล</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xl">🎯</span>
+            <h1 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">NURSE HERO EXAM ARENA</h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-[10px] font-black">8 วิชาสภาฯ</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-semibold">คลังข้อสอบเสมือนตาม Blueprint สถาบันพระบรมราชชนก & สภาการพยาบาล</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 text-xs font-black">
-        <button onclick="openAddQuestionModal()" id="btnAddQuestionBtn" class="hidden px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-xs">
-          <i class="fa-solid fa-plus"></i> เพิ่มข้อสอบ
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <a id="driveStudyLink" href="#" target="_blank" rel="noopener noreferrer" class="clay-pill px-3 py-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-black flex items-center gap-1.5">
+          <span>📚</span> <span>คลังสื่อทบทวน</span>
+        </a>
+        <button onclick="openAddQuestionModal()" id="btnAddQuestionBtn" class="hidden clay-pill px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black flex items-center gap-1">
+          <span>➕</span> <span>เพิ่มข้อสอบ</span>
         </button>
-        <span class="px-3 py-1.5 bg-amber-500/25 border border-amber-400/50 rounded-xl text-amber-300 flex items-center gap-1.5 shadow-sm font-mono">
+        <div class="px-3 py-1.5 rounded-2xl bg-amber-100 border border-amber-300 text-amber-900 text-xs font-black font-mono flex items-center gap-1 shadow-xs">
           <span>🪙</span> <span id="coinDisplay">0</span>
-        </span>
+        </div>
       </div>
-    </div>
+    </header>
 
-    <!-- บัตรตัวละครฮีโร่และระดับหมวกพยาบาล (Tamagotchi Leveling) -->
-    <div class="glass-box rounded-3xl p-5 text-center relative overflow-hidden">
-      <div class="inline-block px-3.5 py-1 bg-indigo-600/70 rounded-full text-xs font-black border border-indigo-400/50 mb-2 shadow-sm">
-        <span id="rankBadgeText">Rank: หมวกขาวล้วน (Lv.1)</span>
-      </div>
+    <!-- 2. Hero Profile + Live Study Light Bar (เปิดไฟทำข้อสอบ) -->
+    <section class="hero-arena p-4 sm:p-5 text-white space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="heroEmoji" class="w-16 h-16 rounded-3xl bg-white/15 border border-white/25 flex items-center justify-center text-4xl float-soft shadow-inner shrink-0">
+            🐣
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="rankBadgeText" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px]">Lv.1 · หมวกขาวล้วน</span>
+              <span id="streakBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-amber-200 font-bold text-[10px]">🔥 ต่อเนื่อง 0 ข้อ</span>
+            </div>
+            <h2 id="heroNameText" class="text-sm sm:text-base font-black text-white leading-tight">น้องพยาบาลฝึกหัด</h2>
+            <p id="userEmailSub" class="text-[11px] text-indigo-200 font-medium"></p>
+          </div>
+        </div>
 
-      <div class="w-24 h-24 mx-auto my-1 flex items-center justify-center hero-float">
-        <div id="heroEmoji" class="text-6xl filter drop-shadow-[0_12px_24px_rgba(99,102,241,0.6)]">
-          🐣
+        <!-- เปิดไฟทำข้อสอบ (YPT-Style Study Light) -->
+        <div class="bg-slate-950/45 border border-white/15 rounded-2xl p-3 flex items-center justify-between gap-3 sm:min-w-[270px]">
+          <div class="flex items-center gap-2.5">
+            <span id="studyLightDot" class="w-3.5 h-3.5 rounded-full bg-slate-500 inline-block shrink-0"></span>
+            <div>
+              <div id="studyLightStatusText" class="text-[11px] font-black text-slate-200">💡 ไฟทำข้อสอบ: ปิดอยู่</div>
+              <div class="flex items-center gap-2">
+                <span id="studyLightTimer" class="font-mono text-sm font-black text-emerald-300">00:00:00</span>
+                <span id="studyLightStage" class="text-[10px] text-indigo-200 font-semibold">พร้อมเริ่มติว</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="btnToggleStudyLight" onclick="toggleStudyLight()" class="clay-pill px-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] shadow-md shrink-0">
+            💡 เปิดไฟ
+          </button>
         </div>
       </div>
 
-      <h2 id="heroNameText" class="text-base font-black text-white">น้องพยาบาลฝึกหัด</h2>
-      <p class="text-xs text-indigo-200 mt-0.5">ตอบข้อสอบสะสม Coins เพื่ออัปเกรดแถบหมวกวิชาชีพ</p>
-
-      <!-- หลอดความก้าวหน้า EXP -->
-      <div class="mt-3.5 text-left">
-        <div class="flex justify-between text-[11px] font-bold text-indigo-200 mb-1">
-          <span>ความก้าวหน้าสู่แถบหมวกขั้นถัดไป</span>
-          <span id="expTextDisplay" class="font-mono">0 / 150 EXP</span>
+      <!-- EXP Progress + Quick Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+        <div class="sm:col-span-2 space-y-1">
+          <div class="flex justify-between text-[11px] font-bold text-indigo-100">
+            <span>ความก้าวหน้าสู่แถบหมวกขั้นถัดไป</span>
+            <span id="expTextDisplay" class="font-mono">0 / 150 EXP</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-950/60 p-0.5 border border-white/15 overflow-hidden">
+            <div id="expBarFill" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 transition-all duration-500" style="width: 4%;"></div>
+          </div>
         </div>
-        <div class="w-full bg-black/50 h-3 rounded-full overflow-hidden p-0.5 border border-white/15">
-          <div id="expBarFill" class="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 h-full rounded-full transition-all duration-500 shadow-sm" style="width: 15%;"></div>
+        <div class="flex gap-2 justify-end">
+          <button onclick="feedAction(30, 20)" class="clay-pill px-3 py-1.5 bg-rose-500/90 hover:bg-rose-500 text-white text-[11px] font-black shadow-sm">
+            🧪 ป้อนยา (-30🪙)
+          </button>
+          <button onclick="feedAction(60, 50)" class="clay-pill px-3 py-1.5 bg-amber-500/90 hover:bg-amber-500 text-slate-950 text-[11px] font-black shadow-sm">
+            📜 อ่านตำรา (-60🪙)
+          </button>
         </div>
       </div>
+    </section>
 
-      <!-- ปุ่มฟื้นฟู/ป้อนอาหารตัวละคร -->
-      <div class="grid grid-cols-2 gap-2.5 mt-4">
-        <button onclick="feedAction(30, 20)" class="py-2.5 px-3 bg-gradient-to-r from-rose-500 to-pink-600 hover:opacity-95 rounded-2xl font-bold text-xs shadow-md active:scale-95 transition flex items-center justify-center gap-1.5">
-          <span>🧪</span> <span>ป้อนยา (-30🪙/+20 EXP)</span>
-        </button>
-        <button onclick="feedAction(60, 50)" class="py-2.5 px-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:opacity-95 rounded-2xl font-bold text-xs shadow-md active:scale-95 transition flex items-center justify-center gap-1.5">
-          <span>📜</span> <span>อ่านตำรา (-60🪙/+50 EXP)</span>
-        </button>
+    <!-- 3. Main Feature Tabs -->
+    <nav class="clay-card p-1.5 flex gap-1.5 overflow-x-auto custom-scroll">
+      <button id="tabPractice" onclick="switchMainTab('practice')" class="nav-tab active">⚔️ ฝึกทำข้อสอบ (8 วิชา)</button>
+      <button id="tabBlueprint" onclick="switchMainTab('blueprint')" class="nav-tab">📋 Blueprint ข้อสอบ</button>
+      <button id="tabProgress" onclick="switchMainTab('progress')" class="nav-tab">📈 พัฒนาการ & รีวิวให้ดาว</button>
+      <button id="tabMonitor" onclick="switchMainTab('monitor')" class="nav-tab">🟢 ห้องสอบออนไลน์ & สถิติ</button>
+    </nav>
+
+    <!-- ==================== TAB 1: ฝึกทำข้อสอบ ==================== -->
+    <section id="viewPractice" class="space-y-4">
+      <!-- 8 Subject Cards Strip -->
+      <div class="clay-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-slate-800">เลือกรายวิชาหรือโหมดจำลองสอบ</h3>
+            <p class="text-[11px] text-slate-500 font-medium">คลิกเลือกวิชาเพื่อดูจำนวนข้อสอบและฝึกทำตาม Blueprint</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="startMockBoardSet(10)" class="clay-pill px-3 py-1.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-black shadow-sm">
+              🏆 จำลองสอบรวบยอด (10 ข้อรวม 8 วิชา)
+            </button>
+          </div>
+        </div>
+
+        <div id="subjectCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       </div>
-    </div>
 
-    <!-- ดันเจี้ยนคลังข้อสอบ 8 วิชาสภาการพยาบาล -->
-    <div class="glass-box rounded-3xl p-4 sm:p-5 space-y-3.5">
-      <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
+      <!-- Filter & Mode Controls + Active Quiz Area -->
+      <div class="clay-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-indigo-600">รายวิชาที่เลือก</span>
+            <h3 id="currentSubjectLabel" class="text-base font-black text-slate-900">การพยาบาลมารดาและทารก</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <select id="cognitiveFilter" onchange="onFilterChange()" class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700 outline-none">
+              <option value="all">ทุกระดับการวัด</option>
+              <option value="ความรู้/จำ">ความรู้/จำ</option>
+              <option value="เข้าใจ">เข้าใจ</option>
+              <option value="นำไปใช้/วิเคราะห์">นำไปใช้/วิเคราะห์</option>
+            </select>
+            <button onclick="startSubjectSet(5)" class="clay-pill px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-black text-xs">
+              ⏱️ ทำเป็นชุด (5 ข้อ)
+            </button>
+            <button onclick="startSubjectSet(10)" class="clay-pill px-3 py-1.5 bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 font-black text-xs">
+              📝 ทำเป็นชุด (10 ข้อ)
+            </button>
+          </div>
+        </div>
+
+        <div id="quizBox" class="space-y-3">
+          <div class="p-6 text-center text-slate-400 text-xs font-bold">กำลังเตรียมคลังข้อสอบ...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BLUEPRINT 8 วิชา ==================== -->
+    <section id="viewBlueprint" class="hidden space-y-4">
+      <div class="clay-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-black text-slate-900">📋 ขอบเขตเนื้อหาข้อสอบความรู้รวบยอด (Blueprint 2568)</h2>
+            <p class="text-xs text-slate-500 font-medium">คณะพยาบาลศาสตร์ สถาบันพระบรมราชชนก · รวม 8 รายวิชา 310 ข้อตามผังข้อสอบ</p>
+          </div>
+          <a id="driveStudyLink2" href="#" target="_blank" rel="noopener noreferrer" class="clay-pill px-3.5 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-black shadow-sm">
+            📂 เปิดสื่อทบทวนก่อนสอบ (Google Drive)
+          </a>
+        </div>
+        <div id="blueprintList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: พัฒนาการ & รีวิวให้ดาว ==================== -->
+    <section id="viewProgress" class="hidden space-y-4">
+      <div class="clay-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-black text-slate-900">📈 พัฒนาการรายวิชาของคุณ</h2>
+            <p class="text-xs text-slate-500 font-medium">วิเคราะห์ความแม่นยำทั้ง 8 รายวิชาเพื่อวางแผนอ่านทบทวนก่อนสอบสภาฯ</p>
+          </div>
+          <span id="weakestSubjectBadge" class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-black">กำลังวิเคราะห์...</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+            <div class="text-[11px] font-bold text-indigo-600">ทำข้อสอบแล้ว</div>
+            <div id="statTotalAnswered" class="text-2xl font-black text-indigo-950">0</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <div class="text-[11px] font-bold text-emerald-600">ตอบถูก</div>
+            <div id="statTotalCorrect" class="text-2xl font-black text-emerald-800">0</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-cyan-50 border border-cyan-100">
+            <div class="text-[11px] font-bold text-cyan-700">ความแม่นยำรวม</div>
+            <div id="statAccuracyPct" class="text-2xl font-black text-cyan-900">0%</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100">
+            <div class="text-[11px] font-bold text-amber-700">เวลาติวสะสม</div>
+            <div id="statStudyMins" class="text-2xl font-black text-amber-900">0 นาที</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-100 p-3">
+          <canvas id="subjectChart" height="150"></canvas>
+        </div>
+
+        <div id="subjectMasteryList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- รีวิวให้ดาวข้อสอบเสมือน -->
+      <div class="clay-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-black text-slate-900">⭐ ประเมินผลและรีวิวให้ดาวข้อสอบเสมือน</h2>
+            <p class="text-xs text-slate-500 font-medium">ให้คะแนนความยากง่าย ความชัดเจนของเฉลย และข้อเสนอแนะเพื่อพัฒนาคลังข้อสอบ</p>
+          </div>
+          <div id="avgRatingBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">⭐ 5.0 / 5.0</div>
+        </div>
+
+        <form id="reviewForm" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">เลือกรายวิชาที่รีวิว</label>
+              <select id="reviewSubject" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold outline-none"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ให้คะแนนดาว (1–5 ดาว)</label>
+              <div id="starPicker" class="flex items-center gap-1.5 text-2xl cursor-pointer">
+                <button type="button" data-star="1" class="star-btn text-amber-400">★</button>
+                <button type="button" data-star="2" class="star-btn text-amber-400">★</button>
+                <button type="button" data-star="3" class="star-btn text-amber-400">★</button>
+                <button type="button" data-star="4" class="star-btn text-amber-400">★</button>
+                <button type="button" data-star="5" class="star-btn text-amber-400">★</button>
+                <span id="starLabel" class="text-xs font-black text-amber-700 ml-2">5 ดาว (ดีเยี่ยม)</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ความคิดเห็น / ข้อเสนอแนะ</label>
+            <textarea id="reviewComment" rows="2" maxlength="500" placeholder="เช่น โจทย์ตรง Blueprint มาก เฉลยละเอียดเข้าใจง่าย..." class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-medium outline-none focus:border-indigo-500"></textarea>
+          </div>
+          <button type="submit" class="clay-pill w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-cyan-600 text-white text-xs font-black shadow-md">
+            ส่งรีวิวให้ดาว ⭐
+          </button>
+        </form>
+
+        <div id="reviewsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ห้องสอบออนไลน์ & สถิติ ==================== -->
+    <section id="viewMonitor" class="hidden space-y-4">
+      <div class="clay-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block online-lamp-on"></span>
+              <span>ห้องสอบออนไลน์ (นักศึกษาที่เปิดไฟทำข้อสอบ)</span>
+            </h2>
+            <p class="text-xs text-slate-500 font-medium">อาจารย์และเพื่อนร่วมรุ่นสามารถเห็นสถานะออนไลน์สีเขียวและเวลาที่ใช้ทำข้อสอบแบบเรียลไทม์</p>
+          </div>
+          <button onclick="refreshLiveMonitor()" class="clay-pill px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔄 รีเฟรช</button>
+        </div>
+
+        <div id="liveStudentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="clay-card p-4 sm:p-5 space-y-3">
+        <h3 class="text-sm font-black text-slate-900">📊 สถิติการเข้าใช้งานระบบคลังข้อสอบเสมือน</h3>
+        <div id="systemUsageStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL เพิ่มข้อสอบใหม่สำหรับอาจารย์ -->
+  <div id="addQuestionModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-[32px] max-w-lg w-full p-6 space-y-4 shadow-2xl border border-white max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex justify-between items-center border-b pb-2.5">
+        <h3 class="text-base font-black text-slate-900 flex items-center gap-1.5">
+          <span>📝</span> <span>เพิ่มข้อสอบใหม่ในคลัง</span>
+        </h3>
+        <button onclick="closeAddQuestionModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">เลือกรายวิชา</label>
+            <select id="modalSubject" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-semibold outline-none"></select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">ระดับการวัด (Blueprint)</label>
+            <select id="modalCognitive" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-semibold outline-none">
+              <option value="ความรู้/จำ">ความรู้/จำ</option>
+              <option value="เข้าใจ">เข้าใจ</option>
+              <option value="นำไปใช้/วิเคราะห์" selected>นำไปใช้/วิเคราะห์</option>
+            </select>
+          </div>
+        </div>
+
         <div>
-          <h3 class="font-black text-sm text-white flex items-center gap-1.5">
-            <span>⚔️ ดันเจี้ยนคลังข้อสอบเสมือน</span>
-          </h3>
-          <span class="text-[10px] text-amber-300 font-bold" id="currentSubjectLabel">การพยาบาลผู้ใหญ่</span>
+          <label class="block font-bold text-slate-700 mb-1">โจทย์คำถาม / สถานการณ์ (Clinical Scenario)</label>
+          <textarea id="modalQuestionText" rows="3" placeholder="ระบุโจทย์คำถามทางการพยาบาล..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-medium outline-none focus:border-indigo-500"></textarea>
         </div>
-        <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full font-bold">+20 🪙 / +30 EXP</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div><label class="block font-bold text-slate-600 mb-0.5">ตัวเลือก A</label><input type="text" id="modalChoiceA" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2"></div>
+          <div><label class="block font-bold text-slate-600 mb-0.5">ตัวเลือก B</label><input type="text" id="modalChoiceB" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2"></div>
+          <div><label class="block font-bold text-slate-600 mb-0.5">ตัวเลือก C</label><input type="text" id="modalChoiceC" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2"></div>
+          <div><label class="block font-bold text-slate-600 mb-0.5">ตัวเลือก D</label><input type="text" id="modalChoiceD" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2"></div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-emerald-700 mb-1">เฉลยข้อที่ถูกต้อง</label>
+          <select id="modalAnswer" class="w-full bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-emerald-800 font-bold outline-none">
+            <option value="A">ข้อ A</option><option value="B">ข้อ B</option><option value="C">ข้อ C</option><option value="D">ข้อ D</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">คำอธิบายเหตุผลอย่างละเอียด (Rationale)</label>
+          <textarea id="modalExplanation" rows="2" placeholder="อธิบายเหตุผลว่าทำไมข้อนี้ถูก..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-medium outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div><label class="block font-bold text-slate-700 mb-1">แหล่งอ้างอิง</label><input type="text" id="modalReference" placeholder="เช่น สภาการพยาบาล / กรมอนามัย" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2"></div>
+          <div><label class="block font-bold text-slate-700 mb-1">ลิงก์อ้างอิง (URL)</label><input type="url" id="modalRefUrl" placeholder="https://..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2"></div>
+        </div>
       </div>
 
-      <!-- แถบเลื่อนเลือกรายวิชา -->
-      <div class="flex gap-1.5 overflow-x-auto pb-1.5 mobile-scroll text-xs">
-        <button onclick="selectSubject('การพยาบาลผู้ใหญ่', this)" class="sub-tab px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 font-bold whitespace-nowrap subject-tab-active">ผู้ใหญ่</button>
-        <button onclick="selectSubject('การพยาบาลผู้สูงอายุ', this)" class="sub-tab px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 font-bold whitespace-nowrap">ผู้สูงอายุ</button>
-        <button onclick="selectSubject('การพยาบาลมารดา ทารก และการผดุงครรภ์', this)" class="sub-tab px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 font-bold whitespace-nowrap">แม่และเด็ก</button>
-        <button onclick="selectSubject('การพยาบาลเด็กและวัยรุ่น', this)" class="sub-tab px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 font-bold whitespace-nowrap">เด็กและวัยรุ่น</button>
-        <button onclick="selectSubject('การพยาบาลสุขภาพจิตและจิตเวช', this)" class="sub-tab px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 font-bold whitespace-nowrap">จิตเวช</button>
-        <button onclick="selectSubject('การพยาบาลอนามัยชุมชน', this)" class="sub-tab px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 font-bold whitespace-nowrap">อนามัยชุมชน</button>
-        <button onclick="selectSubject('การรักษาพยาบาลขั้นต้น', this)" class="sub-tab px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 font-bold whitespace-nowrap">รักษาขั้นต้น</button>
-        <button onclick="selectSubject('กฎหมาย จริยธรรม และวิชาชีพ', this)" class="sub-tab px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 font-bold whitespace-nowrap">กฎหมาย/จริยธรรม</button>
-      </div>
-
-      <!-- กล่องแสดงข้อสอบ -->
-      <div id="quizBox" class="space-y-3 pt-1">
-        <div class="p-6 text-center text-indigo-200 text-xs font-semibold">กำลังโหลดข้อสอบจากคลัง...</div>
+      <div class="pt-2 flex gap-2">
+        <button onclick="saveQuestionFromModal()" class="clay-pill flex-1 py-2.5 bg-gradient-to-r from-indigo-600 to-cyan-600 text-white font-black shadow-md">บันทึกเข้าคลังข้อสอบ</button>
+        <button onclick="closeAddQuestionModal()" class="clay-pill px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">ยกเลิก</button>
       </div>
     </div>
-
   </div>
 
   <script>
@@ -152,298 +426,757 @@
       { lv: 1, name: "หมวกขาวล้วน", title: "น้องพยาบาลฝึกหัด (Pre-Clinic)", icon: "🐣", maxExp: 150 },
       { lv: 2, name: "แถบเฉียง 1 ขีด", title: "พยาบาลฝึกปฏิบัติวอร์ด (Junior Ward)", icon: "👩‍⚕️", maxExp: 300 },
       { lv: 3, name: "แถบเฉียง 2 ขีด", title: "พยาบาลชำนาญการเวชปฏิบัติ (Senior)", icon: "🩺", maxExp: 500 },
-      { lv: 4, name: "หมวกแถบดำวิชาชีพ", title: "ผู้พิชิตสภาการพยาบาล (Board Master)", icon: "🦸‍♀️", maxExp: 800 }
+      { lv: 4, name: "หมวกแถบดำวิชาชีพ", title: "ผู้พิชิตสภาการพยาบาล (Board Master)", icon: "🦸‍♀️", maxExp: 900 }
     ];
 
-    let currentStudentId = localStorage.getItem('current_student_id') || "STU-09";
-    let activeSubject = "การพยาบาลผู้ใหญ่";
+    const session = requireLogin();
+    const userEmail = session?.email || "guest";
+    const PROGRESS_KEY = `nursenote_exam_progress:${userEmail}`;
+    const LIVE_KEY = "nursenote_exam_live_sessions";
+    const REVIEWS_KEY = "nursenote_exam_reviews";
+    const USAGE_KEY = "nursenote_exam_usage_stats";
+    const BP_CHECK_KEY = `nursenote_bp_checks:${userEmail}`;
 
-    // เก็บคำถามปัจจุบันไว้ในหน่วยความจำ ไม่ฝังข้อมูลลงใน onclick (กันอักขระพิเศษทำให้ปุ่มพัง)
+    let activeSubject = EXAM_BLUEPRINT_META[0].subject;
     let currentQuestion = null;
+    let examSetState = null; // null = single practice mode, object = timed set mode
+    let setTimerInterval = null;
+    let selectedStar = 5;
+    let subjectChartInstance = null;
+
+    // Study Light state
+    let studyLightOn = false;
+    let studyStartMs = 0;
+    let studyInterval = null;
 
     function esc(s) {
-      return String(s === undefined || s === null ? '' : s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function readProgress() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+        if (p && typeof p === "object") return p;
+      } catch (e) {}
+      return { coins: 0, exp: 0, level: 1, streak: 0, totalAnswered: 0, totalCorrect: 0, studySeconds: 0, bySubject: {} };
+    }
+
+    function saveProgress(p) {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+      updateHeroUI(p);
+    }
+
+    function formatHMS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return [h, m, r].map(v => String(v).padStart(2, "0")).join(":");
     }
 
     window.onload = function() {
-      const s = requireLogin();
-      if (!s) return;
-      if (s.isAdmin) {
-        document.getElementById('btnAddQuestionBtn').classList.remove('hidden');
+      if (!session) return;
+      document.getElementById("driveStudyLink").href = STUDY_DRIVE_URL;
+      document.getElementById("driveStudyLink2").href = STUDY_DRIVE_URL;
+      document.getElementById("userEmailSub").textContent = `${session.name || userEmail} · ${session.email}`;
+
+      if (session.isAdmin) {
+        document.getElementById("btnAddQuestionBtn").classList.remove("hidden");
       }
-      loadStudentData();
-      loadQuestions(activeSubject);
+
+      populateSubjectDropdowns();
+      recordUsageVisit();
+      const prog = readProgress();
+      updateHeroUI(prog);
+      renderSubjectCards();
+      loadSingleQuestion();
+      renderBlueprint();
+      initStarPicker();
+      renderReviews();
+      refreshLiveMonitor();
+
+      // Sync remote student coins/exp if Apps Script returns it
+      apiGet({ action: "getDashboard", studentId: localStorage.getItem("current_student_id") || userEmail }).then(d => {
+        if (d && d.studentInfo) {
+          const cur = readProgress();
+          cur.coins = Math.max(cur.coins, Number(d.studentInfo.coins || 0));
+          cur.exp = Math.max(cur.exp, Number(d.studentInfo.exp || 0));
+          cur.level = Math.max(cur.level, Number(d.studentInfo.level || 1));
+          saveProgress(cur);
+        }
+      }).catch(() => {});
     };
 
-    function selectSubject(sub, btn) {
-      activeSubject = sub;
-      document.getElementById('currentSubjectLabel').textContent = sub;
-      document.querySelectorAll('.sub-tab').forEach(el => el.classList.remove('subject-tab-active'));
-      if (btn) btn.classList.add('subject-tab-active');
-      loadQuestions(sub);
+    window.addEventListener("beforeunload", () => {
+      if (studyLightOn) stopStudyLight(true);
+    });
+
+    function populateSubjectDropdowns() {
+      const opts = EXAM_BLUEPRINT_META.map(m => `<option value="${esc(m.subject)}">${m.icon} ${esc(m.subject)}</option>`).join("");
+      document.getElementById("modalSubject").innerHTML = opts;
+      document.getElementById("reviewSubject").innerHTML = opts;
     }
 
-    async function loadStudentData() {
+    function updateHeroUI(p) {
+      const lv = Math.min(CAP_RANKS.length, Math.max(1, p.level || 1));
+      const rank = CAP_RANKS[lv - 1];
+      document.getElementById("coinDisplay").textContent = p.coins || 0;
+      document.getElementById("rankBadgeText").textContent = `Lv.${lv} · ${rank.name}`;
+      document.getElementById("heroNameText").textContent = rank.title;
+      document.getElementById("heroEmoji").textContent = rank.icon;
+      document.getElementById("streakBadge").textContent = `🔥 ต่อเนื่อง ${p.streak || 0} ข้อ`;
+      document.getElementById("expTextDisplay").textContent = `${p.exp || 0} / ${rank.maxExp} EXP`;
+      document.getElementById("expBarFill").style.width = Math.max(4, Math.min(100, Math.round(((p.exp || 0) / rank.maxExp) * 100))) + "%";
+    }
+
+    // ================= 1. เปิดไฟทำข้อสอบ (LIVE STUDY LIGHT) =================
+    function toggleStudyLight() {
+      if (studyLightOn) stopStudyLight(false);
+      else startStudyLight();
+    }
+
+    function startStudyLight() {
+      studyLightOn = true;
+      studyStartMs = Date.now();
+      document.getElementById("studyLightDot").className = "w-3.5 h-3.5 rounded-full bg-emerald-400 inline-block shrink-0 online-lamp-on";
+      document.getElementById("studyLightStatusText").textContent = "🟢 กำลังเปิดไฟทำข้อสอบ (ออนไลน์)";
+      const btn = document.getElementById("btnToggleStudyLight");
+      btn.textContent = "⏹️ ปิดไฟ";
+      btn.className = "clay-pill px-3 py-2 bg-rose-500 hover:bg-rose-400 text-white font-black text-[11px] shadow-md shrink-0";
+
+      syncLiveSession(true, 0);
+      studyInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - studyStartMs) / 1000);
+        document.getElementById("studyLightTimer").textContent = formatHMS(sec);
+        const stage = sec >= 2700 ? "🔥 โหมดไฟลุก!" : sec >= 900 ? "🩺 ตั้งใจติวเข้ม" : "📖 กำลังฝึกทำข้อสอบ";
+        document.getElementById("studyLightStage").textContent = stage;
+        if (sec % 15 === 0) syncLiveSession(true, sec);
+      }, 1000);
+    }
+
+    function stopStudyLight(silent) {
+      const sec = studyStartMs ? Math.floor((Date.now() - studyStartMs) / 1000) : 0;
+      studyLightOn = false;
+      if (studyInterval) { clearInterval(studyInterval); studyInterval = null; }
+      document.getElementById("studyLightDot").className = "w-3.5 h-3.5 rounded-full bg-slate-500 inline-block shrink-0";
+      document.getElementById("studyLightStatusText").textContent = "💡 ไฟทำข้อสอบ: ปิดอยู่";
+      document.getElementById("studyLightStage").textContent = "พร้อมเริ่มติว";
+      const btn = document.getElementById("btnToggleStudyLight");
+      btn.textContent = "💡 เปิดไฟ";
+      btn.className = "clay-pill px-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] shadow-md shrink-0";
+
+      if (sec > 0) {
+        const p = readProgress();
+        p.studySeconds = (p.studySeconds || 0) + sec;
+        saveProgress(p);
+      }
+      syncLiveSession(false, sec);
+      if (!silent && sec >= 5) {
+        Swal.fire({ icon: "success", title: "บันทึกเวลาฝึกทำข้อสอบแล้ว!", text: `รอบนี้คุณเปิดไฟทำข้อสอบนาน ${formatHMS(sec)}`, timer: 1800, showConfirmButton: false });
+      }
+    }
+
+    async function syncLiveSession(isOnline, elapsedSec) {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(LIVE_KEY) || "[]"); } catch (e) {}
+      if (!Array.isArray(list)) list = [];
+      list = list.filter(x => x.email !== userEmail);
+      if (isOnline) {
+        list.unshift({
+          email: userEmail,
+          name: session?.name || userEmail.split("@")[0],
+          subject: activeSubject,
+          startedAt: new Date(studyStartMs || Date.now()).toISOString(),
+          elapsedSec: elapsedSec || 0,
+          updatedAt: new Date().toISOString()
+        });
+      }
+      localStorage.setItem(LIVE_KEY, JSON.stringify(list.slice(0, 50)));
+
+      // Sync to Supabase system_settings if available
       try {
-        const data = await apiGet({ action: 'getDashboard', studentId: currentStudentId });
-        if (data.studentInfo) updateUI(data.studentInfo);
-      } catch(e) {}
+        if (window.NurseSupabase && NurseSupabase.enabled) {
+          const client = await NurseSupabase.init();
+          if (client) {
+            const { data } = await client.from("system_settings").select("value").eq("key", LIVE_KEY).maybeSingle();
+            let remoteList = Array.isArray(data?.value) ? data.value : [];
+            const cutoff = Date.now() - 2 * 60 * 60 * 1000;
+            remoteList = remoteList.filter(x => x.email !== userEmail && Date.parse(x.updatedAt || 0) > cutoff);
+            if (isOnline) remoteList.unshift(list[0]);
+            await client.from("system_settings").upsert({
+              key: LIVE_KEY,
+              value: remoteList.slice(0, 80),
+              description: "สถานะนักศึกษาเปิดไฟทำข้อสอบออนไลน์"
+            }, { onConflict: "key" });
+          }
+        }
+      } catch (e) {}
     }
 
-    function updateUI(stu) {
-      document.getElementById('coinDisplay').textContent = stu.coins || 0;
-      const lv = stu.level || 1;
-      const rank = CAP_RANKS[Math.min(lv - 1, CAP_RANKS.length - 1)];
-      document.getElementById('rankBadgeText').textContent = `Rank: ${rank.name} (Lv.${lv})`;
-      document.getElementById('heroNameText').textContent = rank.title;
-      document.getElementById('heroEmoji').textContent = rank.icon;
-      document.getElementById('expTextDisplay').textContent = `${stu.exp || 0} / ${rank.maxExp} EXP`;
-      document.getElementById('expBarFill').style.width = Math.min(100, Math.floor(((stu.exp || 0) / rank.maxExp) * 100)) + "%";
+    async function refreshLiveMonitor() {
+      const grid = document.getElementById("liveStudentsGrid");
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(LIVE_KEY) || "[]"); } catch (e) {}
+      try {
+        if (window.NurseSupabase && NurseSupabase.enabled) {
+          const client = await NurseSupabase.init();
+          if (client) {
+            const { data } = await client.from("system_settings").select("value").eq("key", LIVE_KEY).maybeSingle();
+            if (Array.isArray(data?.value)) list = data.value;
+          }
+        }
+      } catch (e) {}
+
+      const cutoff = Date.now() - 2 * 60 * 60 * 1000;
+      list = (list || []).filter(x => Date.parse(x.updatedAt || 0) > cutoff);
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="sm:col-span-2 p-6 text-center bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-500 font-bold">ยังไม่มีนักศึกษาเปิดไฟทำข้อสอบออนไลน์ในขณะนี้ — ลองกดปุ่ม "💡 เปิดไฟ" ด้านบนเพื่อเริ่มติวได้เลย!</div>`;
+      } else {
+        grid.innerHTML = list.map(u => {
+          const liveSec = Math.max(u.elapsedSec || 0, Math.floor((Date.now() - Date.parse(u.startedAt || u.updatedAt)) / 1000));
+          return `
+            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-3 h-3 rounded-full bg-emerald-500 online-lamp-on shrink-0"></span>
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-slate-900 truncate">${esc(u.name)}</div>
+                  <div class="text-[11px] font-bold text-emerald-700 truncate">📖 ${esc(u.subject)}</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="font-mono text-xs font-black text-emerald-800">${formatHMS(liveSec)}</div>
+                <div class="text-[10px] text-emerald-600 font-bold">กำลังทำข้อสอบ</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // System usage stats
+      let usage = { visits: 1, solved: 0, correct: 0 };
+      try { usage = Object.assign(usage, JSON.parse(localStorage.getItem(USAGE_KEY) || "{}")); } catch (e) {}
+      const p = readProgress();
+      const acc = usage.solved ? Math.round((usage.correct / usage.solved) * 100) : (p.totalAnswered ? Math.round((p.totalCorrect / p.totalAnswered) * 100) : 0);
+      document.getElementById("systemUsageStats").innerHTML = `
+        <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100"><div class="text-[11px] font-bold text-indigo-600">เข้าใช้งานระบบ</div><div class="text-xl font-black text-indigo-950">${usage.visits} ครั้ง</div></div>
+        <div class="p-3 rounded-2xl bg-cyan-50 border border-cyan-100"><div class="text-[11px] font-bold text-cyan-700">ข้อสอบที่ทำรวม</div><div class="text-xl font-black text-cyan-950">${Math.max(usage.solved, p.totalAnswered || 0)} ข้อ</div></div>
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100"><div class="text-[11px] font-bold text-emerald-700">ความแม่นยำเฉลี่ย</div><div class="text-xl font-black text-emerald-900">${acc}%</div></div>
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100"><div class="text-[11px] font-bold text-amber-700">ออนไลน์ตอนนี้</div><div class="text-xl font-black text-amber-900">${list.length} คน</div></div>
+      `;
     }
 
-    
-    // ดึงข้อสอบจาก Local Storage + ฐานข้อมูลในเครื่อง
+    function recordUsageVisit() {
+      let u = { visits: 0, solved: 0, correct: 0 };
+      try { u = Object.assign(u, JSON.parse(localStorage.getItem(USAGE_KEY) || "{}")); } catch (e) {}
+      u.visits += 1;
+      localStorage.setItem(USAGE_KEY, JSON.stringify(u));
+    }
+
+    function recordUsageSolve(isCorrect) {
+      let u = { visits: 1, solved: 0, correct: 0 };
+      try { u = Object.assign(u, JSON.parse(localStorage.getItem(USAGE_KEY) || "{}")); } catch (e) {}
+      u.solved += 1;
+      if (isCorrect) u.correct += 1;
+      localStorage.setItem(USAGE_KEY, JSON.stringify(u));
+    }
+
+    // ================= 2. 8 SUBJECTS & QUIZ ENGINE =================
     function getCombinedQuestions(sub) {
       let custom = [];
-      try {
-        const saved = localStorage.getItem('nursenote_custom_questions');
-        if (saved) custom = JSON.parse(saved);
-      } catch(e) {}
-      const predefined = (typeof COMPREHENSIVE_NURSING_QUESTIONS !== 'undefined') ? COMPREHENSIVE_NURSING_QUESTIONS : [];
-      const combined = [...custom, ...predefined];
-      return combined.filter(q => q.subject === sub);
+      try { custom = JSON.parse(localStorage.getItem("nursenote_custom_questions") || "[]"); } catch (e) {}
+      const all = [...custom, ...(typeof COMPREHENSIVE_NURSING_QUESTIONS !== "undefined" ? COMPREHENSIVE_NURSING_QUESTIONS : [])];
+      if (!sub || sub === "ALL") return all;
+      return all.filter(q => q.subject === sub);
+    }
+
+    function renderSubjectCards() {
+      const p = readProgress();
+      const grid = document.getElementById("subjectCardsGrid");
+      grid.innerHTML = EXAM_BLUEPRINT_META.map(m => {
+        const isActive = m.subject === activeSubject;
+        const list = getCombinedQuestions(m.subject);
+        const st = (p.bySubject && p.bySubject[m.subject]) || { answered: 0, correct: 0 };
+        const pct = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+        return `
+          <button type="button" onclick="selectSubject('${esc(m.subject)}')"
+                  class="clay-pill text-left p-3 rounded-2xl border-2 transition ${isActive ? 'border-indigo-500 bg-indigo-50/90 shadow-md' : 'border-slate-100 bg-white hover:border-indigo-200'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br ${m.gradient} text-white flex items-center justify-center text-base shadow-xs">${m.icon}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${m.bgSoft} border">${list.length} ข้อ</span>
+            </div>
+            <div class="mt-2 text-xs font-black text-slate-800 truncate">${esc(m.shortName)}</div>
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-500 mt-0.5">
+              <span>แม่นยำ ${pct}%</span>
+              <span>ผัง ${m.totalBlueprint} ข้อ</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectSubject(sub) {
+      activeSubject = sub;
+      examSetState = null;
+      if (setTimerInterval) { clearInterval(setTimerInterval); setTimerInterval = null; }
+      document.getElementById("currentSubjectLabel").textContent = sub;
+      renderSubjectCards();
+      loadSingleQuestion();
+      if (studyLightOn) syncLiveSession(true, Math.floor((Date.now() - studyStartMs) / 1000));
+    }
+
+    function onFilterChange() {
+      if (!examSetState) loadSingleQuestion();
+    }
+
+    function getFilteredPool(sub) {
+      const cog = document.getElementById("cognitiveFilter").value;
+      let pool = getCombinedQuestions(sub);
+      if (cog !== "all") {
+        const filtered = pool.filter(q => q.cognitiveLevel === cog);
+        if (filtered.length > 0) pool = filtered;
+      }
+      return pool;
+    }
+
+    function loadSingleQuestion() {
+      const container = document.getElementById("quizBox");
+      const pool = getFilteredPool(activeSubject);
+      if (!pool.length) {
+        container.innerHTML = `<div class="p-6 text-center text-slate-400 text-xs font-bold">ยังไม่มีข้อสอบในหมวดนี้</div>`;
+        return;
+      }
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      currentQuestion = q;
+      renderQuestionCard(q, false);
+    }
+
+    function startSubjectSet(count) {
+      const pool = [...getFilteredPool(activeSubject)].sort(() => Math.random() - 0.5).slice(0, count);
+      startExamSet(`ชุดฝึก ${activeSubject} (${pool.length} ข้อ)`, pool);
+    }
+
+    function startMockBoardSet(count) {
+      const pool = [...getCombinedQuestions("ALL")].sort(() => Math.random() - 0.5).slice(0, count);
+      document.getElementById("currentSubjectLabel").textContent = "🏆 จำลองสอบรวบยอดรวม 8 วิชา";
+      startExamSet(`จำลองสอบสภาฯ (${pool.length} ข้อ)`, pool);
+    }
+
+    function startExamSet(title, items) {
+      if (setTimerInterval) clearInterval(setTimerInterval);
+      examSetState = {
+        title,
+        items,
+        index: 0,
+        answers: {},
+        startedAt: Date.now()
+      };
+      if (!studyLightOn) startStudyLight();
+      renderQuestionCard(items[0], true);
+      setTimerInterval = setInterval(() => {
+        const el = document.getElementById("setElapsedBadge");
+        if (el && examSetState) el.textContent = "⏱️ " + formatHMS(Math.floor((Date.now() - examSetState.startedAt) / 1000));
+      }, 1000);
+    }
+
+    function renderQuestionCard(q, isSetMode) {
+      const container = document.getElementById("quizBox");
+      const setHeader = isSetMode ? `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-2xl px-3.5 py-2 text-xs">
+          <span class="font-black text-indigo-900">${esc(examSetState.title)} · ข้อที่ ${examSetState.index + 1}/${examSetState.items.length}</span>
+          <span id="setElapsedBadge" class="font-mono font-black text-indigo-700">⏱️ ${formatHMS(Math.floor((Date.now() - examSetState.startedAt) / 1000))}</span>
+        </div>
+      ` : "";
+
+      const choiceBtn = (k, text) => `
+        <button type="button" onclick="${isSetMode ? `answerSetQuestion('${k}')` : `checkAnswer('${k}')`}"
+                class="clay-pill w-full text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-xs sm:text-sm font-semibold text-slate-800 flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-indigo-700 font-black flex items-center justify-center shrink-0 text-xs">${k}</span>
+          <span class="leading-relaxed">${esc(text)}</span>
+        </button>
+      `;
+
+      container.innerHTML = `
+        ${setHeader}
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-black">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${esc(q.questionId || "EXAM")}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-800">${esc(q.cognitiveLevel || "วิเคราะห์")}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${esc(q.difficulty || "ปานกลาง")}</span>
+            </div>
+            <span class="text-slate-500 font-bold">📌 ${esc(q.blueprintTopic || q.subject)}</span>
+          </div>
+
+          <p class="text-sm sm:text-[15px] font-bold text-slate-900 leading-relaxed bg-slate-50/80 p-4 rounded-2xl border border-slate-200">${esc(q.question)}</p>
+
+          <div class="space-y-2">
+            ${choiceBtn("A", q.choiceA)}
+            ${choiceBtn("B", q.choiceB)}
+            ${choiceBtn("C", q.choiceC)}
+            ${choiceBtn("D", q.choiceD)}
+          </div>
+        </div>
+      `;
+    }
+
+    function applyQuestionOutcome(q, isCorrect) {
+      recordUsageSolve(isCorrect);
+      const p = readProgress();
+      p.totalAnswered = (p.totalAnswered || 0) + 1;
+      if (isCorrect) {
+        p.totalCorrect = (p.totalCorrect || 0) + 1;
+        p.streak = (p.streak || 0) + 1;
+        p.coins = (p.coins || 0) + 20;
+        p.exp = (p.exp || 0) + 30;
+      } else {
+        p.streak = 0;
+        p.exp = (p.exp || 0) + 5; // ได้ EXP ความพยายามเล็กน้อย
+      }
+      const rank = CAP_RANKS[Math.min(CAP_RANKS.length - 1, (p.level || 1) - 1)];
+      if (p.exp >= rank.maxExp && (p.level || 1) < CAP_RANKS.length) {
+        p.exp -= rank.maxExp;
+        p.level = (p.level || 1) + 1;
+        confetti({ particleCount: 55, spread: 70, origin: { y: 0.6 } });
+      }
+      if (!p.bySubject) p.bySubject = {};
+      const subStat = p.bySubject[q.subject] || { answered: 0, correct: 0 };
+      subStat.answered += 1;
+      if (isCorrect) subStat.correct += 1;
+      p.bySubject[q.subject] = subStat;
+      saveProgress(p);
+      renderSubjectCards();
+      if (isCorrect) apiPost("submitExamResult", { studentId: userEmail, coins: 20, exp: 30 }).catch(() => {});
+    }
+
+    function buildRefHtml(q) {
+      const refText = esc(q.reference || "สภาการพยาบาล");
+      const url = q.referenceUrl || STUDY_DRIVE_URL;
+      return `
+        <div class="mt-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-left space-y-1">
+          <div class="text-[11px] font-bold text-indigo-900">📚 แหล่งอ้างอิง: ${refText}</div>
+          <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-black text-cyan-700 hover:underline">
+            🔗 คลิกเปิดฐานข้อมูล/แนวทางอ้างอิงจริง ↗
+          </a>
+        </div>
+      `;
+    }
+
+    function checkAnswer(selected) {
+      const q = currentQuestion;
+      if (!q) return;
+      const isCorrect = selected === String(q.answer).trim();
+      applyQuestionOutcome(q, isCorrect);
+
+      Swal.fire({
+        icon: isCorrect ? "success" : "error",
+        title: isCorrect ? "ถูกต้อง! 🎉 (+20 🪙 / +30 EXP)" : `ยังไม่ถูก · เฉลยข้อ ${esc(q.answer)}`,
+        html: `
+          <div class="text-left text-xs space-y-2 mt-1 text-slate-800">
+            <div class="p-3 rounded-xl ${isCorrect ? "bg-emerald-50 border border-emerald-200 text-emerald-950" : "bg-rose-50 border border-rose-200 text-rose-950"} font-medium leading-relaxed">
+              ${esc(q.explanation)}
+            </div>
+            ${buildRefHtml(q)}
+          </div>
+        `,
+        confirmButtonText: "ข้อถัดไป ➔",
+        confirmButtonColor: "#4f46e5"
+      }).then(() => loadSingleQuestion());
+    }
+
+    function answerSetQuestion(choice) {
+      if (!examSetState) return;
+      const q = examSetState.items[examSetState.index];
+      examSetState.answers[examSetState.index] = choice;
+      const isCorrect = choice === String(q.answer).trim();
+      applyQuestionOutcome(q, isCorrect);
+
+      if (examSetState.index + 1 < examSetState.items.length) {
+        examSetState.index += 1;
+        renderQuestionCard(examSetState.items[examSetState.index], true);
+      } else {
+        finishExamSet();
+      }
+    }
+
+    function finishExamSet() {
+      if (setTimerInterval) { clearInterval(setTimerInterval); setTimerInterval = null; }
+      const st = examSetState;
+      examSetState = null;
+      const elapsedSec = Math.floor((Date.now() - st.startedAt) / 1000);
+      let score = 0;
+      const detailsHtml = st.items.map((q, i) => {
+        const picked = st.answers[i];
+        const ok = picked === String(q.answer).trim();
+        if (ok) score += 1;
+        return `
+          <div class="p-3.5 rounded-2xl border ${ok ? "bg-emerald-50/70 border-emerald-200" : "bg-rose-50/70 border-rose-200"} space-y-1.5 text-xs">
+            <div class="flex justify-between items-center font-black">
+              <span>ข้อ ${i + 1} · ${esc(q.subject)}</span>
+              <span class="${ok ? "text-emerald-700" : "text-rose-700"}">${ok ? "✅ ถูก" : `❌ ตอบ ${esc(picked)} (เฉลย ${esc(q.answer)})`}</span>
+            </div>
+            <p class="font-bold text-slate-800">${esc(q.question)}</p>
+            <p class="text-slate-700 leading-relaxed">${esc(q.explanation)}</p>
+            <a href="${esc(q.referenceUrl || STUDY_DRIVE_URL)}" target="_blank" rel="noopener noreferrer" class="inline-block font-black text-indigo-700 hover:underline">🔗 ${esc(q.reference)} ↗</a>
+          </div>
+        `;
+      }).join("");
+
+      const pct = Math.round((score / st.items.length) * 100);
+      if (pct >= 70) confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
+
+      document.getElementById("quizBox").innerHTML = `
+        <div class="space-y-4">
+          <div class="p-5 rounded-3xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white text-center space-y-1 shadow-lg">
+            <div class="text-xs font-bold opacity-90">${esc(st.title)}</div>
+            <div class="text-3xl font-black">${score} / ${st.items.length} (${pct}%)</div>
+            <div class="text-xs font-semibold">ใช้เวลา ${formatHMS(elapsedSec)}</div>
+          </div>
+          <div class="flex flex-wrap gap-2 justify-center">
+            <button onclick="loadSingleQuestion()" class="clay-pill px-5 py-2.5 bg-slate-900 text-white text-xs font-black">ฝึกทีละข้อต่อ</button>
+            <button onclick="switchMainTab('progress')" class="clay-pill px-5 py-2.5 bg-amber-100 text-amber-900 text-xs font-black">⭐ รีวิวให้ดาวข้อสอบชุดนี้</button>
+          </div>
+          <div class="space-y-2.5">${detailsHtml}</div>
+        </div>
+      `;
+    }
+
+    async function feedAction(cost, addExp) {
+      const p = readProgress();
+      if ((p.coins || 0) < cost) {
+        Swal.fire({ icon: "warning", title: "Coins ไม่พอ", text: `ต้องใช้ ${cost} 🪙 (ทำข้อสอบถูกได้ +20 🪙 ต่อข้อ)` });
+        return;
+      }
+      p.coins -= cost;
+      p.exp = (p.exp || 0) + addExp;
+      const rank = CAP_RANKS[Math.min(CAP_RANKS.length - 1, (p.level || 1) - 1)];
+      if (p.exp >= rank.maxExp && (p.level || 1) < CAP_RANKS.length) {
+        p.exp -= rank.maxExp;
+        p.level = (p.level || 1) + 1;
+        confetti({ particleCount: 55, spread: 70, origin: { y: 0.6 } });
+      }
+      saveProgress(p);
+      Swal.fire({ icon: "success", title: "อัปพลังสำเร็จ!", text: `+${addExp} EXP สู่แถบหมวกขั้นถัดไป`, timer: 1200, showConfirmButton: false });
+    }
+
+    // ================= 3. BLUEPRINT VIEW =================
+    function renderBlueprint() {
+      let checks = {};
+      try { checks = JSON.parse(localStorage.getItem(BP_CHECK_KEY) || "{}"); } catch (e) {}
+      document.getElementById("blueprintList").innerHTML = EXAM_BLUEPRINT_META.map(m => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${m.gradient} text-white flex items-center justify-center text-lg">${m.icon}</span>
+              <div>
+                <h3 class="text-xs sm:text-sm font-black text-slate-900">${esc(m.subject)}</h3>
+                <div class="text-[10px] font-bold text-slate-500">ข้อสอบจริง ${m.totalBlueprint} ข้อ · จำ ${m.cognitive.remember} / เข้าใจ ${m.cognitive.understand} / วิเคราะห์ ${m.cognitive.apply}</div>
+              </div>
+            </div>
+            <button onclick="selectSubject('${esc(m.subject)}'); switchMainTab('practice');" class="clay-pill px-2.5 py-1 bg-indigo-600 text-white text-[10px] font-black">ฝึกเลย</button>
+          </div>
+          <div class="space-y-1.5">
+            ${m.topics.map((t, idx) => {
+              const key = `${m.id}_${idx}`;
+              const checked = Boolean(checks[key]);
+              return `
+                <label class="flex items-start gap-2 text-[11px] font-medium text-slate-700 cursor-pointer">
+                  <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleBpCheck('${key}', this.checked)" class="mt-0.5 accent-indigo-600">
+                  <span class="${checked ? "line-through text-slate-400" : ""}">${esc(t)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleBpCheck(key, val) {
+      let checks = {};
+      try { checks = JSON.parse(localStorage.getItem(BP_CHECK_KEY) || "{}"); } catch (e) {}
+      checks[key] = val;
+      localStorage.setItem(BP_CHECK_KEY, JSON.stringify(checks));
+      renderBlueprint();
+    }
+
+    // ================= 4. PROGRESS CHART & STAR REVIEWS =================
+    function renderProgressDashboard() {
+      const p = readProgress();
+      const totalAns = p.totalAnswered || 0;
+      const totalCor = p.totalCorrect || 0;
+      const acc = totalAns ? Math.round((totalCor / totalAns) * 100) : 0;
+      document.getElementById("statTotalAnswered").textContent = totalAns;
+      document.getElementById("statTotalCorrect").textContent = totalCor;
+      document.getElementById("statAccuracyPct").textContent = `${acc}%`;
+      document.getElementById("statStudyMins").textContent = `${Math.round((p.studySeconds || 0) / 60)} นาที`;
+
+      const labels = [];
+      const values = [];
+      let weakest = null;
+
+      document.getElementById("subjectMasteryList").innerHTML = EXAM_BLUEPRINT_META.map(m => {
+        const st = (p.bySubject && p.bySubject[m.subject]) || { answered: 0, correct: 0 };
+        const pct = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+        labels.push(m.shortName);
+        values.push(pct);
+        if (!weakest || pct < weakest.pct) weakest = { name: m.shortName, pct };
+        return `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex justify-between items-center text-xs font-black">
+              <span>${m.icon} ${esc(m.subject)}</span>
+              <span class="text-indigo-700">${pct}% (${st.correct}/${st.answered})</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r ${m.gradient}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("weakestSubjectBadge").textContent = totalAns
+        ? `💡 แนะนำทบทวนเพิ่ม: ${weakest.name} (${weakest.pct}%)`
+        : "เริ่มทำข้อสอบเพื่อวิเคราะห์จุดอ่อน";
+
+      const ctx = document.getElementById("subjectChart").getContext("2d");
+      if (subjectChartInstance) subjectChartInstance.destroy();
+      subjectChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "ความแม่นยำ (%)",
+            data: values,
+            backgroundColor: ["#ec4899","#a855f7","#f97316","#6366f1","#14b8a6","#0ea5e9","#22c55e","#475569"],
+            borderRadius: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: { y: { beginAtZero: true, max: 100 } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function initStarPicker() {
+      const labels = ["", "1 ดาว (ต้องปรับปรุง)", "2 ดาว (พอใช้)", "3 ดาว (ปานกลาง)", "4 ดาว (ดีมาก)", "5 ดาว (ดีเยี่ยม)"];
+      document.querySelectorAll(".star-btn").forEach(btn => {
+        btn.onclick = () => {
+          selectedStar = Number(btn.dataset.star);
+          document.querySelectorAll(".star-btn").forEach(b => {
+            b.className = Number(b.dataset.star) <= selectedStar ? "star-btn text-amber-400" : "star-btn text-slate-300";
+          });
+          document.getElementById("starLabel").textContent = labels[selectedStar];
+        };
+      });
+
+      document.getElementById("reviewForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const subject = document.getElementById("reviewSubject").value;
+        const comment = document.getElementById("reviewComment").value.trim();
+        let reviews = [];
+        try { reviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "[]"); } catch (err) {}
+        if (!Array.isArray(reviews)) reviews = [];
+        reviews.unshift({
+          subject,
+          stars: selectedStar,
+          comment: comment || "ข้อสอบดีมาก ตรงตาม Blueprint",
+          author: session?.name || userEmail.split("@")[0],
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews.slice(0, 60)));
+        document.getElementById("reviewComment").value = "";
+        renderReviews();
+        Swal.fire({ icon: "success", title: "ขอบคุณสำหรับรีวิวให้ดาว! ⭐", timer: 1200, showConfirmButton: false });
+      };
+    }
+
+    function renderReviews() {
+      let reviews = [];
+      try { reviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "[]"); } catch (e) {}
+      if (!Array.isArray(reviews)) reviews = [];
+      const avg = reviews.length ? (reviews.reduce((s, r) => s + Number(r.stars || 5), 0) / reviews.length).toFixed(1) : "5.0";
+      document.getElementById("avgRatingBadge").textContent = `⭐ ${avg} / 5.0 (${reviews.length} รีวิว)`;
+      const box = document.getElementById("reviewsList");
+      if (!reviews.length) {
+        box.innerHTML = `<div class="p-4 text-center text-xs text-slate-400 font-bold">ยังไม่มีรีวิว — เป็นคนแรกที่ให้ดาวข้อสอบเสมือนได้เลย!</div>`;
+        return;
+      }
+      box.innerHTML = reviews.slice(0, 15).map(r => `
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+          <div class="flex justify-between items-center font-bold">
+            <span class="text-indigo-800">${esc(r.subject)}</span>
+            <span class="text-amber-500">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+          </div>
+          <p class="text-slate-700 font-medium">${esc(r.comment)}</p>
+          <div class="text-[10px] text-slate-400">โดย ${esc(r.author)} · ${new Date(r.createdAt).toLocaleString("th-TH")}</div>
+        </div>
+      `).join("");
+    }
+
+    // ================= 5. TAB SWITCH & ADD QUESTION =================
+    function switchMainTab(tab) {
+      ["practice", "blueprint", "progress", "monitor"].forEach(t => {
+        document.getElementById("view" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+      if (tab === "progress") renderProgressDashboard();
+      if (tab === "monitor") refreshLiveMonitor();
     }
 
     function openAddQuestionModal() {
-      document.getElementById('modalSubject').value = activeSubject;
-      document.getElementById('modalQuestionText').value = '';
-      document.getElementById('modalChoiceA').value = '';
-      document.getElementById('modalChoiceB').value = '';
-      document.getElementById('modalChoiceC').value = '';
-      document.getElementById('modalChoiceD').value = '';
-      document.getElementById('modalExplanation').value = '';
-      document.getElementById('modalReference').value = '';
-      document.getElementById('addQuestionModal').classList.remove('hidden');
+      document.getElementById("modalSubject").value = activeSubject;
+      ["modalQuestionText","modalChoiceA","modalChoiceB","modalChoiceC","modalChoiceD","modalExplanation","modalReference","modalRefUrl"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("addQuestionModal").classList.remove("hidden");
     }
 
     function closeAddQuestionModal() {
-      document.getElementById('addQuestionModal').classList.add('hidden');
+      document.getElementById("addQuestionModal").classList.add("hidden");
     }
 
     function saveQuestionFromModal() {
-      const subject = document.getElementById('modalSubject').value;
-      const question = document.getElementById('modalQuestionText').value.trim();
-      const choiceA = document.getElementById('modalChoiceA').value.trim();
-      const choiceB = document.getElementById('modalChoiceB').value.trim();
-      const choiceC = document.getElementById('modalChoiceC').value.trim();
-      const choiceD = document.getElementById('modalChoiceD').value.trim();
-      const answer = document.getElementById('modalAnswer').value;
-      const explanation = document.getElementById('modalExplanation').value.trim();
-      const reference = document.getElementById('modalReference').value.trim() || 'วิทยาลัยพยาบาลบรมราชชนนี ชัยนาท';
+      const subject = document.getElementById("modalSubject").value;
+      const cognitiveLevel = document.getElementById("modalCognitive").value;
+      const question = document.getElementById("modalQuestionText").value.trim();
+      const choiceA = document.getElementById("modalChoiceA").value.trim();
+      const choiceB = document.getElementById("modalChoiceB").value.trim();
+      const choiceC = document.getElementById("modalChoiceC").value.trim();
+      const choiceD = document.getElementById("modalChoiceD").value.trim();
+      const answer = document.getElementById("modalAnswer").value;
+      const explanation = document.getElementById("modalExplanation").value.trim();
+      const reference = document.getElementById("modalReference").value.trim() || "สภาการพยาบาล";
+      const referenceUrl = document.getElementById("modalRefUrl").value.trim() || STUDY_DRIVE_URL;
 
       if (!question || !choiceA || !choiceB) {
-        Swal.fire({ icon: 'warning', title: 'กรุณากรอกข้อมูล', text: 'ต้องระบุโจทย์และตัวเลือกอย่างน้อย 2 ข้อ' });
+        Swal.fire({ icon: "warning", title: "กรุณากรอกข้อมูล", text: "ต้องระบุโจทย์และตัวเลือกอย่างน้อย 2 ข้อ" });
         return;
       }
 
       let custom = [];
-      try {
-        const saved = localStorage.getItem('nursenote_custom_questions');
-        if (saved) custom = JSON.parse(saved);
-      } catch(e) {}
-
+      try { custom = JSON.parse(localStorage.getItem("nursenote_custom_questions") || "[]"); } catch (e) {}
       custom.unshift({
-        questionId: 'CUSTOM-' + Date.now().toString().slice(-4),
+        questionId: "CUSTOM-" + Date.now().toString().slice(-4),
         subject,
+        blueprintTopic: "ข้อสอบเพิ่มเติมโดยอาจารย์",
+        cognitiveLevel,
+        difficulty: "ปานกลาง",
         question,
         choiceA,
         choiceB,
-        choiceC: choiceC || '-',
-        choiceD: choiceD || '-',
+        choiceC: choiceC || "-",
+        choiceD: choiceD || "-",
         answer,
-        explanation: explanation || 'เฉลยตามหลักการพยาบาลวิชาชีพ',
-        reference
+        explanation: explanation || "เฉลยตามหลักการพยาบาลวิชาชีพ",
+        reference,
+        referenceUrl
       });
-
-      localStorage.setItem('nursenote_custom_questions', JSON.stringify(custom));
+      localStorage.setItem("nursenote_custom_questions", JSON.stringify(custom));
       closeAddQuestionModal();
-      loadQuestions(subject);
-      Swal.fire({ icon: 'success', title: 'เพิ่มข้อสอบสำเร็จ!', timer: 1200, showConfirmButton: false });
-    }
-
-    async function loadQuestions(sub) {
-      const container = document.getElementById('quizBox');
-      container.innerHTML = `<div class="p-6 text-center text-indigo-200 text-xs">กำลังโหลดข้อสอบวิชา ${esc(sub)}...</div>`;
-
-      try {
-        let list = getCombinedQuestions(sub);
-        try {
-          const res = await fetch(`${API_URL}?action=getExamQuestions&subject=${encodeURIComponent(sub)}`);
-          const apiList = await res.json();
-          if (Array.isArray(apiList) && apiList.length > 0) list = apiList;
-        } catch(e) {}
-        if (!list || list.length === 0) {
-          container.innerHTML = `
-            <div class="p-6 text-center text-slate-300 text-xs bg-white/5 rounded-2xl border border-white/10 space-y-1">
-              <div class="text-xl">📚</div>
-              <div class="font-bold">ยังไม่มีข้อสอบในหมวด ${esc(sub)}</div>
-              <div class="text-[11px] text-slate-400">อาจารย์กำลังนำเข้าข้อสอบเพิ่มเติมลงในคลัง</div>
-            </div>
-          `;
-          return;
-        }
-
-        // สุ่มหยิบข้อสอบมาแสดง 1 ข้อ
-        const q = list[Math.floor(Math.random() * list.length)];
-        currentQuestion = q;
-        const btn = (k, text) => `<button onclick="checkAnswer('${k}')" class="w-full text-left p-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] transition border border-white/10">${k}. ${esc(text)}</button>`;
-        container.innerHTML = `
-          <div class="bg-white/10 p-4 rounded-2xl border border-white/15 space-y-2.5">
-            <div class="flex justify-between items-center text-[10px] font-bold text-amber-300">
-              <span class="bg-indigo-900/60 px-2 py-0.5 rounded-lg border border-indigo-400/30">${esc(q.questionId || 'EXAM')}</span>
-              <span>เน้น: ${esc(q.yearLevel || 'ทุกชั้นปี')}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-white leading-relaxed font-semibold">${esc(q.question)}</p>
-            <div class="space-y-2 pt-1 text-xs">
-              ${btn('A', q.choiceA)}${btn('B', q.choiceB)}${btn('C', q.choiceC)}${btn('D', q.choiceD)}
-            </div>
-          </div>
-        `;
-      } catch(e) {
-        container.innerHTML = `<div class="p-6 text-center text-rose-400 text-xs">การเชื่อมต่อขัดข้อง กรุณาลองใหม่อีกครั้ง</div>`;
-      }
-    }
-
-    async function checkAnswer(selected) {
-      const q = currentQuestion;
-      if (!q) return;
-      const exp = esc(q.explanation);
-      const ref = esc(q.reference || 'สภาการพยาบาล');
-
-      if (selected === String(q.answer).trim()) {
-        await apiPost('submitExamResult', { studentId: currentStudentId, coins: 20, exp: 30 });
-        loadStudentData();
-        Swal.fire({
-          icon: 'success',
-          title: 'ถูกต้อง! 🎉',
-          html: `
-            <div class="text-left text-xs space-y-1.5 mt-2 text-slate-800">
-              <p class="font-bold text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">${exp}</p>
-              <p class="text-slate-500 font-semibold"><span class="text-indigo-600 font-bold">แหล่งอ้างอิง:</span> ${ref}</p>
-              <div class="font-black text-amber-600 text-center pt-1 text-sm">+20 Coins และ +30 EXP!</div>
-            </div>
-          `,
-          confirmButtonText: 'ข้อถัดไป'
-        }).then(() => loadQuestions(activeSubject));
-      } else {
-        Swal.fire({
-          icon: 'error',
-          title: 'ยังไม่ถูกต้อง!',
-          html: `
-            <div class="text-left text-xs space-y-1.5 mt-2 text-slate-800">
-              <p class="font-bold text-rose-800 bg-rose-50 p-2.5 rounded-xl border border-rose-200">เฉลยข้อ ${esc(q.answer)}</p>
-              <p class="text-slate-700 font-medium">${exp}</p>
-              <p class="text-slate-500 font-semibold"><span class="text-indigo-600 font-bold">แหล่งอ้างอิง:</span> ${ref}</p>
-            </div>
-          `,
-          confirmButtonText: 'ลองข้อถัดไป'
-        }).then(() => loadQuestions(activeSubject));
-      }
-    }
-
-    async function feedAction(cost, addExp) {
-      const d = await apiPost('feedHeroPet', { studentId: currentStudentId, cost: cost, addExp: addExp });
-      if (d.authRequired) return;
-      if (d.success) {
-        Swal.fire({ icon: 'success', title: 'ป้อนพลังสำเร็จ!', text: `+${addExp} EXP สู่แถบหมวกขั้นถัดไป` });
-        loadStudentData();
-      } else {
-        Swal.fire({ icon: 'warning', title: d.message });
-      }
+      selectSubject(subject);
+      Swal.fire({ icon: "success", title: "เพิ่มข้อสอบสำเร็จ!", timer: 1200, showConfirmButton: false });
     }
   </script>
-
-  <!-- MODAL เพิ่มข้อสอบใหม่สำหรับอาจารย์ -->
-  <div id="addQuestionModal" class="fixed inset-0 bg-black/75 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-white/20 rounded-[32px] max-w-lg w-full p-6 space-y-4 shadow-2xl text-white max-h-[90vh] overflow-y-auto mobile-scroll">
-      <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
-        <h3 class="text-base font-black text-amber-300 flex items-center gap-1.5">
-          <span>📝</span> <span>เพิ่มข้อสอบใหม่ในคลัง</span>
-        </h3>
-        <button onclick="closeAddQuestionModal()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:bg-white/20">✕</button>
-      </div>
-
-      <div class="space-y-3 text-xs">
-        <div>
-          <label class="block font-bold text-indigo-200 mb-1">เลือกรายวิชา</label>
-          <select id="modalSubject" class="w-full bg-slate-800 border border-white/15 rounded-xl p-2.5 text-white font-semibold outline-none">
-            <option value="การพยาบาลผู้ใหญ่">การพยาบาลผู้ใหญ่</option>
-            <option value="การพยาบาลผู้สูงอายุ">การพยาบาลผู้สูงอายุ</option>
-            <option value="การพยาบาลมารดา ทารก และการผดุงครรภ์">การพยาบาลมารดา ทารก และการผดุงครรภ์</option>
-            <option value="การพยาบาลเด็กและวัยรุ่น">การพยาบาลเด็กและวัยรุ่น</option>
-            <option value="การพยาบาลสุขภาพจิตและจิตเวช">การพยาบาลสุขภาพจิตและจิตเวช</option>
-            <option value="การพยาบาลอนามัยชุมชน">การพยาบาลอนามัยชุมชน</option>
-            <option value="การรักษาพยาบาลขั้นต้น">การรักษาพยาบาลขั้นต้น</option>
-            <option value="กฎหมาย จริยธรรม และวิชาชีพ">กฎหมาย จริยธรรม และวิชาชีพ</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block font-bold text-indigo-200 mb-1">โจทย์คำถาม / สถานการณ์ (Clinical Scenario)</label>
-          <textarea id="modalQuestionText" rows="3" placeholder="ระบุโจทย์คำถามทางการพยาบาล..." class="w-full bg-slate-800 border border-white/15 rounded-xl p-2.5 text-white font-medium outline-none focus:border-amber-400"></textarea>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div>
-            <label class="block font-bold text-slate-300 mb-0.5">ตัวเลือก A</label>
-            <input type="text" id="modalChoiceA" placeholder="ตัวเลือก A" class="w-full bg-slate-800 border border-white/15 rounded-xl p-2 text-white">
-          </div>
-          <div>
-            <label class="block font-bold text-slate-300 mb-0.5">ตัวเลือก B</label>
-            <input type="text" id="modalChoiceB" placeholder="ตัวเลือก B" class="w-full bg-slate-800 border border-white/15 rounded-xl p-2 text-white">
-          </div>
-          <div>
-            <label class="block font-bold text-slate-300 mb-0.5">ตัวเลือก C</label>
-            <input type="text" id="modalChoiceC" placeholder="ตัวเลือก C" class="w-full bg-slate-800 border border-white/15 rounded-xl p-2 text-white">
-          </div>
-          <div>
-            <label class="block font-bold text-slate-300 mb-0.5">ตัวเลือก D</label>
-            <input type="text" id="modalChoiceD" placeholder="ตัวเลือก D" class="w-full bg-slate-800 border border-white/15 rounded-xl p-2 text-white">
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-bold text-emerald-300 mb-1">เฉลยข้อที่ถูกต้อง</label>
-          <select id="modalAnswer" class="w-full bg-slate-800 border border-emerald-400/50 rounded-xl p-2.5 text-emerald-300 font-bold outline-none">
-            <option value="A">ข้อ A</option>
-            <option value="B">ข้อ B</option>
-            <option value="C">ข้อ C</option>
-            <option value="D">ข้อ D</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block font-bold text-amber-300 mb-1">คำอธิบายเหตุผลอย่างละเอียด (Rationale)</label>
-          <textarea id="modalExplanation" rows="2.5" placeholder="อธิบายเหตุผลว่าทำไมข้อนี้ถูก และข้ออื่นผิด..." class="w-full bg-slate-800 border border-white/15 rounded-xl p-2.5 text-white font-medium outline-none"></textarea>
-        </div>
-
-        <div>
-          <label class="block font-bold text-cyan-300 mb-1">แหล่งอ้างอิงทางวิชาการ (References / Guidelines)</label>
-          <input type="text" id="modalReference" placeholder="เช่น ตำราการพยาบาลผู้ใหญ่ เล่ม 2 หรือแนวทางสมาคม..." class="w-full bg-slate-800 border border-white/15 rounded-xl p-2.5 text-white font-medium outline-none">
-        </div>
-      </div>
-
-      <div class="pt-2 flex gap-2">
-        <button onclick="saveQuestionFromModal()" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-black rounded-xl shadow-md transition">
-          บันทึกเข้าคลังข้อสอบ
-        </button>
-        <button onclick="closeAddQuestionModal()" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl transition">
-          ยกเลิก
-        </button>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
