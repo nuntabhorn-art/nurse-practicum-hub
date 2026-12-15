@@ -934,12 +934,13 @@
 
           <p class="text-sm sm:text-[15px] font-bold text-slate-900 leading-relaxed bg-slate-50/80 p-4 rounded-2xl border border-slate-200">${esc(q.question)}</p>
 
-          <div class="space-y-2">
+          <div id="choicesList" class="space-y-2">
             ${choiceBtn("A", q.choiceA)}
             ${choiceBtn("B", q.choiceB)}
             ${choiceBtn("C", q.choiceC)}
             ${choiceBtn("D", q.choiceD)}
           </div>
+          <div id="setInlineFeedback" class="hidden"></div>
         </div>
       `;
     }
@@ -1023,10 +1024,55 @@
     function answerSetQuestion(choice) {
       if (!examSetState) return;
       const q = examSetState.items[examSetState.index];
+      if (examSetState.answers[examSetState.index] !== undefined) return;
       examSetState.answers[examSetState.index] = choice;
-      const isCorrect = choice === String(q.answer).trim();
+      const correctAns = String(q.answer).trim();
+      const isCorrect = choice === correctAns;
       applyQuestionOutcome(q, isCorrect);
 
+      // ล็อกปุ่มตัวเลือกและไฮไลต์สีถูก/ผิดทันที
+      const buttons = document.querySelectorAll("#choicesList button");
+      const keys = ["A", "B", "C", "D"];
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        const k = keys[idx];
+        if (k === correctAns) {
+          b.className = "w-full text-left p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-xs sm:text-sm font-bold text-emerald-950 flex items-start gap-2.5";
+        } else if (k === choice && !isCorrect) {
+          b.className = "w-full text-left p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-400 text-xs sm:text-sm font-bold text-rose-950 flex items-start gap-2.5";
+        } else {
+          b.className = "w-full text-left p-3.5 rounded-2xl bg-slate-50 border border-slate-200 opacity-60 text-xs sm:text-sm font-medium text-slate-500 flex items-start gap-2.5";
+        }
+      });
+
+      const isLast = examSetState.index + 1 >= examSetState.items.length;
+      const fb = document.getElementById("setInlineFeedback");
+      if (fb) {
+        fb.classList.remove("hidden");
+        fb.innerHTML = `
+          <div class="p-4 rounded-2xl border-2 ${isCorrect ? 'bg-emerald-50/90 border-emerald-300' : 'bg-rose-50/90 border-rose-300'} space-y-2.5 mt-2">
+            <div class="flex items-center justify-between flex-wrap gap-1">
+              <span class="text-xs sm:text-sm font-black ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+                ${isCorrect ? '✅ ถูกต้อง! (+20 🪙 / +30 EXP)' : `❌ ยังไม่ถูก · เฉลยข้อ ${esc(correctAns)}`}
+              </span>
+              <span class="text-[10px] font-bold text-slate-500">เฉลยกระชับท้ายข้อ</span>
+            </div>
+            <p class="text-xs text-slate-800 font-medium leading-relaxed">${esc(q.explanation)}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-black/5">
+              <a href="${esc(q.referenceUrl || DEFAULT_REF_URL)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-black text-indigo-700 hover:underline">
+                🔗 เปิด Paper อ้างอิง (${esc(q.reference || 'PubMed')}) ↗
+              </a>
+              <button type="button" onclick="nextSetQuestion()" class="clay-pill px-4 py-2 bg-gradient-to-r from-indigo-600 to-cyan-600 text-white text-xs font-black shadow-md">
+                ${isLast ? '🏆 ดูสรุปผลคะแนนชุดนี้' : 'ข้อถัดไป ➔'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function nextSetQuestion() {
+      if (!examSetState) return;
       if (examSetState.index + 1 < examSetState.items.length) {
         examSetState.index += 1;
         renderQuestionCard(examSetState.items[examSetState.index], true);
