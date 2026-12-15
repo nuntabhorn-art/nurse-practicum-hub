@@ -227,14 +227,18 @@
     if (error) setMessage(error.message||"รหัสไม่ถูกต้อง",true);
   }
   async function refreshCourses() {
-    const {data,error}=await sb.from("course_feedback_courses").select("id,title,program,year_levels,is_active").eq("is_active",true).order("title");
+    let query=sb.from("course_feedback_courses").select("id,title,program,year_levels,is_active").order("title");
+    if(profile?.role!=="admin") query=query.eq("is_active",true);
+    const {data,error}=await query;
     if (error) throw error;
     courses=data||[];
-    $("courseSelect").innerHTML=courses.length?courses.map(c=>`<option value="${c.id}">${escapeHtml(c.title)} — ${escapeHtml(c.program)}</option>`).join(""):'<option value="">ยังไม่มีรายวิชา</option>';
+    const activeCourses=courses.filter(c=>c.is_active);
+    $("courseSelect").innerHTML=activeCourses.length?activeCourses.map(c=>`<option value="${c.id}">${escapeHtml(c.title)} — ${escapeHtml(c.program)}</option>`).join(""):'<option value="">ยังไม่มีรายวิชา</option>';
     updateYears(); renderCourseAdmin();
   }
   function updateYears() {
-    const course=courses.find(c=>c.id===$("courseSelect").value) || courses[0];
+    const activeCourses=courses.filter(c=>c.is_active);
+    const course=activeCourses.find(c=>c.id===$("courseSelect").value) || activeCourses[0];
     const ys=(course?.year_levels||[]).filter(n=>[1,2,3,4].includes(Number(n)));
     $("yearSelect").innerHTML=ys.map(y=>`<option value="${y}">ปี ${y}</option>`).join("");
     if (!ys.length) $("yearSelect").innerHTML='<option value="">ไม่มีชั้นปีที่เปิด</option>';
@@ -341,7 +345,7 @@
     dashboardRows=rows;
     const terms=[...new Set(rows.map(r=>r.term).filter(Boolean))].sort().reverse();
     const oldCourse=$("dashCourse").value,oldTerm=$("dashTerm").value;
-    $("dashCourse").innerHTML='<option value="">ทุกรายวิชา</option>'+courses.map(c=>`<option value="${c.id}">${escapeHtml(c.title)}</option>`).join("");
+    $("dashCourse").innerHTML='<option value="">ทุกรายวิชา</option>'+courses.map(c=>`<option value="${c.id}">${escapeHtml(c.title)}${c.is_active?"":" (ปิดรับ)"}</option>`).join("");
     $("dashTerm").innerHTML='<option value="">ทุกภาคเรียน</option>'+terms.map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
     if(courses.some(c=>c.id===oldCourse)) $("dashCourse").value=oldCourse;
     if(terms.includes(oldTerm)) $("dashTerm").value=oldTerm;
@@ -415,7 +419,7 @@
 
   function renderCourseAdmin() {
     if(!profile||profile.role!=="admin") return;
-    $("courseAdminList").innerHTML=courses.map(c=>`<div class="flex flex-wrap justify-between items-center gap-2 rounded-xl border p-3"><div><strong>${escapeHtml(c.title)}</strong><div class="text-xs text-slate-500">${escapeHtml(c.program)} · ปี ${(c.year_levels||[]).join(", ")}</div></div><button data-archive="${c.id}" class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-700">ปิดรับประเมิน</button></div>`).join("")||'<p class="text-sm text-slate-500">ยังไม่มีรายวิชา</p>';
+    $("courseAdminList").innerHTML=courses.filter(c=>c.is_active).map(c=>`<div class="flex flex-wrap justify-between items-center gap-2 rounded-xl border p-3"><div><strong>${escapeHtml(c.title)}</strong><div class="text-xs text-slate-500">${escapeHtml(c.program)} · ปี ${(c.year_levels||[]).join(", ")}</div></div><button data-archive="${c.id}" class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-700">ปิดรับประเมิน</button></div>`).join("")||'<p class="text-sm text-slate-500">ยังไม่มีรายวิชา</p>';
     $("courseAdminList").querySelectorAll("[data-archive]").forEach(btn=>btn.addEventListener("click",async()=>{
       if(!(await Swal.fire({title:"ปิดรายวิชานี้?",text:"ผู้เรียนจะไม่เห็นวิชาในแบบประเมิน",icon:"warning",showCancelButton:true,confirmButtonText:"ปิดรับประเมิน",cancelButtonText:"ยกเลิก"})).isConfirmed)return;
       const {error}=await sb.from("course_feedback_courses").update({is_active:false}).eq("id",btn.dataset.archive);
