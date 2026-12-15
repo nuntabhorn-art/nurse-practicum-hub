@@ -459,7 +459,7 @@
   }));
   if(!hasConfig) setMessage("ยังไม่ได้ตั้งค่า Supabase ในหน้านี้",true);
   else sb.auth.getSession().then(({data})=>loadSession(data.session));
-  if(hasConfig) sb.auth.onAuthStateChange((_event,session)=>loadSession(session));
+  if(hasConfig) sb.auth.onAuthStateChange((_event,session)=>{ setTimeout(()=>loadSession(session),0); });
 })();
 </script>
 </body>
