@@ -113,20 +113,121 @@
     }
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Shared Nursenote visual language: pastel canvas, glossy cards, 3D illustrations. */
+:root{--ink:#302c65;--green:#635bcb;--mint:#f1efff;--line:#e8e5fc}
+body{background:radial-gradient(circle at 10% 18%,#cbe5fc 0%,#ded7fc 38%,#f7d8fc 72%,#fde4f3 100%);background-attachment:fixed;color:#29314f}
+.app-header{max-width:1040px;margin:20px auto 0;padding:17px 24px;background:rgba(255,255,255,.94);border:2px solid white;border-radius:32px;box-shadow:0 16px 36px -10px #6366f120;backdrop-filter:blur(25px)}
+.brand{color:#35296c;font-weight:800}.brand small{color:#8c83b4;letter-spacing:1.3px;font-size:9px;font-weight:600}
+.brand-icon{background:linear-gradient(145deg,#74c5ff,#6354e3);border:2px solid #ffffffd9;box-shadow:0 7px 14px #8273dc40,inset 0 2px 4px #ffffff70;border-radius:15px}
+.brand-icon span{color:#fff}.back-link{color:#7564a7;background:#f3efff;border-radius:30px;padding:10px 15px;font-weight:600}
+main.max-w-5xl{max-width:1100px;padding-top:22px}
+.experience-hero{background:linear-gradient(125deg,#302376 0%,#27215d 60%,#5140a0 100%);border:2px solid #ffffff60;border-radius:36px;box-shadow:0 20px 35px -14px #3c287380;min-height:255px;padding:31px 38px;margin-bottom:18px}
+.experience-hero:after{content:"";width:250px;height:250px;position:absolute;right:60px;top:-140px;border:35px solid #ffffff05;border-radius:50%}
+.eyebrow{color:#c6beff;font-weight:600;font-size:10px;letter-spacing:1.3px}.eyebrow span{background:#8ae8ff;box-shadow:0 0 10px #5ce4ff}
+.experience-hero h1{font-weight:700;line-height:1.55;font-size:34px;letter-spacing:-.4px;margin:15px 0}
+.hero-title-accent{color:#ffe6a5}.hero-description{color:#d6d0ff;line-height:1.9}
+.hero-tags span{background:#ffffff0c;border-color:#ffffff29;color:#eae5ff;font-size:10px;padding:7px 11px}
+.hero-art{width:225px;flex-shrink:0;position:relative;margin:0 20px 0 0;opacity:1;transform:none}
+.hero-image-stage{width:100%;aspect-ratio:1;background:linear-gradient(145deg,#fff,#e6e7ff);border:5px solid #ffffffaa;border-radius:48px;transform:rotate(6deg);box-shadow:0 16px 30px #100b4d40,inset 0 5px 8px #ffffffd9;display:grid;place-items:center;position:relative}
+.hero-image-stage img{width:100%;height:100%;object-fit:contain;border-radius:40px;mix-blend-mode:multiply;transform:rotate(-6deg) scale(1.04)}
+.hero-heart{position:absolute;right:-14px;bottom:4px;background:linear-gradient(145deg,#fff,#fce3ff);width:58px;height:58px;display:grid;place-items:center;border-radius:22px;border:3px solid white;box-shadow:0 9px 16px #20105a33;font-size:27px;transform:rotate(-12deg)}
+.privacy-note{background:#ffffffb8;border:1px solid white;color:#746a93;border-radius:18px;box-shadow:0 5px 15px #6b54a308;font-size:11px}
+.privacy-mark{color:#8f79cf}.panel{border:2px solid #fffffff2;border-radius:32px;background:#fffffff5;box-shadow:0 16px 32px -8px #6366f120,inset 0 -3px 6px #5c4c9205}
+#appPanel>div.panel:first-child{background:rgba(255,255,255,.77);border:2px solid #fff;border-radius:25px;padding:13px 19px;margin-bottom:18px;box-shadow:0 7px 16px #7961a60a}
+#appPanel>div.panel:first-child>div:before{background:linear-gradient(145deg,#c6e8ff,#dfceff);border:2px solid white;color:#7760b3;font-weight:700;box-shadow:0 4px 8px #7c5aba16}
+#signOutBtn{border:1px solid #e9e3f5;background:#fff;color:#89769f;font-weight:500}
+#staffTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;background:none;border-radius:0;overflow:visible;margin:0 0 25px;box-shadow:none}
+#staffTabs .feature-tab{position:relative;background:#ffffffea;color:#625581;border:3px solid #fff;border-radius:28px;padding:12px 10px 17px;box-shadow:0 10px 25px -6px #7360b829,inset 0 -3px 5px #8474a909;display:flex;flex-direction:column;align-items:center;gap:0;font-size:12px;min-width:0;white-space:normal;transition:transform .2s,box-shadow .2s}
+#staffTabs .tab:before{display:none}
+#staffTabs .feature-tab:hover{transform:translateY(-4px)}
+#staffTabs .feature-tab[aria-selected=true]{border-color:#aaa0f5;background:linear-gradient(160deg,#fff,#f3efff);box-shadow:0 12px 24px -7px #8d78d85c}
+.feature-image{display:block;width:100%;height:88px;border-radius:19px;overflow:hidden;margin-bottom:8px;background:#f7f4ff}
+.feature-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transform:scale(1.13)}
+#staffTabs .feature-tab:nth-child(2) .feature-image{background:#fff2f8}
+#staffTabs .feature-tab:nth-child(3) .feature-image{background:#eefbff}
+#staffTabs .feature-tab:nth-child(4) .feature-image{background:#fff9e6}
+.feature-title{font-weight:700;color:#4b3d73;font-size:12px}
+.feature-description{font-size:9px;color:#a295b2;font-weight:400;margin-top:4px}
+.active-indicator{position:absolute;bottom:-3px;left:calc(50% - 14px);width:28px;height:4px;background:transparent;border-radius:5px}
+[aria-selected=true] .active-indicator{background:#8d77df}
+#evaluateView,#dashboardView,#coursesView,#inboxView{border-radius:32px;padding:28px}
+h2.font-extrabold,h2.font-bold{font-weight:700;color:#44316f;font-size:20px}h3.font-bold{font-weight:600;color:#5a477c}
+#dashboardView>div:first-child p{font-size:11px;color:#9b8ba8}
+#dashboardView>div:nth-child(2){background:linear-gradient(120deg,#f4f1ff,#f8f5ff);border:1px solid #ece5fc;border-radius:22px;padding:18px}
+#dashboardView label{color:#8a77a4;font-weight:600;font-size:11px}
+select,input:not([type=checkbox]):not([type=radio]),textarea{border-color:#e8e1f4!important;color:#524167;border-radius:14px!important;box-shadow:inset 0 2px 4px #8971b506;font-size:12px!important}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:#aa95e3!important;box-shadow:0 0 0 4px #bba4f01f}
+.bg-blue-700,.bg-emerald-700{background:linear-gradient(135deg,#8f82ee,#6555cf)!important;border:1px solid #a99beb;box-shadow:0 7px 14px -5px #7d69cc70,inset 0 2px 3px #ffffff35}
+#downloadDashBtn{background:linear-gradient(135deg,#8b7ee6,#6755c7);border-radius:30px;padding:10px 17px;box-shadow:0 6px 13px #7963c433,inset 0 2px 3px #ffffff4d;font-weight:600}
+#refreshDashBtn{background:#f5f1ff;border-color:#eae2f7;border-radius:25px;color:#9684af}
+#dashboardNotice{color:#aa9ab7}
+#dashboardCards{gap:13px}
+#dashboardCards>div{border-radius:24px;padding:20px;background:linear-gradient(145deg,#eae4ff,#f5f0ff);border:2px solid #fdfaff;box-shadow:0 6px 12px #8f73bd13,inset 0 3px 5px #ffffffb3}
+#dashboardCards>div:nth-child(2){background:linear-gradient(145deg,#ffe4f1,#fff2f8);border-color:#fff8fc}
+#dashboardCards>div:nth-child(3){background:linear-gradient(145deg,#ddedff,#eef7ff);border-color:#f4fbff}
+#dashboardCards>div>div:first-child{color:#8c76ab;font-weight:500}
+#dashboardCards>div>div:last-child{color:#69519a;font-weight:700;font-size:32px;margin-top:10px}
+#dashboardCards>div:nth-child(2)>div:last-child{color:#bd6b9a}#dashboardCards>div:nth-child(3)>div:last-child{color:#618bc4}
+#dashboardCards>div:after{color:#b4a0d3}
+#dimensionSummary>div{border-radius:19px;border:1px solid #eee7f7;background:linear-gradient(135deg,#fff,#fdfbff);padding:16px}
+#dimensionSummary strong{color:#a594bc;font-weight:600}
+#dimensionSummary .bg-slate-100{background:#f0eafa;border-radius:30px}
+#dimensionSummary .bg-blue-600{background:linear-gradient(90deg,#bda6f7,#7f9aee)}
+#dimensionSummary .text-xs{color:#b2a4c1}
+#dashboardView th{background:#f5f0fc;color:#a18bb5}
+#dashboardView td{color:#9b87ad;border-bottom-color:#f1ebf8}
+#complaintSummary>p{border-color:#e9dff4;background:#fdfaff;color:#ab98bb;border-radius:19px}
+#evaluateView [role=tablist]{background:#f0e9fc;border-radius:20px;padding:6px;gap:5px}
+#evaluateView [role=tablist] button{border-radius:15px}
+.tab[aria-selected=true]{background:linear-gradient(135deg,#9987ed,#7161d0);color:white;box-shadow:0 5px 10px #9c83d125}
+#ratingRows fieldset{border:1px solid #e7def3;background:#fefcff;border-radius:20px;padding:17px}
+#ratingRows legend{color:#7b6694;font-weight:500}
+.rating label span{background:linear-gradient(145deg,#fff,#f3edfb);border-color:#e9e0f5;border-radius:14px;box-shadow:0 4px 7px #8e6db80a;color:#9a84b3}
+.rating input:checked+span{background:linear-gradient(135deg,#9a85ee,#7360d2);border-color:#b5a3f6;color:white;box-shadow:0 5px 10px #8a73cd35}
+#submissionForm>fieldset{background:#f9f4ff;border-color:#eaddf8;border-radius:22px}
+#submitBtn{border-radius:24px;padding:16px;font-weight:600}
+#inboxList>article{background:#fdfbff;border-color:#eee5f8;border-radius:25px}
+#loginPanel{max-width:620px;margin:25px auto}
+input[type=radio],input[type=checkbox]{accent-color:#8671dc}
+@media(max-width:600px){
+.app-header{margin:14px 16px 0;padding:14px 16px;border-radius:26px}.brand{font-size:17px}.brand small{font-size:8px}.back-link{padding:8px 10px;font-size:9px}
+main.max-w-5xl{padding-top:16px}
+.experience-hero{padding:25px 22px;border-radius:30px;min-height:215px}
+.experience-hero h1{font-size:26px;line-height:1.6;margin:12px 0}.eyebrow{font-size:7px;letter-spacing:.6px;max-width:100%}
+.hero-copy{width:65%;max-width:230px}.hero-description{font-size:9px;line-height:1.8}.desktop-break{display:none}
+.hero-tags{max-width:215px;gap:5px;margin-top:14px}.hero-tags span{font-size:7px;padding:5px 7px}
+.hero-art{position:absolute;right:16px;top:59px;width:100px;margin:0;opacity:1;transform:none}
+.hero-image-stage{border-radius:28px;border-width:3px}.hero-image-stage img{border-radius:23px}
+.hero-heart{width:34px;height:34px;right:-8px;bottom:-6px;border-radius:13px;border-width:2px;font-size:17px}
+.privacy-note{font-size:9px;border-radius:17px}
+#staffTabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:20px}
+#staffTabs .feature-tab{padding:9px 9px 14px;border-radius:25px;border-width:2px}
+.feature-image{height:90px;margin-bottom:7px;border-radius:18px}.feature-title{font-size:11px}.feature-description{font-size:8px}
+#evaluateView,#dashboardView,#coursesView,#inboxView{padding:22px 17px;border-radius:28px}
+h2.font-extrabold,h2.font-bold{font-size:17px}
+#dashboardCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#dashboardCards>div{border-radius:18px;padding:13px 9px;border-width:1px}
+#dashboardCards>div>div:first-child{font-size:8px}
+#dashboardCards>div>div:last-child{font-size:25px;margin-top:6px}
+#dashboardView>div:nth-child(2){padding:14px;border-radius:19px}
+#dimensionSummary>div{padding:14px;border-radius:17px}
+}
+
   </style>
 </head>
 <body>
   <header class="app-header">
-    <a href="index.html" class="brand"><span class="brand-icon">N<span>+</span></span><span>Nursenote<small>STUDENT EXPERIENCE</small></span></a>
+    <a href="index.html" class="brand"><span class="brand-icon">N<span>+</span></span><span>Nursenote<small>เสียงของนักศึกษา</small></span></a>
     <a href="index.html" class="back-link">กลับหน้าหลัก <span aria-hidden="true">↗</span></a>
   </header>
   <main class="max-w-5xl mx-auto px-4 py-6 pb-14">
     <section class="experience-hero">
-      <div class="hero-copy"><p class="eyebrow"><span></span> EVERY VOICE MATTERS</p>
-      <h1>ทุกเสียงของคุณ<br>ช่วยให้การเรียนรู้ดีขึ้น<span class="hero-dot">.</span></h1>
+      <div class="hero-copy"><p class="eyebrow"><span></span> STUDENT VOICE · เสียงของนักศึกษา</p>
+      <h1>เสียงของคุณ<br><span class="hero-title-accent">ทำให้เราเติบโต</span></h1>
       <p class="hero-description">ประเมินประสบการณ์ในรายวิชา ส่งข้อเสนอแนะ<br class="desktop-break"> และแจ้งข้อกังวลในการฝึกปฏิบัติ</p>
       <div class="hero-tags"><span>นักศึกษาพยาบาล · ปี 1–4</span><span>เลือกการเปิดเผยตัวตนได้</span></div></div>
-      <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 280 220" fill="none"><circle cx="145" cy="110" r="91" stroke="white" stroke-opacity=".1"/><circle cx="145" cy="110" r="65" stroke="white" stroke-opacity=".1"/><rect x="57" y="37" width="150" height="141" rx="26" fill="#f4fffb" transform="rotate(-8 57 37)"/><rect x="85" y="67" width="65" height="9" rx="4.5" fill="#bdd7d0" transform="rotate(-8 85 67)"/><path d="m87 104 10 8 14-22m-19 48 10 8 14-22" stroke="#198875" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="m128 104 47-7m-42 38 47-7" stroke="#d4e5df" stroke-width="7" stroke-linecap="round"/><rect x="166" y="120" width="78" height="58" rx="19" fill="#b9efd7"/><path d="M190 145h31m-31 9h20" stroke="#17634f" stroke-width="5" stroke-linecap="round"/><path d="m183 173-1 13 17-10" fill="#b9efd7"/><circle cx="218" cy="51" r="16" fill="#dce8a3"/><path d="m211 51 5 5 9-10" stroke="#3a5638" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-image-stage"><img src="icon-practicum.jpg" alt="" fetchpriority="high"><span class="hero-heart">💬</span></div></div>
     </section>
     <details class="privacy-note"><summary><span class="privacy-mark" aria-hidden="true">◈</span> ความเป็นส่วนตัวและการดูแลข้อมูล <span class="privacy-arrow" aria-hidden="true">＋</span></summary>
       <p>เลือกไม่ระบุตัวตนได้ โดยไม่ผูกชื่อ อีเมล หรือรหัสนักศึกษากับคำตอบในฐานข้อมูล หากเลือกแบบปกปิด ผู้ดูแลที่ได้รับอนุญาตจะเห็นอีเมลเพื่อติดตามเรื่อง ทั้งนี้ผู้ให้บริการอาจมีบันทึกทางเทคนิค โปรดหลีกเลี่ยงข้อมูลระบุตัวบุคคลที่ไม่จำเป็นในข้อความ หากมีอันตรายเร่งด่วน ให้ติดต่ออาจารย์ที่ไว้ใจหรือช่องทางช่วยเหลือของวิทยาลัยโดยตรง</p>
@@ -155,10 +256,10 @@
         <button id="signOutBtn" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">ออกจากระบบ</button>
       </div>
       <div id="staffTabs" class="hidden panel rounded-2xl p-2 mb-4 flex flex-wrap gap-2">
-        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="dashboard" aria-selected="false">แดชบอร์ด</button>
-        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="inbox" aria-selected="false">กล่องรับเรื่อง</button>
-        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="courses" aria-selected="false">จัดการรายวิชา</button>
-        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="evaluate" aria-selected="false">ส่งแบบประเมิน</button>
+        <button class="tab feature-tab" data-tab="dashboard" aria-selected="false"><span class="feature-image"><img src="icon-exam.jpg" alt="" loading="lazy"></span><span class="feature-title">แดชบอร์ด</span><span class="feature-description">ภาพรวมการประเมิน</span><span class="active-indicator" aria-hidden="true"></span></button>
+        <button class="tab feature-tab" data-tab="inbox" aria-selected="false"><span class="feature-image"><img src="icon-web.jpg" alt="" loading="lazy"></span><span class="feature-title">กล่องรับเรื่อง</span><span class="feature-description">รับฟังและติดตาม</span><span class="active-indicator" aria-hidden="true"></span></button>
+        <button class="tab feature-tab" data-tab="courses" aria-selected="false"><span class="feature-image"><img src="icon-fonmis.jpg" alt="" loading="lazy"></span><span class="feature-title">จัดการรายวิชา</span><span class="feature-description">วิชาและชั้นปี</span><span class="active-indicator" aria-hidden="true"></span></button>
+        <button class="tab feature-tab" data-tab="evaluate" aria-selected="false"><span class="feature-image"><img src="icon-practicum.jpg" alt="" loading="lazy"></span><span class="feature-title">ส่งแบบประเมิน</span><span class="feature-description">เล่าประสบการณ์ของคุณ</span><span class="active-indicator" aria-hidden="true"></span></button>
       </div>
 
       <section id="evaluateView" class="panel rounded-3xl p-5 sm:p-8">
