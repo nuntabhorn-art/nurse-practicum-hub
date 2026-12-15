@@ -653,10 +653,11 @@
         ${row.incident_category?`<p class="mt-2 font-semibold">${escapeHtml(row.incident_category)} · ${escapeHtml(row.impact_level||"")}</p>`:""}
         ${ratings?`<div class="mt-3">${ratings}</div>`:""}
         <p class="mt-3 whitespace-pre-wrap text-sm">${escapeHtml(row.comment||"")}</p>
-        <div class="mt-4 grid sm:grid-cols-[180px_1fr_auto] gap-2">
+        <div class="mt-4 grid sm:grid-cols-[180px_1fr_auto_auto] gap-2">
           <select class="statusInput rounded-lg border px-2 py-2 text-sm"><option value="new" ${row.status==="new"?"selected":""}>รับเรื่องใหม่</option><option value="reviewing" ${row.status==="reviewing"?"selected":""}>กำลังพิจารณา</option><option value="resolved" ${row.status==="resolved"?"selected":""}>ดำเนินการแล้ว</option></select>
           <input class="noteInput rounded-lg border px-3 py-2 text-sm" maxlength="2000" value="${escapeHtml(row.staff_note||"")}" placeholder="บันทึกภายในสำหรับผู้ดูแล">
           <button class="saveCase rounded-lg bg-slate-800 px-3 py-2 text-sm font-bold text-white">บันทึก</button>
+          <button class="deleteCase rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-100">🗑️ ลบ</button>
         </div></article>`;
     }).join("");
     $("inboxList").querySelectorAll(".saveCase").forEach(btn=>btn.addEventListener("click",async()=>{
@@ -666,6 +667,18 @@
       const {error}=await sb.from("course_feedback_submissions").update({status,staff_note}).eq("id",id);
       btn.disabled=false;
       if(error) Swal.fire("บันทึกไม่สำเร็จ",error.message,"error"); else Swal.fire({icon:"success",title:"บันทึกแล้ว",timer:900,showConfirmButton:false});
+    }));
+    $("inboxList").querySelectorAll(".deleteCase").forEach(btn=>btn.addEventListener("click",async()=>{
+      const card=btn.closest("[data-id]"), id=card.dataset.id;
+      const confirmRes=await Swal.fire({icon:"warning",title:"ลบรายการนี้ถาวร?",text:"ข้อมูลที่ลบจะไม่สามารถกู้คืนได้",showCancelButton:true,confirmButtonText:"ยืนยันลบ",cancelButtonText:"ยกเลิก",confirmButtonColor:"#dc2626"});
+      if(!confirmRes.isConfirmed) return;
+      btn.disabled=true;
+      const {error}=await sb.from("course_feedback_submissions").delete().eq("id",id);
+      btn.disabled=false;
+      if(error) return Swal.fire("ลบไม่สำเร็จ",error.message,"error");
+      card.remove();
+      if(!$("inboxList").querySelector("[data-id]")) $("inboxList").innerHTML='<p class="text-slate-500">ยังไม่มีรายการ</p>';
+      Swal.fire({icon:"success",title:"ลบรายการแล้ว",timer:1000,showConfirmButton:false});
     }));
   }
 

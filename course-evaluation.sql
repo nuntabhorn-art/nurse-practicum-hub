@@ -52,7 +52,7 @@ create table if not exists public.course_feedback_submissions (
   ratings jsonb,
   comment text not null check (length(trim(comment)) <= 5000),
   incident_category text,
-  impact_level text check (impact_level is null or impact_level in ('ทั่วไป','ต้องการให้ติดต่อกลับ','กระทบความปลอดภัย')),
+  impact_level text check (impact_level is null or impact_level in ('ทั่วไป','ต้องการให้ติดต่อกลับ','กระทบความปลอดภ���ย')),
   reporter_auth_uid uuid references public.profiles(id) on delete set null,
   reporter_email text,
   status text not null default 'new' check (status in ('new','reviewing','resolved')),
@@ -105,6 +105,9 @@ create policy "feedback submissions: college insert" on public.course_feedback_s
 drop policy if exists "feedback submissions: admin update" on public.course_feedback_submissions;
 create policy "feedback submissions: admin update" on public.course_feedback_submissions for update to authenticated
   using (public.is_course_feedback_admin()) with check (public.is_course_feedback_admin());
+drop policy if exists "feedback submissions: admin delete" on public.course_feedback_submissions;
+create policy "feedback submissions: admin delete" on public.course_feedback_submissions for delete to authenticated
+  using (public.is_course_feedback_admin() and lower(coalesce(auth.jwt()->>'email','')) = 'nuntabhorn@bcnchainat.ac.th');
 
 revoke all on public.course_feedback_courses from anon, authenticated;
 revoke all on public.course_feedback_submissions from anon, authenticated;
@@ -114,8 +117,8 @@ grant update (title, program, year_levels, is_active) on public.course_feedback_
 grant select on public.course_feedback_submissions to authenticated;
 grant insert (course_id, year_level, term, response_type, is_anonymous, ratings, comment, incident_category, impact_level) on public.course_feedback_submissions to authenticated;
 grant update (status, staff_note) on public.course_feedback_submissions to authenticated;
+grant delete on public.course_feedback_submissions to authenticated;
 revoke delete on public.course_feedback_courses from authenticated;
-revoke delete on public.course_feedback_submissions from authenticated;
 
 create or replace function public.set_feedback_reporter()
 returns trigger language plpgsql security invoker set search_path = public
@@ -127,7 +130,7 @@ begin
     new.reporter_auth_uid := auth.uid();
     new.reporter_email := lower(auth.jwt()->>'email');
     if new.reporter_auth_uid is null or new.reporter_email is null then
-      raise exception 'ต้องเข้าสู่ระบบก่อนส่งข้อมูลแบบปกปิดตัวตน';
+      raise exception 'ต้องเข้าสู่ระบบก่อ��ส่งข้อมูลแบบปกปิดตัวตน';
     end if;
   end if;
   new.updated_at := now();
