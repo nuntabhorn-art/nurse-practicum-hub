@@ -61,16 +61,16 @@ create table if not exists public.course_feedback_submissions (
   updated_at timestamptz not null default now(),
   check ((response_type = 'evaluation' and ratings is not null and jsonb_typeof(ratings) = 'object'
       and ratings ?& array['outcomes','knowledge','practice','supervision','resources','workload','respect','psychological_safety','fairness','coordination']
-      and ratings->>'outcomes' in ('1','2','3','4','5')
-      and ratings->>'knowledge' in ('1','2','3','4','5')
-      and ratings->>'practice' in ('1','2','3','4','5')
-      and ratings->>'supervision' in ('1','2','3','4','5')
-      and ratings->>'resources' in ('1','2','3','4','5')
-      and ratings->>'workload' in ('1','2','3','4','5')
-      and ratings->>'respect' in ('1','2','3','4','5')
-      and ratings->>'psychological_safety' in ('1','2','3','4','5')
-      and ratings->>'fairness' in ('1','2','3','4','5')
-      and ratings->>'coordination' in ('1','2','3','4','5')
+      and ratings->>'outcomes' in ('1','2','3','4','5','na')
+      and ratings->>'knowledge' in ('1','2','3','4','5','na')
+      and ratings->>'practice' in ('1','2','3','4','5','na')
+      and ratings->>'supervision' in ('1','2','3','4','5','na')
+      and ratings->>'resources' in ('1','2','3','4','5','na')
+      and ratings->>'workload' in ('1','2','3','4','5','na')
+      and ratings->>'respect' in ('1','2','3','4','5','na')
+      and ratings->>'psychological_safety' in ('1','2','3','4','5','na')
+      and ratings->>'fairness' in ('1','2','3','4','5','na')
+      and ratings->>'coordination' in ('1','2','3','4','5','na')
       and incident_category is null and impact_level is null)
     or (response_type = 'complaint' and length(trim(comment)) >= 10
       and incident_category is not null and impact_level is not null and ratings is null)),
