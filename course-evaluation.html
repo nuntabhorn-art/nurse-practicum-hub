@@ -225,7 +225,7 @@
     const {data,error}=await sb.from("profiles").select("id,email,full_name,role,is_active").eq("id",currentUser.id).maybeSingle();
     if(error||!data||!data.is_active) { await sb.auth.signOut(); setMessage("ไม่สามารถตรวจสอบสิทธิ์บัญชีได้ กรุณาติดต่อผู้ดูแล",true); return; }
     profile=data;
-    const isStaff=["admin","teacher"].includes(profile.role);
+    const isStaff=profile.role==="admin";
     $("loginPanel").classList.add("hidden"); $("appPanel").classList.remove("hidden");
     $("userLabel").textContent=profile.full_name||profile.email;
     $("roleLabel").textContent=isStaff?"อาจารย์/ผู้ดูแล":"นักศึกษา • "+profile.email;
@@ -293,7 +293,7 @@
     }));
   }
   function renderCourseAdmin() {
-    if(!profile||!["admin","teacher"].includes(profile.role)) return;
+    if(!profile||profile.role!=="admin") return;
     $("courseAdminList").innerHTML=courses.map(c=>`<div class="flex flex-wrap justify-between items-center gap-2 rounded-xl border p-3"><div><strong>${escapeHtml(c.title)}</strong><div class="text-xs text-slate-500">${escapeHtml(c.program)} · ปี ${(c.year_levels||[]).join(", ")}</div></div><button data-archive="${c.id}" class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-700">ปิดรับประเมิน</button></div>`).join("")||'<p class="text-sm text-slate-500">ยังไม่มีรายวิชา</p>';
     $("courseAdminList").querySelectorAll("[data-archive]").forEach(btn=>btn.addEventListener("click",async()=>{
       if(!(await Swal.fire({title:"ปิดรายวิชานี้?",text:"ผู้เรียนจะไม่เห็นวิชาในแบบประเมิน",icon:"warning",showCancelButton:true,confirmButtonText:"ปิดรับประเมิน",cancelButtonText:"ยกเลิก"})).isConfirmed)return;
@@ -304,7 +304,7 @@
   }
   async function addCourse(event) {
     event.preventDefault();
-    if(!profile||!["admin","teacher"].includes(profile.role)) return;
+    if(!profile||profile.role!=="admin") return;
     const years=[...document.querySelectorAll('input[name="courseYear"]:checked')].map(e=>Number(e.value));
     if(!years.length) return Swal.fire("เลือกชั้นปี","","warning");
     const {error}=await sb.from("course_feedback_courses").insert({title:$("newCourseName").value.trim(),program:$("newProgramName").value.trim(),year_levels:years,created_by:currentUser.id});
