@@ -83,7 +83,7 @@
 
           <fieldset id="ratingFieldset" class="space-y-4">
             <legend class="font-bold text-lg mb-2">ด้านการจัดการเรียนรู้</legend>
-            <p class="text-sm text-slate-500">ให้คะแนน 1 = ควรปรับปรุงมาก ถึง 5 = ดีมาก</p>
+            <p class="text-sm text-slate-500">ให้คะแนน 1 = ควรปรับปรุงมาก ถึง 5 = ดีมาก หรือเลือก “ไม่มีข้อมูลเพียงพอ” ได้</p>
             <div id="ratingRows" class="space-y-3"></div>
           </fieldset>
 
@@ -188,7 +188,7 @@
   ];
   $("ratingRows").innerHTML = ratingItems.map(([key,label]) => `
     <fieldset class="rounded-2xl border border-slate-200 p-3"><legend class="px-1 text-sm font-semibold">${label}</legend>
-      <div class="rating mt-2 grid grid-cols-5 gap-2">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="rating_${key}" value="${n}" required><span class="w-full rounded-xl border border-slate-300 py-2 text-center font-bold">${n}</span></label>`).join("")}</div>
+      <div class="rating mt-2 grid grid-cols-3 sm:grid-cols-6 gap-2">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="rating_${key}" value="${n}" required><span class="w-full rounded-xl border border-slate-300 py-2 text-center font-bold">${n}</span></label>`).join("")}<label title="ไม่มีข้อมูลเพียงพอ"><input type="radio" name="rating_${key}" value="na" required><span class="w-full rounded-xl border border-slate-300 px-1 py-2 text-center text-xs font-bold">ไม่มีข้อมูล<br>เพียงพอ</span></label></div>
     </fieldset>`).join("");
 
   function setMessage(message, isError=false) { $("loginMessage").textContent=message; $("loginMessage").className="text-sm mt-3 "+(isError?"text-red-700":"text-slate-600"); }
@@ -276,7 +276,7 @@
     const data={
       course_id:course.id, year_level:year, term:$("termInput").value.trim(),
       response_type:kind, is_anonymous:!confidential,
-      ratings:kind==="evaluation"?Object.fromEntries(ratingItems.map(([k])=>[k,Number(document.querySelector(`input[name="rating_${k}"]:checked`)?.value)])):null,
+      ratings:kind==="evaluation"?Object.fromEntries(ratingItems.map(([k])=>{const v=document.querySelector(`input[name="rating_${k}"]:checked`)?.value;return [k,v==="na"?"na":Number(v)];})):null,
       comment:kind==="evaluation"?$("commentInput").value.trim():$("narrativeInput").value.trim(),
       incident_category:kind==="complaint"?$("incidentCategory").value:null,
       impact_level:kind==="complaint"?$("impactSelect").value:null
@@ -364,8 +364,8 @@
     ].map(([k,v])=>`<div class="rounded-2xl border border-slate-200 p-4"><div class="text-xs text-slate-500">${k}</div><div class="text-2xl font-extrabold mt-1">${v}</div></div>`).join("");
     $("dimensionSummary").innerHTML=ratingItems.map(([key,label])=>{
       const scores=evals.map(r=>Number(r.ratings?.[key])).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);
-      const suppressed=evals.length<5,avg=suppressed?null:scores.reduce((a,b)=>a+b,0)/scores.length;
-      return `<div class="rounded-xl border border-slate-200 p-3"><div class="flex justify-between gap-2 text-sm"><span>${escapeHtml(label)}</span><strong>${suppressed?"ซ่อน":avg.toFixed(2)+" / 5"}</strong></div><div class="h-2 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-full bg-blue-600" style="width:${avg?avg*20:0}%"></div></div><div class="text-xs text-slate-500 mt-1">จำนวนรายการ: ${countLabel(evals.length)}</div></div>`;
+      const suppressed=scores.length<5,avg=suppressed?null:scores.reduce((a,b)=>a+b,0)/scores.length;
+      return `<div class="rounded-xl border border-slate-200 p-3"><div class="flex justify-between gap-2 text-sm"><span>${escapeHtml(label)}</span><strong>${suppressed?"ซ่อน":avg.toFixed(2)+" / 5"}</strong></div><div class="h-2 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-full bg-blue-600" style="width:${avg?avg*20:0}%"></div></div><div class="text-xs text-slate-500 mt-1">จำนวนคะแนนที่ใช้คำนวณ: ${countLabel(scores.length)}</div></div>`;
     }).join("");
     const groups=new Map();
     rows.forEach(r=>{
@@ -375,7 +375,7 @@
     });
     $("groupSummary").innerHTML=[...groups.values()].sort((a,b)=>(coursesById[a.course_id]?.title||"").localeCompare(coursesById[b.course_id]?.title||"","th")).map(g=>{
       const n=g.evaluations.length, scores=g.evaluations.flatMap(r=>Object.values(r.ratings||{}).map(Number).filter(x=>x>=1&&x<=5));
-      const avg=n>=5&&scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null;
+      const avg=n>=5&&scores.length>=5?scores.reduce((a,b)=>a+b,0)/scores.length:null;
       return `<tr><td class="p-2 border">${escapeHtml(coursesById[g.course_id]?.title||"รายวิชา")} · ปี ${g.year_level} · ${escapeHtml(g.term)}</td><td class="p-2 border">${countLabel(n)}</td><td class="p-2 border">${avg===null?"ซ่อน":avg.toFixed(2)+" / 5"}</td><td class="p-2 border">${countLabel(g.complaints.length)}</td></tr>`;
     }).join("")||'<tr><td colspan="4" class="p-3 text-center text-slate-500">ยังไม่มีข้อมูลในตัวกรองนี้</td></tr>';
     const byCategory=new Map(); complaints.forEach(r=>byCategory.set(r.incident_category,(byCategory.get(r.incident_category)||0)+1));
