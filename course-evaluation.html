@@ -353,6 +353,13 @@ h2.font-extrabold,h2.font-bold{font-size:17px}
         </div>
         <p id="dashboardNotice" class="mt-4 text-sm text-slate-600" aria-live="polite"></p>
         <div id="dashboardCards" class="grid sm:grid-cols-3 gap-3 mt-4"></div>
+<details class="mt-7 rounded-2xl border p-4" id="auditPanel">
+          <summary class="font-bold cursor-pointer">สถิติการเข้าสู่ระบบและอีเมลผู้ใช้</summary>
+          <p class="text-sm mt-3">เฉพาะการยืนยันตัวตนผ่านระบบแบบประเมินในช่วง 30 วัน นับวันตามเวลาไทย เริ่มเก็บตั้งแต่เปิดใช้สถิติ</p>
+          <button id="refreshAudit" type="button" class="rounded-xl border px-4 py-2 mt-3">อัปเดตสถิติ</button>
+          <p id="auditStatus" class="my-3 font-semibold" aria-live="polite"></p>
+          <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th>อีเมลที่ยืนยันแล้ว</th><th>เข้าสู่ระบบ (ครั้ง)</th><th>วันที่เข้าล่าสุด</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+        </details>
         <h3 class="font-bold mt-7 mb-3">คะแนนเฉลี่ยรายด้าน (1–5)</h3>
         <div id="dimensionSummary" class="grid sm:grid-cols-2 gap-3"></div>
         <h3 class="font-bold mt-7 mb-3">ภาพรวมรายวิชาและชั้นปี</h3>
@@ -470,7 +477,33 @@ h2.font-extrabold,h2.font-bold{font-size:17px}
     if (!ys.length) $("yearSelect").innerHTML='<option value="">ไม่มีชั้นปีที่เปิด</option>';
   }
   function escapeHtml(value) { return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  let auditRequest = 0;
+  function clearAudit() {
+    auditRequest++;
+    $("auditPanel").open = false;
+    $("auditRows").replaceChildren();
+    $("auditStatus").textContent = "";
+  }
+  async function refreshAudit() {
+    const request = ++auditRequest;
+    $("auditRows").replaceChildren();
+    $("auditStatus").textContent = "กำลังโหลดสถิติ…";
+    const {data,error} = await sb.rpc("feedback_usage_report");
+    if (request !== auditRequest || !$("auditPanel").open) return;
+    if (error) {
+      $("auditStatus").textContent = "โหลดสถิติไม่ได้ กรุณาตรวจสอบสิทธิ์ผู้ดูแลและการติดตั้งฐานข้อมูล";
+      return;
+    }
+    $("auditStatus").textContent = `วันนี้ ${data.today} บัญชี · ใน 30 วัน ${data.users} บัญชี เข้าสู่ระบบรวม ${data.visits} ครั้ง`;
+    for (const account of data.accounts) {
+      const row = $("auditRows").insertRow();
+      for (const value of [account.email,account.visits,account.last_day]) row.insertCell().textContent = value;
+    }
+  }
+  $("refreshAudit").addEventListener("click",refreshAudit);
+  $("auditPanel").addEventListener("toggle",()=>{if($("auditPanel").open)refreshAudit();else clearAudit();});
   async function loadSession(session) {
+    if (currentUser?.id !== session?.user?.id) clearAudit();
     currentUser=session?.user||null;
     if (!currentUser) {
       $("loginPanel").classList.remove("hidden"); $("appPanel").classList.add("hidden"); return;
