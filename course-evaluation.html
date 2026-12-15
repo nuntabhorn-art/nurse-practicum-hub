@@ -213,7 +213,7 @@
     if (!domainAllowed(email)) return setMessage("กรุณาใช้อีเมลวิทยาลัย @bcnchainat.ac.th",true);
     $("sendOtpBtn").disabled=true;
     try {
-      const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.href,shouldCreateUser:true}});
+      const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+"/course-evaluation.html",shouldCreateUser:true}});
       if (error) throw error;
       setMessage("ส่งลิงก์ยืนยันไปยังอีเมลวิทยาลัยแล้ว เปิดลิงก์จากอุปกรณ์นี้เพื่อเข้าสู่ระบบ");
       $("callbackBox").classList.remove("hidden");
