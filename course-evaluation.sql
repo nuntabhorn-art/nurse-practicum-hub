@@ -61,7 +61,6 @@ create table if not exists public.course_feedback_submissions (
   updated_at timestamptz not null default now(),
   check ((response_type = 'evaluation' and ratings is not null and jsonb_typeof(ratings) = 'object'
       and ratings ?& array['outcomes','knowledge','practice','supervision','resources','workload','respect','psychological_safety','fairness','coordination']
-      and (select count(*) from jsonb_object_keys(ratings)) = 10
       and ratings->>'outcomes' in ('1','2','3','4','5')
       and ratings->>'knowledge' in ('1','2','3','4','5')
       and ratings->>'practice' in ('1','2','3','4','5')
