@@ -114,9 +114,6 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <a id="driveStudyLink" href="#" target="_blank" rel="noopener noreferrer" class="clay-pill px-3 py-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-black flex items-center gap-1.5">
-          <span>📚</span> <span>คลังสื่อทบทวน</span>
-        </a>
         <button onclick="openAddQuestionModal()" id="btnAddQuestionBtn" class="hidden clay-pill px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black flex items-center gap-1">
           <span>➕</span> <span>เพิ่มข้อสอบ</span>
         </button>
@@ -210,7 +207,7 @@
         <div id="subjectCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       </div>
 
-      <!-- Filter & Mode Controls + Active Quiz Area -->
+      <!-- Filter & Mode Controls + 10 Sets Grid + Active Quiz Area -->
       <div class="clay-card p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
@@ -224,16 +221,22 @@
               <option value="เข้าใจ">เข้าใจ</option>
               <option value="นำไปใช้/วิเคราะห์">นำไปใช้/วิเคราะห์</option>
             </select>
-            <button onclick="startSubjectSet(5)" class="clay-pill px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-black text-xs">
-              ⏱️ ทำเป็นชุด (5 ข้อ)
-            </button>
-            <button onclick="startSubjectSet(10)" class="clay-pill px-3 py-1.5 bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 font-black text-xs">
-              📝 ทำเป็นชุด (10 ข้อ)
+            <button onclick="loadSingleQuestion()" class="clay-pill px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-black text-xs">
+              🎲 สุ่มฝึกทีละข้อ
             </button>
           </div>
         </div>
 
-        <div id="quizBox" class="space-y-3">
+        <!-- เลือกทำข้อสอบเสมือน 10 ชุดประจำวิชา -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-slate-700">📚 ชุดข้อสอบเสมือนประจำวิชา (10 ชุด · ชุดละ 10 ข้อ)</span>
+            <span class="text-[10px] font-bold text-slate-400">คลิกเลือกชุดเพื่อเริ่มทำและเก็บสถิติ</span>
+          </div>
+          <div id="subjectSetsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        </div>
+
+        <div id="quizBox" class="space-y-3 pt-1">
           <div class="p-6 text-center text-slate-400 text-xs font-bold">กำลังเตรียมคลังข้อสอบ...</div>
         </div>
       </div>
@@ -247,9 +250,6 @@
             <h2 class="text-base font-black text-slate-900">📋 ขอบเขตเนื้อหาข้อสอบความรู้รวบยอด (Blueprint 2568)</h2>
             <p class="text-xs text-slate-500 font-medium">คณะพยาบาลศาสตร์ สถาบันพระบรมราชชนก · รวม 8 รายวิชา 310 ข้อตามผังข้อสอบ</p>
           </div>
-          <a id="driveStudyLink2" href="#" target="_blank" rel="noopener noreferrer" class="clay-pill px-3.5 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-black shadow-sm">
-            📂 เปิดสื่อทบทวนก่อนสอบ (Google Drive)
-          </a>
         </div>
         <div id="blueprintList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
@@ -354,6 +354,41 @@
         <h3 class="text-sm font-black text-slate-900">📊 สถิติการเข้าใช้งานระบบคลังข้อสอบเสมือน</h3>
         <div id="systemUsageStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center"></div>
       </div>
+
+      <!-- แผงสถิติรายบุคคลสำหรับอาจารย์ผู้ดูแล (nuntabhorn@bcnchainat.ac.th) -->
+      <div id="adminAnalyticsPanel" class="hidden clay-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-slate-900">👩‍🏫 ประวัติและผลคะแนนนักศึกษารายคน (เฉพาะอาจารย์ผู้ดูแล)</h3>
+            <p class="text-[11px] text-slate-500 font-medium">ดูได้ว่านักศึกษาคนใดเข้าทำข้อสอบ ช่วงเวลาใด รายวิชา/ชุดใด ได้คะแนนเท่าไร และส่งออกเป็น CSV เพื่อเปิดใน Google Sheets ได้ทันที</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="exportStudentLogsCsv()" class="clay-pill px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-black shadow-sm">
+              📥 Export CSV (Google Sheets / Excel)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input type="text" id="adminLogSearch" oninput="renderAdminLogsTable()" placeholder="🔍 ค้นหาชื่อ หรืออีเมลนักศึกษา..." class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium outline-none focus:border-indigo-500">
+          <select id="adminLogSubjectFilter" onchange="renderAdminLogsTable()" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold outline-none"></select>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-indigo-50 text-indigo-950 font-black">
+                <th class="p-2.5 border-b">วัน-เวลา</th>
+                <th class="p-2.5 border-b">นักศึกษา</th>
+                <th class="p-2.5 border-b">รายวิชา / ชุด</th>
+                <th class="p-2.5 border-b">ผลคะแนน</th>
+                <th class="p-2.5 border-b">เวลาที่ใช้</th>
+              </tr>
+            </thead>
+            <tbody id="adminLogsTbody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
   </div>
@@ -435,7 +470,10 @@
     const LIVE_KEY = "nursenote_exam_live_sessions";
     const REVIEWS_KEY = "nursenote_exam_reviews";
     const USAGE_KEY = "nursenote_exam_usage_stats";
+    const LOGS_KEY = "nursenote_exam_activity_logs";
     const BP_CHECK_KEY = `nursenote_bp_checks:${userEmail}`;
+    const DEFAULT_REF_URL = "https://www.tnmc.or.th";
+    let cachedAdminLogs = [];
 
     let activeSubject = EXAM_BLUEPRINT_META[0].subject;
     let currentQuestion = null;
@@ -476,12 +514,15 @@
 
     window.onload = function() {
       if (!session) return;
-      document.getElementById("driveStudyLink").href = STUDY_DRIVE_URL;
-      document.getElementById("driveStudyLink2").href = STUDY_DRIVE_URL;
       document.getElementById("userEmailSub").textContent = `${session.name || userEmail} · ${session.email}`;
 
       if (session.isAdmin) {
         document.getElementById("btnAddQuestionBtn").classList.remove("hidden");
+        document.getElementById("adminAnalyticsPanel").classList.remove("hidden");
+        document.getElementById("adminLogSubjectFilter").innerHTML =
+          '<option value="">ทุกรายวิชา</option>' +
+          EXAM_BLUEPRINT_META.map(m => `<option value="${esc(m.subject)}">${esc(m.subject)}</option>`).join("") +
+          '<option value="จำลองสอบรวบยอดรวม 8 วิชา">จำลองสอบรวบยอดรวม 8 วิชา</option>';
       }
 
       populateSubjectDropdowns();
@@ -489,6 +530,7 @@
       const prog = readProgress();
       updateHeroUI(prog);
       renderSubjectCards();
+      renderSubjectSets();
       loadSingleQuestion();
       renderBlueprint();
       initStarPicker();
@@ -721,8 +763,45 @@
       if (setTimerInterval) { clearInterval(setTimerInterval); setTimerInterval = null; }
       document.getElementById("currentSubjectLabel").textContent = sub;
       renderSubjectCards();
+      renderSubjectSets();
       loadSingleQuestion();
       if (studyLightOn) syncLiveSession(true, Math.floor((Date.now() - studyStartMs) / 1000));
+    }
+
+    function renderSubjectSets() {
+      const grid = document.getElementById("subjectSetsGrid");
+      if (!grid) return;
+      let custom = [];
+      try { custom = JSON.parse(localStorage.getItem("nursenote_custom_questions") || "[]"); } catch (e) {}
+      const sets = getExamSetsForSubject(activeSubject, custom);
+      const p = readProgress();
+      const setStats = (p.setScores && p.setScores[activeSubject]) || {};
+      grid.innerHTML = sets.map(s => {
+        const st = setStats[s.setNo];
+        const badge = st
+          ? `<span class="text-[10px] font-black ${st.bestPct >= 60 ? 'text-emerald-700' : 'text-amber-700'}">สูงสุด ${st.bestPct}%</span>`
+          : `<span class="text-[10px] font-bold text-slate-400">ยังไม่ทำ</span>`;
+        return `
+          <button type="button" onclick="startBlueprintSet(${s.setNo})"
+                  class="clay-pill text-left p-2.5 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 transition space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[10px] font-black">ชุดที่ ${s.setNo}</span>
+              <span class="text-[10px] font-bold text-slate-500">${s.questions.length} ข้อ</span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-700 line-clamp-1">${esc(s.title.replace(/^ชุดที่ \d+ · /, ''))}</div>
+            <div>${badge}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function startBlueprintSet(setNo) {
+      let custom = [];
+      try { custom = JSON.parse(localStorage.getItem("nursenote_custom_questions") || "[]"); } catch (e) {}
+      const sets = getExamSetsForSubject(activeSubject, custom);
+      const target = sets.find(s => s.setNo === setNo);
+      if (!target || !target.questions.length) return;
+      startExamSet(`${activeSubject} · ชุดที่ ${setNo}`, target.questions, activeSubject, setNo);
     }
 
     function onFilterChange() {
@@ -759,14 +838,16 @@
     function startMockBoardSet(count) {
       const pool = [...getCombinedQuestions("ALL")].sort(() => Math.random() - 0.5).slice(0, count);
       document.getElementById("currentSubjectLabel").textContent = "🏆 จำลองสอบรวบยอดรวม 8 วิชา";
-      startExamSet(`จำลองสอบสภาฯ (${pool.length} ข้อ)`, pool);
+      startExamSet(`จำลองสอบสภาฯ (${pool.length} ข้อ)`, pool, "จำลองสอบรวบยอดรวม 8 วิชา", 0);
     }
 
-    function startExamSet(title, items) {
+    function startExamSet(title, items, subjectKey, setNo) {
       if (setTimerInterval) clearInterval(setTimerInterval);
       examSetState = {
         title,
         items,
+        subjectKey: subjectKey || activeSubject,
+        setNo: setNo || 0,
         index: 0,
         answers: {},
         startedAt: Date.now()
@@ -851,7 +932,7 @@
 
     function buildRefHtml(q) {
       const refText = esc(q.reference || "สภาการพยาบาล");
-      const url = q.referenceUrl || STUDY_DRIVE_URL;
+      const url = q.referenceUrl || DEFAULT_REF_URL;
       return `
         <div class="mt-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-left space-y-1">
           <div class="text-[11px] font-bold text-indigo-900">📚 แหล่งอ้างอิง: ${refText}</div>
@@ -867,6 +948,14 @@
       if (!q) return;
       const isCorrect = selected === String(q.answer).trim();
       applyQuestionOutcome(q, isCorrect);
+      recordActivityLog({
+        subject: q.subject,
+        setName: "ฝึกทีละข้อ (" + (q.questionId || "Q") + ")",
+        score: isCorrect ? 1 : 0,
+        total: 1,
+        accuracyPct: isCorrect ? 100 : 0,
+        durationSec: 0
+      });
 
       Swal.fire({
         icon: isCorrect ? "success" : "error",
@@ -917,12 +1006,32 @@
             </div>
             <p class="font-bold text-slate-800">${esc(q.question)}</p>
             <p class="text-slate-700 leading-relaxed">${esc(q.explanation)}</p>
-            <a href="${esc(q.referenceUrl || STUDY_DRIVE_URL)}" target="_blank" rel="noopener noreferrer" class="inline-block font-black text-indigo-700 hover:underline">🔗 ${esc(q.reference)} ↗</a>
+            <a href="${esc(q.referenceUrl || DEFAULT_REF_URL)}" target="_blank" rel="noopener noreferrer" class="inline-block font-black text-indigo-700 hover:underline">🔗 ${esc(q.reference)} ↗</a>
           </div>
         `;
       }).join("");
 
       const pct = Math.round((score / st.items.length) * 100);
+      if (st.setNo > 0) {
+        const p = readProgress();
+        if (!p.setScores) p.setScores = {};
+        if (!p.setScores[st.subjectKey]) p.setScores[st.subjectKey] = {};
+        const prev = p.setScores[st.subjectKey][st.setNo] || { bestPct: 0, attempts: 0 };
+        p.setScores[st.subjectKey][st.setNo] = {
+          bestPct: Math.max(prev.bestPct, pct),
+          attempts: prev.attempts + 1
+        };
+        saveProgress(p);
+        renderSubjectSets();
+      }
+      recordActivityLog({
+        subject: st.subjectKey,
+        setName: st.title,
+        score,
+        total: st.items.length,
+        accuracyPct: pct,
+        durationSec: elapsedSec
+      });
       if (pct >= 70) confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
 
       document.getElementById("quizBox").innerHTML = `
@@ -1147,7 +1256,7 @@
       const answer = document.getElementById("modalAnswer").value;
       const explanation = document.getElementById("modalExplanation").value.trim();
       const reference = document.getElementById("modalReference").value.trim() || "สภาการพยาบาล";
-      const referenceUrl = document.getElementById("modalRefUrl").value.trim() || STUDY_DRIVE_URL;
+      const referenceUrl = document.getElementById("modalRefUrl").value.trim() || DEFAULT_REF_URL;
 
       if (!question || !choiceA || !choiceB) {
         Swal.fire({ icon: "warning", title: "กรุณากรอกข้อมูล", text: "ต้องระบุโจทย์และตัวเลือกอย่างน้อย 2 ข้อ" });
@@ -1177,6 +1286,122 @@
       selectSubject(subject);
       Swal.fire({ icon: "success", title: "เพิ่มข้อสอบสำเร็จ!", timer: 1200, showConfirmButton: false });
     }
+
+    // ================= 6. บันทึกสถิติรายคน & แดชบอร์ด อ.นันตพร =================
+    async function recordActivityLog(entry) {
+      const item = {
+        timestamp: new Date().toISOString(),
+        studentName: session?.name || userEmail.split("@")[0],
+        email: userEmail,
+        subject: entry.subject || activeSubject,
+        setName: entry.setName || "-",
+        score: entry.score ?? 0,
+        total: entry.total ?? 0,
+        accuracyPct: entry.accuracyPct ?? 0,
+        durationSec: entry.durationSec ?? 0
+      };
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]"); } catch (e) {}
+      if (!Array.isArray(logs)) logs = [];
+      logs.unshift(item);
+      localStorage.setItem(LOGS_KEY, JSON.stringify(logs.slice(0, 200)));
+
+      // บันทึกเข้า Supabase กลาง (system_settings) เพื่อให้อาจารย์ดูสถิติจากทุกเครื่องได้
+      try {
+        if (window.NurseSupabase && NurseSupabase.enabled) {
+          const client = await NurseSupabase.init();
+          if (client) {
+            const { data } = await client.from("system_settings").select("value").eq("key", LOGS_KEY).maybeSingle();
+            let remoteLogs = Array.isArray(data?.value) ? data.value : [];
+            remoteLogs.unshift(item);
+            await client.from("system_settings").upsert({
+              key: LOGS_KEY,
+              value: remoteLogs.slice(0, 500),
+              description: "ประวัติการทำข้อสอบเสมือนของนักศึกษา"
+            }, { onConflict: "key" });
+          }
+        }
+      } catch (e) {}
+      apiPost("logExamActivity", item).catch(() => {});
+    }
+
+    async function loadAdminLogs() {
+      if (!session?.isAdmin) return;
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]"); } catch (e) {}
+      try {
+        if (window.NurseSupabase && NurseSupabase.enabled) {
+          const client = await NurseSupabase.init();
+          if (client) {
+            const { data } = await client.from("system_settings").select("value").eq("key", LOGS_KEY).maybeSingle();
+            if (Array.isArray(data?.value)) logs = data.value;
+          }
+        }
+      } catch (e) {}
+      cachedAdminLogs = Array.isArray(logs) ? logs : [];
+      renderAdminLogsTable();
+    }
+
+    function renderAdminLogsTable() {
+      if (!session?.isAdmin) return;
+      const tbody = document.getElementById("adminLogsTbody");
+      if (!tbody) return;
+      const q = (document.getElementById("adminLogSearch")?.value || "").trim().toLowerCase();
+      const subFilter = document.getElementById("adminLogSubjectFilter")?.value || "";
+      const filtered = cachedAdminLogs.filter(r => {
+        const matchQ = !q || String(r.studentName || "").toLowerCase().includes(q) || String(r.email || "").toLowerCase().includes(q);
+        const matchSub = !subFilter || r.subject === subFilter;
+        return matchQ && matchSub;
+      });
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400 font-bold">ยังไม่มีประวัติการทำข้อสอบในตัวกรองนี้</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.slice(0, 100).map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 text-slate-500 whitespace-nowrap">${new Date(r.timestamp).toLocaleString("th-TH")}</td>
+          <td class="p-2.5"><div class="font-bold text-slate-800">${esc(r.studentName)}</div><div class="text-[10px] text-slate-400">${esc(r.email)}</div></td>
+          <td class="p-2.5"><div class="font-bold text-indigo-800">${esc(r.subject)}</div><div class="text-[10px] text-slate-500">${esc(r.setName)}</div></td>
+          <td class="p-2.5 font-black ${r.accuracyPct >= 60 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}/${r.total} (${r.accuracyPct}%)</td>
+          <td class="p-2.5 font-mono text-slate-600">${r.durationSec ? formatHMS(r.durationSec) : '-'}</td>
+        </tr>
+      `).join("");
+    }
+
+    function exportStudentLogsCsv() {
+      if (!session?.isAdmin) return;
+      const rows = [
+        ["วัน-เวลา", "ชื่อนักศึกษา", "อีเมล", "รายวิชา", "ชุดข้อสอบ", "คะแนนที่ได้", "คะแนนเต็ม", "ร้อยละ (%)", "เวลาที่ใช้ (วินาที)"]
+      ];
+      cachedAdminLogs.forEach(r => {
+        rows.push([
+          new Date(r.timestamp).toLocaleString("th-TH"),
+          r.studentName || "",
+          r.email || "",
+          r.subject || "",
+          r.setName || "",
+          r.score ?? 0,
+          r.total ?? 0,
+          r.accuracyPct ?? 0,
+          r.durationSec ?? 0
+        ]);
+      });
+      const csvCell = v => '"' + String(v ?? "").replaceAll('"', '""') + '"';
+      const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `NurseNote_Exam_Analytics_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      Swal.fire({ icon: "success", title: "ดาวน์โหลด CSV สำเร็จ!", text: "สามารถนำไปเปิดใน Google Sheets หรือ Excel ได้ทันที", timer: 1800, showConfirmButton: false });
+    }
+
+    const _origRefreshMonitor = refreshLiveMonitor;
+    refreshLiveMonitor = async function() {
+      await _origRefreshMonitor();
+      await loadAdminLogs();
+    };
   </script>
 </body>
 </html>
