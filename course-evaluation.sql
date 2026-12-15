@@ -61,6 +61,7 @@ create table if not exists public.course_feedback_submissions (
   updated_at timestamptz not null default now(),
   check ((response_type = 'evaluation' and ratings is not null and jsonb_typeof(ratings) = 'object'
       and ratings ?& array['outcomes','knowledge','practice','supervision','resources','workload','respect','psychological_safety','fairness','coordination']
+      and (select count(*) from jsonb_object_keys(ratings)) = 10
       and ratings->>'outcomes' in ('1','2','3','4','5')
       and ratings->>'knowledge' in ('1','2','3','4','5')
       and ratings->>'practice' in ('1','2','3','4','5')
@@ -106,8 +107,8 @@ drop policy if exists "feedback submissions: admin update" on public.course_feed
 create policy "feedback submissions: admin update" on public.course_feedback_submissions for update to authenticated
   using (public.is_course_feedback_admin()) with check (public.is_course_feedback_admin());
 
-revoke all on public.course_feedback_courses from anon;
-revoke all on public.course_feedback_submissions from anon;
+revoke all on public.course_feedback_courses from anon, authenticated;
+revoke all on public.course_feedback_submissions from anon, authenticated;
 grant select on public.course_feedback_courses to authenticated;
 grant insert (title, program, year_levels, created_by) on public.course_feedback_courses to authenticated;
 grant update (title, program, year_levels, is_active) on public.course_feedback_courses to authenticated;
