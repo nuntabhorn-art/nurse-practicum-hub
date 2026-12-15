@@ -125,12 +125,12 @@
       border: 2px solid #ffffff; border-radius: 32px;
       box-shadow: 0 16px 36px -10px rgba(79, 70, 229, 0.14), inset 0 -3px 6px rgba(99, 102, 241, 0.03);
     }
-    #appPanel > div.panel:first-child {
+    #staffSessionPanel {
       padding: 14px 20px; margin-bottom: 18px; border-radius: 26px;
       background: rgba(255, 255, 255, 0.88);
     }
-    #appPanel > div.panel:first-child > div { position: relative; padding-left: 46px; }
-    #appPanel > div.panel:first-child > div::before {
+    #staffSessionPanel > div { position: relative; padding-left: 46px; }
+    #staffSessionPanel > div::before {
       content: "N"; position: absolute; left: 0; top: 1px; width: 36px; height: 36px;
       border-radius: 14px; border: 2px solid #ffffff;
       background: linear-gradient(135deg, #4f46e5, #06b6d4); color: #ffffff;
@@ -277,7 +277,7 @@
       #dimensionSummary { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .app-header { margin: 12px 12px 0; padding: 12px 16px; border-radius: 24px; }
+      .app-header { margin: 12px 12px 0; padding: 12px 16px; border-radius: 24px; flex-wrap: wrap; }
       .experience-hero { padding: 24px 20px; border-radius: 28px; flex-direction: column; align-items: flex-start; }
       .experience-hero h1 { font-size: 22px; }
       .hero-art { display: none; }
@@ -307,23 +307,29 @@
 <body>
   <header class="app-header">
     <a href="index.html" class="brand"><span class="brand-icon">N<span>+</span></span><span>Nursenote<small>เสียงของนักศึกษา</small></span></a>
-    <a href="index.html" class="back-link">กลับหน้าหลัก <span aria-hidden="true">↗</span></a>
+    <div class="flex items-center gap-3">
+      <button id="staffLoginBtn" type="button" class="back-link">เข้าสู่ระบบบุคลากร</button>
+      <a href="index.html" class="back-link">กลับหน้าหลัก <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
   <main class="max-w-5xl mx-auto px-4 py-6 pb-14">
     <section class="experience-hero">
       <div class="hero-copy"><p class="eyebrow"><span></span> STUDENT VOICE · เสียงของนักศึกษา</p>
       <h1>เสียงของคุณ<br><span class="hero-title-accent">ทำให้เราเติบโต</span></h1>
       <p class="hero-description">ประเมินประสบการณ์ในรายวิชา ส่งข้อเสนอแนะ<br class="desktop-break"> และแจ้งข้อกังวลในการฝึกปฏิบัติ</p>
-      <div class="hero-tags"><span>นักศึกษาพยาบาล · ปี 1–4</span><span>เลือกการเปิดเผยตัวตนได้</span></div></div>
+      <div class="hero-tags"><span>นักศึกษาพยาบาล · ปี 1–4</span><span>ประเมินได้โดยไม่ต้องเข้าสู่ระบบ</span></div></div>
       <div class="hero-art" aria-hidden="true"><div class="hero-image-stage nurse-art"><span class="hero-heart">💬</span></div></div>
     </section>
     <details class="privacy-note"><summary><span class="privacy-mark" aria-hidden="true">◈</span> ความเป็นส่วนตัวและการดูแลข้อมูล <span class="privacy-arrow" aria-hidden="true">＋</span></summary>
-      <p>เลือกไม่ระบุตัวตนได้ โดยไม่ผูกชื่อ อีเมล หรือรหัสนักศึกษากับคำตอบในฐานข้อมูล หากเลือกแบบปกปิด ผู้ดูแลที่ได้รับอนุญาตจะเห็นอีเมลเพื่อติดตามเรื่อง ระบบเก็บอีเมลและจำนวนครั้งที่ยืนยันตัวตนแยกตามวันให้ผู้ดูแลตรวจสอบ โดยแยกจากคำตอบแบบไม่ระบุตัวตน ทั้งนี้ผู้ให้บริการอาจมีบันทึกทางเทคนิค โปรดหลีกเลี่ยงข้อมูลระบุตัวบุคคลที่ไม่จำเป็นในข้อความ หากมีอันตรายเร่งด่วน ให้ติดต่ออาจารย์ที่ไว้ใจหรือช่องทางช่วยเหลือของวิทยาลัยโดยตรง</p>
+      <p>นักศึกษาดูรายวิชาและส่งแบบประเมินได้โดยไม่ต้องลงชื่อเข้าใช้ ระบบไม่ผูกชื่อ อีเมล หรือรหัสนักศึกษากับคำตอบในฐานข้อมูล ทั้งนี้ผู้ให้บริการอาจมีบันทึกทางเทคนิค โปรดหลีกเลี่ยงข้อมูลระบุตัวบุคคลที่ไม่จำเป็นในข้อความ หากมีอันตรายเร่งด่วน ให้ติดต่ออาจารย์ที่ไว้ใจหรือช่องทางช่วยเหลือของวิทยาลัยโดยตรง</p>
     </details>
 
-    <section id="loginPanel" class="panel rounded-3xl p-5 sm:p-8 mb-5">
-      <h2 class="text-xl font-bold">เข้าสู่ระบบสำหรับแบบประเมิน</h2>
-      <p class="text-sm text-slate-600 mt-1">ยืนยันตัวตนด้วยอีเมลวิทยาลัย เพื่อเริ่มใช้งานพื้นที่รับฟังเสียงนักศึกษา</p>
+    <section id="loginPanel" class="hidden panel rounded-3xl p-5 sm:p-8 mb-5">
+      <div class="flex flex-wrap justify-between items-start gap-3">
+        <div><h2 class="text-xl font-bold">เข้าสู่ระบบสำหรับบุคลากร/ผู้ดูแล</h2>
+        <p class="text-sm text-slate-600 mt-1">ใช้บัญชีวิทยาลัยเพื่อจัดการรายวิชาและดูข้อมูลสำหรับผู้ดูแล</p></div>
+        <button id="closeLoginBtn" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">ปิด</button>
+      </div>
       <div class="mt-4 grid sm:grid-cols-[1fr_auto] gap-3">
         <input id="emailInput" aria-label="อีเมลวิทยาลัย" type="email" autocomplete="email" placeholder="อีเมลวิทยาลัย @bcnchainat.ac.th" class="w-full rounded-xl border border-slate-300 px-4 py-3">
         <button id="sendOtpBtn" class="rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800">ส่งลิงก์ยืนยัน</button>
@@ -338,8 +344,9 @@
       </div>
     </section>
 
-    <section id="appPanel" class="hidden">
-      <div class="panel rounded-3xl p-4 sm:p-6 mb-5 flex flex-wrap justify-between items-center gap-3">
+    <section id="appPanel">
+      <p id="courseStatus" class="mb-4 text-sm text-slate-600" aria-live="polite"></p>
+      <div id="staffSessionPanel" class="hidden panel rounded-3xl p-4 sm:p-6 mb-5 flex flex-wrap justify-between items-center gap-3">
         <div><div id="userLabel" class="font-bold"></div><div id="roleLabel" class="text-xs text-slate-500"></div></div>
         <button id="signOutBtn" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">ออกจากระบบ</button>
       </div>
@@ -399,14 +406,7 @@
             </label>
           </div>
 
-          <fieldset class="rounded-2xl border border-slate-200 p-4">
-            <legend class="px-1 font-bold">การเปิดเผยตัวตน</legend>
-            <div class="space-y-3 text-sm">
-              <label class="flex gap-3 items-start"><input type="radio" name="identityMode" value="anonymous" checked class="mt-1"><span><strong>ไม่ระบุตัวตน</strong><br><span class="text-slate-600">ไม่บันทึกบัญชีของคุณกับคำตอบในฐานข้อมูล</span></span></label>
-              <label class="flex gap-3 items-start"><input type="radio" name="identityMode" value="confidential" class="mt-1"><span><strong>ปกปิดจากพี่เลี้ยง</strong><br><span class="text-slate-600">ผู้ดูแลระบบที่ได้รับอนุญาตจะเห็นอีเมลวิทยาลัยของคุณเพื่อประสานงาน</span></span></label>
-            </div>
-            <label id="consentRow" class="hidden mt-3 flex gap-2 text-sm text-slate-700"><input id="consentCheck" type="checkbox" class="mt-1"><span>ยินยอมให้อีเมลวิทยาลัยปรากฏแก่ผู้ดูแลระบบที่ได้รับอนุญาตเพื่อใช้ติดตามเรื่องนี้</span></label>
-          </fieldset>
+          <p class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">ส่งแบบประเมินได้โดยไม่ต้องลงชื่อเข้าใช้ และไม่บันทึกข้อมูลระบุตัวตนไว้กับคำตอบ</p>
           <label id="commentLabel" class="block text-sm font-semibold">ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)
             <textarea id="commentInput" maxlength="3000" rows="4" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-3"></textarea>
           </label>
@@ -526,10 +526,13 @@
     finally { $("sendOtpBtn").disabled=false; }
   }
   async function verifyCode() {
+    if (!sb) return setMessage("หน้านี้ยังไม่ได้ตั้งค่า Supabase กรุณาแจ้งผู้ดูแลระบบ",true);
     const email=$("emailInput").value.trim().toLowerCase(), token=$("otpInput").value.trim();
     if (!domainAllowed(email)||!token) return setMessage("ตรวจสอบอีเมลวิทยาลัยและรหัส OTP",true);
-    const {error}=await sb.auth.verifyOtp({email,token,type:"email"});
-    if (error) setMessage(error.message||"รหัสไม่ถูกต้อง",true);
+    try {
+      const {error}=await sb.auth.verifyOtp({email,token,type:"email"});
+      if (error) throw error;
+    } catch(e) { setMessage(e.message||"รหัสไม่ถูกต้อง",true); }
   }
   async function refreshCourses() {
     let query=sb.from("course_feedback_courses").select("id,title,program,year_levels,is_active").order("title");
@@ -539,6 +542,7 @@
     courses=data||[];
     const activeCourses=courses.filter(c=>c.is_active);
     $("courseSelect").innerHTML=activeCourses.length?activeCourses.map(c=>`<option value="${c.id}">${escapeHtml(c.title)} — ${escapeHtml(c.program)}</option>`).join(""):'<option value="">ยังไม่มีรายวิชา</option>';
+    $("courseStatus").textContent=activeCourses.length?"เลือกวิชาและส่งแบบประเมินได้โดยไม่ต้องลงชื่อเข้าใช้": "ยังไม่มีรายวิชาที่เปิดรับประเมิน";
     updateYears(); renderCourseAdmin();
   }
   function updateYears() {
@@ -572,42 +576,68 @@
       for (const value of [account.email,account.visits,account.last_day]) row.insertCell().textContent = value;
     }
   }
+  async function showPublicPage(message="") {
+    currentUser=null; profile=null;
+    $("staffSessionPanel").classList.add("hidden");
+    $("staffTabs").classList.add("hidden");
+    $("appPanel").classList.remove("hidden");
+    showView("evaluate");
+    try {
+      await refreshCourses();
+      if(message) $("courseStatus").textContent=message;
+    } catch(e) { $("courseStatus").textContent="โหลดรายวิชาไม่ได้: "+e.message; }
+  }
   $("refreshAudit").addEventListener("click",refreshAudit);
   $("auditPanel").addEventListener("toggle",()=>{if($("auditPanel").open)refreshAudit();else clearAudit();});
   async function loadSession(session) {
-    if (currentUser?.id !== session?.user?.id) clearAudit();
+    if (currentUser?.id !== session?.user?.id) {
+      clearAudit();
+      profile=null;
+      $("staffSessionPanel").classList.add("hidden");
+      $("staffTabs").classList.add("hidden");
+      showView("evaluate");
+    }
     currentUser=session?.user||null;
     if (!currentUser) {
-      $("loginPanel").classList.remove("hidden"); $("appPanel").classList.add("hidden"); return;
+      await showPublicPage();
+      return;
     }
     if (!domainAllowed(currentUser.email)) {
-      await sb.auth.signOut(); setMessage("ระบบนี้จำกัดสำหรับบัญชีอีเมลวิทยาลัย",true); return;
+      await showPublicPage("บัญชีนี้ไม่มีสิทธิ์สำหรับส่วนบุคลากร");
+      return;
     }
     const {data,error}=await sb.from("profiles").select("id,email,full_name,role,is_active").eq("id",currentUser.id).maybeSingle();
-    if(error||!data||!data.is_active) { await sb.auth.signOut(); setMessage("ไม่สามารถตรวจสอบสิทธิ์บัญชีได้ กรุณาติดต่อผู้ดูแล",true); return; }
+    if(error) {
+      await showPublicPage("ตรวจสอบสิทธิ์บัญชีไม่ได้: "+error.message);
+      return;
+    }
+    if(!data||!data.is_active||data.role!=="admin") {
+      await showPublicPage("บัญชีนี้ไม่มีสิทธิ์สำหรับส่วนบุคลากร");
+      return;
+    }
     profile=data;
-    const isStaff=profile.role==="admin";
-    $("loginPanel").classList.add("hidden"); $("appPanel").classList.remove("hidden");
+    $("loginPanel").classList.add("hidden");
+    $("staffSessionPanel").classList.remove("hidden");
+    $("appPanel").classList.remove("hidden");
+    $("courseStatus").textContent="";
     $("userLabel").textContent=profile.full_name||profile.email;
-    $("roleLabel").textContent=isStaff?"อาจารย์/ผู้ดูแล":"นักศึกษา • "+profile.email;
-    $("staffTabs").classList.toggle("hidden",!isStaff);
-    document.querySelectorAll("#staffTabs .tab").forEach(b=>b.classList.toggle("hidden",!isStaff&&b.dataset.tab!=="evaluate"));
+    $("roleLabel").textContent="ผู้ดูแล • "+profile.email;
+    $("staffTabs").classList.remove("hidden");
+    document.querySelectorAll("#staffTabs .tab").forEach(b=>b.classList.remove("hidden"));
     try { await refreshCourses(); } catch(e) { Swal.fire("ยังโหลดรายวิชาไม่ได้",e.message,"error"); }
-    showView(isStaff?"dashboard":"evaluate"); showKind("evaluation");
-    if(isStaff) await loadDashboard();
+    showView("dashboard"); showKind("evaluation");
+    await loadDashboard();
   }
   async function submitForm(event) {
     event.preventDefault();
-    if (!currentUser) return Swal.fire("กรุณาเข้าสู่ระบบ","","info");
+    if (!sb) return Swal.fire("ยังส่งข้อมูลไม่ได้","หน้านี้ยังไม่ได้ตั้งค่า Supabase กรุณาแจ้งผู้ดูแลระบบ","error");
     const course=courses.find(c=>c.id===$("courseSelect").value);
     if (!course) return Swal.fire("ยังไม่มีรายวิชา","ให้ผู้ดูแลเพิ่มรายวิชาก่อน","warning");
     const year=Number($("yearSelect").value);
     if (!(course.year_levels||[]).map(Number).includes(year)) return Swal.fire("ชั้นปีไม่ตรงกับรายวิชา","","warning");
-    const confidential=document.querySelector('input[name="identityMode"]:checked').value==="confidential";
-    if(confidential&&!$("consentCheck").checked) return Swal.fire("กรุณายืนยันความยินยอม","ข้อมูลติดต่อจะเห็นได้เฉพาะผู้ดูแลที่ได้รับอนุญาต","warning");
     const data={
       course_id:course.id, year_level:year, term:$("termInput").value.trim(),
-      response_type:kind, is_anonymous:!confidential,
+      response_type:kind, is_anonymous:true,
       ratings:kind==="evaluation"?Object.fromEntries(ratingItems.map(([k])=>{const v=document.querySelector(`input[name="rating_${k}"]:checked`)?.value;return [k,v==="na"?"na":Number(v)];})):null,
       comment:kind==="evaluation"?$("commentInput").value.trim():$("narrativeInput").value.trim(),
       incident_category:kind==="complaint"?$("incidentCategory").value:null,
@@ -626,13 +656,12 @@
           category: data.incident_category,
           impact: data.impact_level,
           comment: data.comment,
-          identityMode: data.is_anonymous ? "ไม่ระบุตัวตน" : ("ปกปิดจากพี่เลี้ยง (" + (currentUser.email || "") + ")")
+          identityMode: "ไม่ระบุตัวตน"
         }).catch(() => {});
       }
       $("submissionForm").reset(); updateRatingProgress(); $("termInput").value="";
-      document.querySelector('input[name="identityMode"][value="anonymous"]').dispatchEvent(new Event("change"));
       showKind("evaluation"); updateYears();
-      await Swal.fire({icon:"success",title:"ส่งข้อมูลแล้ว",text:"ระบบบันทึกข้อมูลโดยจำกัดสิทธิ์การอ่านไว้สำหรับผู้ดูแลที่ได้รับอนุญาต",confirmButtonText:"ปิด"});
+      await Swal.fire({icon:"success",title:"ส่งข้อมูลแล้ว",text:"บันทึกคำตอบแบบไม่ระบุตัวตนเรียบร้อยแล้ว",confirmButtonText:"ปิด"});
     } catch(e) { Swal.fire("ส่งข้อมูลไม่สำเร็จ",e.message||"กรุณาลองใหม่", "error"); }
     finally { $("submitBtn").disabled=false; $("submitBtn").textContent="ส่งข้อมูลอย่างปลอดภัย"; updateYears(); }
   }
@@ -815,17 +844,18 @@
   $("dashCourse").addEventListener("change",renderDashboard);
   $("dashTerm").addEventListener("change",renderDashboard);
   $("courseSelect").addEventListener("change",updateYears);
+  $("staffLoginBtn").addEventListener("click",()=>{$("loginPanel").classList.remove("hidden");$("loginPanel").scrollIntoView({behavior:"smooth",block:"center"});});
+  $("closeLoginBtn").addEventListener("click",()=>$("loginPanel").classList.add("hidden"));
   $("sendOtpBtn").addEventListener("click",sendLink);
   $("verifyOtpBtn").addEventListener("click",verifyCode);
   $("signOutBtn").addEventListener("click",()=>sb.auth.signOut());
   $("submissionForm").addEventListener("submit",submitForm);
   $("courseForm").addEventListener("submit",addCourse);
   $("refreshInboxBtn").addEventListener("click",loadInbox);
-  document.querySelectorAll('input[name="identityMode"]').forEach(r=>r.addEventListener("change",()=>{
-    const confidential=document.querySelector('input[name="identityMode"]:checked').value==="confidential";
-    $("consentRow").classList.toggle("hidden",!confidential); $("consentCheck").required=confidential;
-  }));
-  if(!hasConfig) setMessage("ยังไม่ได้ตั้งค่า Supabase ในหน้านี้",true);
+  if(!hasConfig) {
+    $("courseStatus").textContent="ยังไม่ได้ตั้งค่า Supabase จึงยังโหลดรายวิชาหรือส่งแบบประเมินไม่ได้";
+    setMessage("ยังไม่ได้ตั้งค่า Supabase ในหน้านี้",true);
+  }
   else sb.auth.getSession().then(({data})=>loadSession(data.session));
   if(hasConfig) sb.auth.onAuthStateChange((_event,session)=>{ setTimeout(()=>loadSession(session),0); });
 })();

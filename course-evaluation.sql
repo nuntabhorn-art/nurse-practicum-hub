@@ -83,7 +83,7 @@ create index if not exists course_feedback_submissions_course_idx on public.cour
 alter table public.course_feedback_courses enable row level security;
 alter table public.course_feedback_submissions enable row level security;
 drop policy if exists "feedback courses: active read" on public.course_feedback_courses;
-create policy "feedback courses: active read" on public.course_feedback_courses for select to authenticated
+create policy "feedback courses: active read" on public.course_feedback_courses for select to anon, authenticated
   using (is_active or public.is_course_feedback_admin());
 drop policy if exists "feedback courses: admin insert" on public.course_feedback_courses;
 create policy "feedback courses: admin insert" on public.course_feedback_courses for insert to authenticated
@@ -102,6 +102,11 @@ create policy "feedback submissions: college insert" on public.course_feedback_s
     and ((is_anonymous and reporter_auth_uid is null and reporter_email is null)
       or (not is_anonymous and reporter_auth_uid = auth.uid()
         and lower(reporter_email) = lower(auth.jwt()->>'email'))));
+drop policy if exists "feedback submissions: anonymous insert" on public.course_feedback_submissions;
+create policy "feedback submissions: anonymous insert" on public.course_feedback_submissions for insert to anon
+  with check (is_anonymous and reporter_auth_uid is null and reporter_email is null
+    and exists (select 1 from public.course_feedback_courses c
+      where c.id = course_id and c.is_active and year_level = any(c.year_levels)));
 drop policy if exists "feedback submissions: admin update" on public.course_feedback_submissions;
 create policy "feedback submissions: admin update" on public.course_feedback_submissions for update to authenticated
   using (public.is_course_feedback_admin()) with check (public.is_course_feedback_admin());
@@ -111,11 +116,12 @@ create policy "feedback submissions: admin delete" on public.course_feedback_sub
 
 revoke all on public.course_feedback_courses from anon, authenticated;
 revoke all on public.course_feedback_submissions from anon, authenticated;
-grant select on public.course_feedback_courses to authenticated;
+grant select on public.course_feedback_courses to anon, authenticated;
 grant insert (title, program, year_levels, created_by) on public.course_feedback_courses to authenticated;
 grant update (title, program, year_levels, is_active) on public.course_feedback_courses to authenticated;
 grant select on public.course_feedback_submissions to authenticated;
 grant insert (course_id, year_level, term, response_type, is_anonymous, ratings, comment, incident_category, impact_level) on public.course_feedback_submissions to authenticated;
+grant insert (course_id, year_level, term, response_type, is_anonymous, ratings, comment, incident_category, impact_level) on public.course_feedback_submissions to anon;
 grant update (status, staff_note) on public.course_feedback_submissions to authenticated;
 grant delete on public.course_feedback_submissions to authenticated;
 revoke delete on public.course_feedback_courses from authenticated;
