@@ -56,9 +56,10 @@
         <button id="signOutBtn" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">ออกจากระบบ</button>
       </div>
       <div id="staffTabs" class="hidden panel rounded-2xl p-2 mb-4 flex flex-wrap gap-2">
-        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="evaluate" aria-selected="true">ส่งแบบประเมิน</button>
+        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="dashboard" aria-selected="false">แดชบอร์ด</button>
         <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="inbox" aria-selected="false">กล่องรับเรื่อง</button>
         <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="courses" aria-selected="false">จัดการรายวิชา</button>
+        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="evaluate" aria-selected="false">ส่งแบบประเมิน</button>
       </div>
 
       <section id="evaluateView" class="panel rounded-3xl p-5 sm:p-8">
@@ -124,9 +125,29 @@
         </form>
       </section>
 
+      <section id="dashboardView" class="hidden panel rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-wrap justify-between items-start gap-3">
+          <div><h2 class="text-xl font-extrabold">แดชบอร์ดสรุปสำหรับผู้บริหาร</h2><p class="text-sm text-slate-500 mt-1">รายงานเฉพาะข้อมูลรวม ไม่แสดงอีเมลหรือข้อความรายบุคคล และซ่อนกลุ่มที่มีผู้ตอบน้อยกว่า 5 คน</p></div>
+          <div class="flex gap-2"><button id="refreshDashBtn" class="rounded-xl border px-4 py-2 text-sm font-semibold">โหลดใหม่</button><button id="downloadDashBtn" class="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white">ดาวน์โหลด CSV</button></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3 mt-5">
+          <label class="text-sm font-semibold">รายวิชา<select id="dashCourse" class="mt-1 w-full rounded-xl border px-3 py-2 bg-white"></select></label>
+          <label class="text-sm font-semibold">ภาคเรียน/ปีการศึกษา<select id="dashTerm" class="mt-1 w-full rounded-xl border px-3 py-2 bg-white"></select></label>
+        </div>
+        <p id="dashboardNotice" class="mt-4 text-sm text-slate-600" aria-live="polite"></p>
+        <div id="dashboardCards" class="grid sm:grid-cols-3 gap-3 mt-4"></div>
+        <h3 class="font-bold mt-7 mb-3">คะแนนเฉลี่ยรายด้าน (1–5)</h3>
+        <div id="dimensionSummary" class="grid sm:grid-cols-2 gap-3"></div>
+        <h3 class="font-bold mt-7 mb-3">ภาพรวมรายวิชาและชั้นปี</h3>
+        <div class="overflow-x-auto"><table class="w-full text-sm border-collapse"><thead><tr class="text-left bg-slate-50"><th class="p-2 border">รายวิชา/ชั้นปี/ภาคเรียน</th><th class="p-2 border">จำนวนผู้ประเมิน</th><th class="p-2 border">คะแนนเฉลี่ย</th><th class="p-2 border">ข้อร้องเรียน</th></tr></thead><tbody id="groupSummary"></tbody></table></div>
+        <h3 class="font-bold mt-7 mb-3">ประเภทข้อร้องเรียน (ข้อมูลรวม)</h3>
+        <div id="complaintSummary" class="space-y-2"></div>
+        <p class="text-xs text-slate-500 mt-5">การดาวน์โหลดมีเฉพาะข้อมูลรวม คะแนน และจำนวนตามประเภท/สถานะ ไม่มีชื่อ อีเมล รหัสนักศึกษา หรือข้อความอิสระ</p>
+      </section>
+
       <section id="inboxView" class="hidden panel rounded-3xl p-5 sm:p-8">
         <div class="flex flex-wrap justify-between items-center gap-2">
-          <div><h2 class="text-xl font-extrabold">กล่องรับเรื่องและผลประเมิน</h2><p class="text-sm text-slate-500">แสดงเฉพาะผู้ดูแล/อาจารย์ที่ได้รับสิทธิ์</p></div>
+          <div><h2 class="text-xl font-extrabold">กล่องรับเรื่องและผลประเมิน</h2><p class="text-sm text-slate-500">แสดงเฉพาะผู้ดูแลระบบที่ได้รับอนุญาต</p></div>
           <button id="refreshInboxBtn" class="rounded-xl border px-4 py-2 text-sm font-semibold">โหลดใหม่</button>
         </div>
         <div id="inboxList" class="mt-5 space-y-4"></div>
@@ -154,11 +175,16 @@
   const $ = id => document.getElementById(id);
   let currentUser = null, profile = null, courses = [], kind = "evaluation";
   const ratingItems = [
-    ["teaching","การได้รับคำสอน คำแนะนำ และการนิเทศที่เพียงพอ"],
-    ["respect","การสื่อสารด้วยความเคารพและไม่ทำให้อับอาย"],
-    ["learning","การมอบหมายงานเอื้อต่อการเรียนรู้และเหมาะสมกับชั้นปี"],
-    ["fairness","การประเมินและปฏิบัติต่อนักศึกษาอย่างเป็นธรรม"],
-    ["safety","ความใส่ใจต่อความปลอดภัยของนักศึกษาและผู้ป่วย"]
+    ["outcomes","ความชัดเจนของวัตถุประสงค์และผลลัพธ์การเรียนรู้"],
+    ["knowledge","ผู้สอน/พี่เลี้ยงมีความรู้และเชื่อมโยงทฤษฎีกับการปฏิบัติได้"],
+    ["practice","มีโอกาสฝึกปฏิบัติที่เหมาะสมและมีผู้กำกับดูแล"],
+    ["supervision","ได้รับคำแนะนำ การสาธิต และ feedback ที่นำไปพัฒนาต่อได้"],
+    ["resources","อุปกรณ์ เอกสาร แนวปฏิบัติ และแหล่งเรียนรู้เพียงพอและเข้าถึงได้"],
+    ["workload","ภาระงานและตารางฝึกเหมาะสม ไม่เบียดบังโอกาสเรียนรู้หรือการพักผ่อน"],
+    ["respect","ได้รับการสื่อสารด้วยความเคารพ ไม่ดุด่า ดูหมิ่น หรือทำให้อับอาย"],
+    ["psychological_safety","รู้สึกปลอดภัยที่จะถาม ขอความช่วยเหลือ และแจ้งข้อกังวล"],
+    ["fairness","เกณฑ์ประเมินชัดเจนและปฏิบัติต่อนักศึกษาอย่างเป็นธรรม"],
+    ["coordination","การประสานงานและการช่วยเหลือเมื่อนักศึกษามีปัญหามีความเหมาะสม"]
   ];
   $("ratingRows").innerHTML = ratingItems.map(([key,label]) => `
     <fieldset class="rounded-2xl border border-slate-200 p-3"><legend class="px-1 text-sm font-semibold">${label}</legend>
@@ -177,7 +203,7 @@
     document.querySelectorAll('input[name^="rating_"]').forEach(i=>i.required=next==="evaluation");
   }
   function showView(name) {
-    ["evaluate","inbox","courses"].forEach(k=>$(k+"View").classList.toggle("hidden",k!==name));
+    ["evaluate","dashboard","inbox","courses"].forEach(k=>$(k+"View").classList.toggle("hidden",k!==name));
     document.querySelectorAll("#staffTabs .tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));
   }
   function domainAllowed(email) { return String(email||"").trim().toLowerCase().endsWith("@bcnchainat.ac.th"); }
@@ -292,6 +318,82 @@
       if(error) Swal.fire("บันทึกไม่สำเร็จ",error.message,"error"); else Swal.fire({icon:"success",title:"บันทึกแล้ว",timer:900,showConfirmButton:false});
     }));
   }
+
+  let dashboardRows = [];
+  const countLabel = n => n < 5 ? "น้อยกว่า 5 (ซ่อน)" : String(n);
+  function selectedDashboardRows() {
+    const courseId=$("dashCourse").value, term=$("dashTerm").value;
+    return dashboardRows.filter(r=>(!courseId||r.course_id===courseId)&&(!term||r.term===term));
+  }
+  async function loadDashboard() {
+    if(!profile||profile.role!=="admin") return;
+    $("dashboardNotice").textContent="กำลังโหลดข้อมูลสรุป...";
+    let rows=[],from=0,pageSize=1000;
+    while(true) {
+      const {data,error}=await sb.from("course_feedback_submissions")
+        .select("course_id,year_level,term,response_type,ratings,incident_category,status,created_at")
+        .order("created_at",{ascending:false}).range(from,from+pageSize-1);
+      if(error){$("dashboardNotice").textContent="โหลดข้อมูลสรุปไม่ได้: "+error.message;return;}
+      rows=rows.concat(data||[]);
+      if(!data||data.length<pageSize) break;
+      from+=pageSize;
+    }
+    dashboardRows=rows;
+    const terms=[...new Set(rows.map(r=>r.term).filter(Boolean))].sort().reverse();
+    const oldCourse=$("dashCourse").value,oldTerm=$("dashTerm").value;
+    $("dashCourse").innerHTML='<option value="">ทุกรายวิชา</option>'+courses.map(c=>`<option value="${c.id}">${escapeHtml(c.title)}</option>`).join("");
+    $("dashTerm").innerHTML='<option value="">ทุกภาคเรียน</option>'+terms.map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+    if(courses.some(c=>c.id===oldCourse)) $("dashCourse").value=oldCourse;
+    if(terms.includes(oldTerm)) $("dashTerm").value=oldTerm;
+    $("dashboardNotice").textContent="ข้อมูลรวม "+rows.length+" รายการ · ปรับตัวกรองเพื่อดูรายวิชาหรือภาคเรียน";
+    renderDashboard();
+  }
+  function renderDashboard() {
+    const rows=selectedDashboardRows(), evals=rows.filter(r=>r.response_type==="evaluation"), complaints=rows.filter(r=>r.response_type==="complaint");
+    const coursesById=Object.fromEntries(courses.map(c=>[c.id,c]));
+    $("dashboardCards").innerHTML=[
+      ["แบบประเมิน",countLabel(evals.length)],
+      ["ข้อร้องเรียน/แจ้งเหตุ",countLabel(complaints.length)],
+      ["เรื่องที่ยังดำเนินการ",countLabel(complaints.filter(r=>r.status!=="resolved").length)]
+    ].map(([k,v])=>`<div class="rounded-2xl border border-slate-200 p-4"><div class="text-xs text-slate-500">${k}</div><div class="text-2xl font-extrabold mt-1">${v}</div></div>`).join("");
+    $("dimensionSummary").innerHTML=ratingItems.map(([key,label])=>{
+      const scores=evals.map(r=>Number(r.ratings?.[key])).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);
+      const suppressed=scores.length<5,avg=suppressed?null:scores.reduce((a,b)=>a+b,0)/scores.length;
+      return `<div class="rounded-xl border border-slate-200 p-3"><div class="flex justify-between gap-2 text-sm"><span>${escapeHtml(label)}</span><strong>${suppressed?"ซ่อน":avg.toFixed(2)+" / 5"}</strong></div><div class="h-2 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-full bg-blue-600" style="width:${avg?avg*20:0}%"></div></div><div class="text-xs text-slate-500 mt-1">จำนวนผู้ตอบ: ${countLabel(scores.length)}</div></div>`;
+    }).join("");
+    const groups=new Map();
+    rows.forEach(r=>{
+      const key=[r.course_id,r.year_level,r.term].join("|");
+      if(!groups.has(key)) groups.set(key,{course_id:r.course_id,year_level:r.year_level,term:r.term,evaluations:[],complaints:[]});
+      groups.get(key)[r.response_type==="evaluation"?"evaluations":"complaints"].push(r);
+    });
+    $("groupSummary").innerHTML=[...groups.values()].sort((a,b)=>(coursesById[a.course_id]?.title||"").localeCompare(coursesById[b.course_id]?.title||"","th")).map(g=>{
+      const n=g.evaluations.length, scores=g.evaluations.flatMap(r=>Object.values(r.ratings||{}).map(Number).filter(x=>x>=1&&x<=5));
+      const avg=n>=5&&scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null;
+      return `<tr><td class="p-2 border">${escapeHtml(coursesById[g.course_id]?.title||"รายวิชา")} · ปี ${g.year_level} · ${escapeHtml(g.term)}</td><td class="p-2 border">${countLabel(n)}</td><td class="p-2 border">${avg===null?"ซ่อน":avg.toFixed(2)+" / 5"}</td><td class="p-2 border">${countLabel(g.complaints.length)}</td></tr>`;
+    }).join("")||'<tr><td colspan="4" class="p-3 text-center text-slate-500">ยังไม่มีข้อมูลในตัวกรองนี้</td></tr>';
+    const byCategory=new Map(); complaints.forEach(r=>byCategory.set(r.incident_category,(byCategory.get(r.incident_category)||0)+1));
+    $("complaintSummary").innerHTML=[...byCategory.entries()].sort((a,b)=>b[1]-a[1]).map(([cat,n])=>`<div class="flex justify-between rounded-xl border p-3 text-sm"><span>${escapeHtml(cat||"ไม่ระบุ")}</span><strong>${countLabel(n)}</strong></div>`).join("")||'<p class="text-sm text-slate-500">ยังไม่มีข้อร้องเรียนในตัวกรองนี้</p>';
+  }
+  function downloadDashboard() {
+    const rows=selectedDashboardRows(),evals=rows.filter(r=>r.response_type==="evaluation"),complaints=rows.filter(r=>r.response_type==="complaint");
+    const courseName=$("dashCourse").selectedOptions[0]?.textContent||"ทุกรายวิชา",term=$("dashTerm").value||"ทุกภาคเรียน";
+    const csv=[["ประเภท","รายวิชา","ภาคเรียน","หัวข้อ","ค่าเฉลี่ย/จำนวน","จำนวนผู้ตอบ"]];
+    for(const [key,label] of ratingItems) {
+      const vals=evals.map(r=>Number(r.ratings?.[key])).filter(n=>n>=1&&n<=5);
+      csv.push(["คะแนนเฉลี่ย",courseName,term,label,vals.length>=5?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2):"ซ่อน (<5)",vals.length>=5?vals.length:"ซ่อน (<5)"]);
+    }
+    const categories=new Map(); complaints.forEach(r=>categories.set(r.incident_category,(categories.get(r.incident_category)||0)+1));
+    for(const [category,n] of categories) csv.push(["ข้อร้องเรียนตามประเภท",courseName,term,category,n>=5?n:"ซ่อน (<5)",n>=5?n:"ซ่อน (<5)"]);
+    for(const [status,label] of [["new","รับเรื่องใหม่"],["reviewing","กำลังพิจารณา"],["resolved","ดำเนินการแล้ว"]]) {
+      const n=complaints.filter(r=>r.status===status).length;
+      csv.push(["สถานะเรื่อง",courseName,term,label,n>=5?n:"ซ่อน (<5)",n>=5?n:"ซ่อน (<5)"]);
+    }
+    const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+    const blob=new Blob(["\uFEFF"+csv.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+    const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="สรุปผลประเมินรายวิชา_"+new Date().toISOString().slice(0,10)+".csv";link.click();URL.revokeObjectURL(link.href);
+  }
+
   function renderCourseAdmin() {
     if(!profile||profile.role!=="admin") return;
     $("courseAdminList").innerHTML=courses.map(c=>`<div class="flex flex-wrap justify-between items-center gap-2 rounded-xl border p-3"><div><strong>${escapeHtml(c.title)}</strong><div class="text-xs text-slate-500">${escapeHtml(c.program)} · ปี ${(c.year_levels||[]).join(", ")}</div></div><button data-archive="${c.id}" class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-700">ปิดรับประเมิน</button></div>`).join("")||'<p class="text-sm text-slate-500">ยังไม่มีรายวิชา</p>';
@@ -314,7 +416,11 @@
     await refreshCourses(); Swal.fire({icon:"success",title:"เพิ่มรายวิชาแล้ว",timer:1000,showConfirmButton:false});
   }
   document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>showKind(b.dataset.kind)));
-  document.querySelectorAll("#staffTabs [data-tab]").forEach(b=>b.addEventListener("click",()=>{showView(b.dataset.tab);if(b.dataset.tab==="inbox")loadInbox();}));
+  document.querySelectorAll("#staffTabs [data-tab]").forEach(b=>b.addEventListener("click",()=>{showView(b.dataset.tab);if(b.dataset.tab==="inbox")loadInbox();if(b.dataset.tab==="dashboard")loadDashboard();}));
+  $("refreshDashBtn").addEventListener("click",loadDashboard);
+  $("downloadDashBtn").addEventListener("click",downloadDashboard);
+  $("dashCourse").addEventListener("change",renderDashboard);
+  $("dashTerm").addEventListener("change",renderDashboard);
   $("courseSelect").addEventListener("change",updateYears);
   $("sendOtpBtn").addEventListener("click",sendLink);
   $("verifyOtpBtn").addEventListener("click",verifyCode);
