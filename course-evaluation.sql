@@ -203,6 +203,7 @@ as $
 begin
   new.updated_at := now();
   return new;
+end;
 $;
 
 drop trigger if exists update_feedback_course_timestamp on public.course_feedback_courses;
@@ -213,7 +214,7 @@ create trigger update_feedback_course_timestamp
 drop trigger if exists update_feedback_submission_timestamp on public.course_feedback_submissions;
 create trigger update_feedback_submission_timestamp
   before update on public.course_feedback_submissions
-  for each row execute function public.set_updated_at();
+  for each row execute function public.set_course_feedback_updated_at();
 
 insert into public.course_feedback_courses (title, program, year_levels)
 values ('ปฏิบัติการบริหารและการจัดการคุณภาพทางการพยาบาล', 'พยาบาลศาสตรบัณฑิต', array[4]::smallint[])
@@ -345,12 +346,12 @@ create trigger set_feedback_reporter
 drop trigger if exists update_feedback_course_timestamp on public.course_feedback_courses;
 create trigger update_feedback_course_timestamp
   before update on public.course_feedback_courses
-  for each row execute function public.set_updated_at();
+  for each row execute function public.set_course_feedback_updated_at();
 
 drop trigger if exists update_feedback_submission_timestamp on public.course_feedback_submissions;
 create trigger update_feedback_submission_timestamp
   before update on public.course_feedback_submissions
-  for each row execute function public.set_updated_at();
+  for each row execute function public.set_course_feedback_updated_at();
 
 insert into public.course_feedback_courses (title, program, year_levels)
 values ('ปฏิบัติการบริหารและการจัดการคุณภาพทางการพยาบาล', 'พยาบาลศาสตรบัณฑิต', array[4]::smallint[])
