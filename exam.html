@@ -215,6 +215,11 @@
             <h3 id="currentSubjectLabel" class="text-base font-black text-slate-900">การพยาบาลมารดาและทารก</h3>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <select id="setSizeSelect" onchange="renderSubjectSets()" class="rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-black text-indigo-800 outline-none">
+              <option value="80" selected>ชุดละ 80 ข้อ (800 ข้อ/วิชา)</option>
+              <option value="40">ชุดละ 40 ข้อ (ตามผัง Blueprint)</option>
+              <option value="10">ชุดละ 10 ข้อ (ทบทวนด่วน)</option>
+            </select>
             <select id="cognitiveFilter" onchange="onFilterChange()" class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700 outline-none">
               <option value="all">ทุกระดับการวัด</option>
               <option value="ความรู้/จำ">ความรู้/จำ</option>
@@ -229,9 +234,9 @@
 
         <!-- เลือกทำข้อสอบเสมือน 10 ชุดประจำวิชา -->
         <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-black text-slate-700">📚 ชุดข้อสอบเสมือนประจำวิชา (10 ชุด · ชุดละ 10 ข้อ)</span>
-            <span class="text-[10px] font-bold text-slate-400">คลิกเลือกชุดเพื่อเริ่มทำและเก็บสถิติ</span>
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span id="setsHeaderLabel" class="text-xs font-black text-slate-700">📚 ชุดข้อสอบเสมือนประจำวิชา (10 ชุด × 80 ข้อ = 800 ข้อ)</span>
+            <span class="text-[10px] font-bold text-slate-400">คลิกเลือกชุดเพื่อเริ่มทำและสะสมตั๋วรางวัล</span>
           </div>
           <div id="subjectSetsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
         </div>
@@ -290,6 +295,30 @@
         </div>
 
         <div id="subjectMasteryList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- กระเป๋าตั๋วรางวัลชื่นใจ (Reward Tickets) -->
+      <div class="clay-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div>
+            <h2 class="text-base font-black text-slate-900">🎫 ตั๋วรางวัลชื่นใจ (Reward Tickets)</h2>
+            <p class="text-xs text-slate-500 font-medium">ผ่านแต่ละด่าน/ชุดข้อสอบเพื่อสะสมตั๋วชื่นใจและความภาคภูมิใจ</p>
+          </div>
+          <span id="ticketCountBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">0 ใบ</span>
+        </div>
+        <div id="rewardTicketsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- ลำดับคะแนนสูงสุด & เวลาที่รวดเร็ว (Leaderboard) + ประวัติทำข้อสอบของฉัน -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="clay-card p-4 sm:p-5 space-y-3">
+          <h2 class="text-sm sm:text-base font-black text-slate-900">🏆 ลำดับคะแนนสูงสุด & เวลาที่รวดเร็ว</h2>
+          <div id="leaderboardList" class="space-y-2"></div>
+        </div>
+        <div class="clay-card p-4 sm:p-5 space-y-3">
+          <h2 class="text-sm sm:text-base font-black text-slate-900">📜 ประวัติการทำข้อสอบของฉัน</h2>
+          <div id="myHistoryList" class="space-y-2 max-h-72 overflow-y-auto custom-scroll pr-1"></div>
+        </div>
       </div>
 
       <!-- รีวิวให้ดาวข้อสอบเสมือน -->
@@ -771,9 +800,12 @@
     function renderSubjectSets() {
       const grid = document.getElementById("subjectSetsGrid");
       if (!grid) return;
+      const setSize = Number(document.getElementById("setSizeSelect")?.value || 80);
+      const lbl = document.getElementById("setsHeaderLabel");
+      if (lbl) lbl.textContent = `📚 ชุดข้อสอบเสมือนประจำวิชา (10 ชุด × ${setSize} ข้อ = ${10 * setSize} ข้อ)`;
       let custom = [];
       try { custom = JSON.parse(localStorage.getItem("nursenote_custom_questions") || "[]"); } catch (e) {}
-      const sets = getExamSetsForSubject(activeSubject, custom);
+      const sets = getExamSetsForSubject(activeSubject, custom, setSize);
       const p = readProgress();
       const setStats = (p.setScores && p.setScores[activeSubject]) || {};
       grid.innerHTML = sets.map(s => {
@@ -796,12 +828,13 @@
     }
 
     function startBlueprintSet(setNo) {
+      const setSize = Number(document.getElementById("setSizeSelect")?.value || 80);
       let custom = [];
       try { custom = JSON.parse(localStorage.getItem("nursenote_custom_questions") || "[]"); } catch (e) {}
-      const sets = getExamSetsForSubject(activeSubject, custom);
+      const sets = getExamSetsForSubject(activeSubject, custom, setSize);
       const target = sets.find(s => s.setNo === setNo);
       if (!target || !target.questions.length) return;
-      startExamSet(`${activeSubject} · ชุดที่ ${setNo}`, target.questions, activeSubject, setNo);
+      startExamSet(`${activeSubject} · ชุดที่ ${setNo} (${setSize} ข้อ)`, target.questions, activeSubject, setNo);
     }
 
     function onFilterChange() {
@@ -931,14 +964,18 @@
     }
 
     function buildRefHtml(q) {
-      const refText = esc(q.reference || "สภาการพยาบาล");
+      const refText = esc(q.reference || "ฐานข้อมูลวิชาการพยาบาลสากล");
       const url = q.referenceUrl || DEFAULT_REF_URL;
       return `
-        <div class="mt-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-left space-y-1">
-          <div class="text-[11px] font-bold text-indigo-900">📚 แหล่งอ้างอิง: ${refText}</div>
-          <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-black text-cyan-700 hover:underline">
-            🔗 คลิกเปิดฐานข้อมูล/แนวทางอ้างอิงจริง ↗
-          </a>
+        <div class="mt-2 p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-left space-y-1.5">
+          <div class="text-[11px] font-black text-indigo-950">📖 ข้อความอ้างอิง & หลักฐานเชิงประจักษ์:</div>
+          <div class="text-[11px] text-slate-700 bg-white/80 p-2 rounded-lg border border-indigo-100 leading-relaxed">“${esc(q.explanation)}”</div>
+          <div class="flex flex-wrap items-center justify-between gap-1 pt-0.5">
+            <span class="text-[10px] font-bold text-indigo-800">📚 ${refText}</span>
+            <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-black text-cyan-700 hover:underline">
+              🔗 เปิดงานวิจัยในฐานข้อมูลสากล (PubMed / WHO) ↗
+            </a>
+          </div>
         </div>
       `;
     }
@@ -1012,8 +1049,22 @@
       }).join("");
 
       const pct = Math.round((score / st.items.length) * 100);
+      const p = readProgress();
+      if (!Array.isArray(p.tickets)) p.tickets = [];
+      const newTickets = [];
+      if (pct >= 60) {
+        newTickets.push({ id: `${st.subjectKey}-S${st.setNo}-${Date.now()}`, title: `🎫 ตั๋วผู้พิชิตด่าน (${pct}%)`, subtitle: st.title, color: "from-emerald-500 to-teal-600", earnedAt: new Date().toISOString() });
+      }
+      if (pct >= 85) {
+        newTickets.push({ id: `EX-${Date.now()}`, title: "🌟 ตั๋วเกียรติบัตรยอดเยี่ยม", subtitle: `${st.subjectKey} (${pct}%)`, color: "from-amber-400 to-orange-500", earnedAt: new Date().toISOString() });
+      }
+      if (elapsedSec > 0 && elapsedSec <= st.items.length * 20 && pct >= 60) {
+        newTickets.push({ id: `SPD-${Date.now()}`, title: "⚡ ตั๋วความไวแสง (Speed Nurse)", subtitle: `${formatHMS(elapsedSec)} · ${pct}%`, color: "from-violet-500 to-fuchsia-600", earnedAt: new Date().toISOString() });
+      }
+      if (newTickets.length) {
+        p.tickets = [...newTickets, ...p.tickets].slice(0, 40);
+      }
       if (st.setNo > 0) {
-        const p = readProgress();
         if (!p.setScores) p.setScores = {};
         if (!p.setScores[st.subjectKey]) p.setScores[st.subjectKey] = {};
         const prev = p.setScores[st.subjectKey][st.setNo] || { bestPct: 0, attempts: 0 };
@@ -1021,9 +1072,9 @@
           bestPct: Math.max(prev.bestPct, pct),
           attempts: prev.attempts + 1
         };
-        saveProgress(p);
-        renderSubjectSets();
       }
+      saveProgress(p);
+      renderSubjectSets();
       recordActivityLog({
         subject: st.subjectKey,
         setName: st.title,
@@ -1032,7 +1083,7 @@
         accuracyPct: pct,
         durationSec: elapsedSec
       });
-      if (pct >= 70) confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
+      if (pct >= 60) confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
 
       document.getElementById("quizBox").innerHTML = `
         <div class="space-y-4">
@@ -1165,6 +1216,84 @@
           plugins: { legend: { display: false } }
         }
       });
+
+      // Render Reward Tickets
+      const tickets = Array.isArray(p.tickets) ? p.tickets : [];
+      document.getElementById("ticketCountBadge").textContent = `${tickets.length} ใบ`;
+      document.getElementById("rewardTicketsGrid").innerHTML = tickets.length
+        ? tickets.slice(0, 10).map(t => `
+          <div class="p-3 rounded-2xl bg-gradient-to-r ${t.color || 'from-amber-400 to-orange-500'} text-white shadow-sm flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-black truncate">${esc(t.title)}</div>
+              <div class="text-[10px] opacity-90 truncate">${esc(t.subtitle)}</div>
+            </div>
+            <span class="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full shrink-0">${new Date(t.earnedAt).toLocaleDateString("th-TH")}</span>
+          </div>
+        `).join("")
+        : `<div class="sm:col-span-2 p-4 text-center text-xs text-slate-400 font-bold bg-slate-50 rounded-2xl border border-slate-200">ยังไม่มีตั๋วรางวัล — ทำชุดข้อสอบให้ผ่าน 60% ขึ้นไปเพื่อรับตั๋วชื่นใจใบแรก!</div>`;
+
+      renderLeaderboardAndHistory();
+    }
+
+    async function renderLeaderboardAndHistory() {
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]"); } catch (e) {}
+      try {
+        if (window.NurseSupabase && NurseSupabase.enabled) {
+          const client = await NurseSupabase.init();
+          if (client) {
+            const { data } = await client.from("system_settings").select("value").eq("key", LOGS_KEY).maybeSingle();
+            if (Array.isArray(data?.value)) logs = data.value;
+          }
+        }
+      } catch (e) {}
+      if (!Array.isArray(logs)) logs = [];
+
+      // Personal History
+      const mine = logs.filter(r => r.email === userEmail);
+      document.getElementById("myHistoryList").innerHTML = mine.length
+        ? mine.slice(0, 20).map(r => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-black text-slate-800 truncate">${esc(r.setName || r.subject)}</div>
+              <div class="text-[10px] text-slate-400">${new Date(r.timestamp).toLocaleString("th-TH")}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-black ${r.accuracyPct >= 60 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}/${r.total} (${r.accuracyPct}%)</div>
+              <div class="text-[10px] font-mono text-slate-500">${r.durationSec ? formatHMS(r.durationSec) : 'ฝึกทีละข้อ'}</div>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="p-4 text-center text-xs text-slate-400 font-bold">ยังไม่มีประวัติการทำข้อสอบ</div>`;
+
+      // Leaderboard (best set attempt per student, sorted by highest accuracyPct then fastest durationSec)
+      const setAttempts = logs.filter(r => (r.total || 0) >= 5);
+      const bestByUser = new Map();
+      setAttempts.forEach(r => {
+        const cur = bestByUser.get(r.email);
+        if (!cur || r.accuracyPct > cur.accuracyPct || (r.accuracyPct === cur.accuracyPct && (r.durationSec || 9999) < (cur.durationSec || 9999))) {
+          bestByUser.set(r.email, r);
+        }
+      });
+      const ranked = [...bestByUser.values()].sort((a, b) => (b.accuracyPct - a.accuracyPct) || ((a.durationSec || 9999) - (b.durationSec || 9999))).slice(0, 10);
+      const medals = ["🥇", "🥈", "🥉"];
+      document.getElementById("leaderboardList").innerHTML = ranked.length
+        ? ranked.map((r, idx) => `
+          <div class="p-2.5 rounded-xl ${idx < 3 ? 'bg-amber-50/80 border-amber-200' : 'bg-slate-50 border-slate-200'} border flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-base font-black">${medals[idx] || (idx + 1) + '.'}</span>
+              <div class="min-w-0">
+                <div class="font-black text-slate-800 truncate">${esc(r.studentName)}</div>
+                <div class="text-[10px] text-slate-500 truncate">${esc(r.subject)}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-black text-indigo-700">${r.accuracyPct}%</div>
+              <div class="text-[10px] font-mono text-emerald-700">⚡ ${formatHMS(r.durationSec || 0)}</div>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="p-4 text-center text-xs text-slate-400 font-bold">ทำข้อสอบแบบชุดเพื่อขึ้นกระดานผู้นำ!</div>`;
     }
 
     function initStarPicker() {

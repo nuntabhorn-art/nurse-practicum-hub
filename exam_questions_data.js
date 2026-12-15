@@ -160,7 +160,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "สำนักงานหลักประกันสุขภาพแห่งชาติ (สปสช.) ให้สิทธิประโยชน์สร้างเสริมสุขภาพและป้องกันโรคสำหรับหญิงตั้งครรภ์ทุกคนทุกสิทธิ ครอบคลุมการฝากครรภ์คุณภาพ การตรวจคัดกรองโลหิตจาง ธาลัสซีเมีย ซิฟิลิส HIV ไวรัสตับอักเสบบี และการรับยาบำรุงครรภ์ที่หน่วยบริการใกล้บ้านโดยไม่เสียค่าใช้จ่าย",
     reference: "สำนักงานหลักประกันสุขภาพแห่งชาติ (สปสช.) — คู่มือสิทธิประโยชน์หญิงตั้งครรภ์",
-    referenceUrl: "https://www.nhso.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=antenatal+care+universal+health+coverage+maternal+outcomes"
   },
   {
     questionId: "MCH-02",
@@ -176,7 +176,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "อัตราส่วนการตายของมารดา (MMR) ใช้ตัวหารเป็นจำนวนการเกิดมีชีพ (Live births) 100,000 คน ในปีเดียวกัน ส่วนอัตราตายทารก (IMR) ใช้ต่อการเกิดมีชีพ 1,000 คน",
     reference: "กรมอนามัย กระทรวงสาธารณสุข & WHO Maternal Mortality Indicators",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/26"
   },
   {
     questionId: "MCH-03",
@@ -192,7 +192,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ฮอร์โมน Estrogen ในยาคุมชนิดฮอร์โมนรวมจะยับยั้งการหลั่งน้ำนมและลดปริมาณน้ำนม จึงควรหลีกเลี่ยงในระยะให้นมบุตร ควรเลือกวิธีที่มีเฉพาะ Progestin (เช่น ยาเม็ดเดี่ยว ยาฉีด DMPA ยาฝังคุมกำเนิด) หรือห่วงอนามัย/ถุงยางอนามัย",
     reference: "สำนักอนามัยการเจริญพันธุ์ กรมอนามัย — คู่มือการวางแผนครอบครัว",
-    referenceUrl: "https://rh.anamai.moph.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9789241549158"
   },
   {
     questionId: "MCH-04",
@@ -208,7 +208,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ในขณะตั้งครรภ์ ปริมาณพลาสมาเพิ่มขึ้นประมาณ 40–50% ขณะที่เม็ดเลือดแดงเพิ่มขึ้นเพียง 20–30% ทำให้เกิด Hemodilution (เลือดเจือจางลง) โดยเกณฑ์ปกติในไตรมาส 2 คือ Hb ≥ 10.5 g/dL, Hct ≥ 32%",
     reference: "Cunningham FG, Williams Obstetrics (26th ed.) & แนวทาง ANC กรมอนามัย",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=physiological+anemia+of+pregnancy+hemodilution"
   },
   {
     questionId: "MCH-05",
@@ -224,7 +224,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "กระทรวงสาธารณสุขและ WHO แนะนำให้ฉีดวัคซีน dTap (Tdap) 1 เข็มทุกการตั้งครรภ์ในช่วง 27–36 สัปดาห์ เพื่อส่งผ่านแอนติบอดีป้องกันโรคไอกรนและบาดทะยักไปยังทารกแรกเกิด ส่วนวัคซีนเชื้อเป็น (MMR, Varicella) ห้ามฉีดขณะตั้งครรภ์",
     reference: "กรมควบคุมโรค กระทรวงสาธารณสุข — แนวทางการให้วัคซีนในหญิงตั้งครรภ์",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Tdap+vaccination+pregnancy+27+36+weeks+pertussis"
   },
   {
     questionId: "MCH-06",
@@ -240,7 +240,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ขณะเกิดตะคริวที่น่อง ให้เหยียดเข่าตรงและกระดกปลายเท้าขึ้น (Dorsiflexion) เพื่อยืดกล้ามเนื้อน่องที่หดเกร็ง ร่วมกับประคบอุ่น รับประทานอาหารที่มีแคลเซียมและแมกนีเซียมเพียงพอ หลีกเลี่ยงการนวดคลึงแรงๆ เพราะอาจทำให้กล้ามเนื้อช้ำหรือเกิดลิ่มเลือดหลุดได้",
     reference: "ตำราการพยาบาลมารดาและทารก สถาบันพระบรมราชชนก",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=leg+cramps+pregnancy+interventions+stretching+cochrane"
   },
   {
     questionId: "MCH-07",
@@ -256,7 +256,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ตามทฤษฎี Gate Control การกระตุ้นเส้นประสาทขนาดใหญ่ที่ผิวหนังและกล้ามเนื้อ เช่น การกดนวดกระเบนเหน็บ (Sacral counter-pressure) ประคบอุ่น ลูบหน้าท้อง (Effleurage) และเทคนิคการหายใจแบบ Lamaze จะช่วยปิดประตูกั้นสัญญาณปวดไม่ให้ส่งขึ้นสู่สมอง",
     reference: "WHO Recommendations: Intrapartum Care for a Positive Childbirth Experience",
-    referenceUrl: "https://www.who.int/publications/i/item/9789241550215"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=gate+control+theory+sacral+massage+labor+pain+nonpharmacological"
   },
   {
     questionId: "MCH-08",
@@ -272,7 +272,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "Postpartum Blues (อารมณ์เศร้าหลังคลอด) พบบ่อยในวันที่ 3–5 หลังคลอด เกิดจากการลดลงอย่างรวดเร็วของฮอร์โมนเอสโตรเจนและโปรเจสเตอโรนร่วมกับความอ่อนล้า มักหายได้เองภายใน 10–14 วัน การดูแลเน้นรับฟัง ให้กำลังใจ และให้สามี/ครอบครัวช่วยดูแลบุตร",
     reference: "กรมสุขภาพจิต กระทรวงสาธารณสุข — แนวทางดูแลสุขภาพจิตมารดาหลังคลอด",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=postpartum+blues+screening+management+nursing"
   },
   {
     questionId: "MCH-09",
@@ -288,7 +288,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ทารกที่คลอดจากมารดา HBsAg+ ต้องได้รับทั้ง HBIG (ภูมิคุ้มกันสำเร็จรูป) และวัคซีนป้องกันไวรัสตับอักเสบบี (HBV) เข็มแรกภายใน 12 ชั่วโมงหลังคลอด โดยฉีดคนละข้างของต้นขา เพื่อป้องกันการติดเชื้อจากมารดาสู่ทารกได้มากกว่า 90%",
     reference: "กรมควบคุมโรค — แนวทางการให้วัคซีนป้องกันโรคไวรัสตับอักเสบบีในทารกแรกเกิด",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9789240010536"
   },
   {
     questionId: "MCH-10",
@@ -304,7 +304,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "Caput succedaneum เป็นการบวมของเนื้อเยื่อใต้หนังศีรษะจากแรงกดขณะคลอด ลักษณะนุ่ม ขอบเขตไม่ชัด และข้ามแนว Suture line ได้ จะค่อยๆ ยุบหายเองใน 2–3 วัน ส่วน Cephalhematoma ขอบเขตชัดเจน ไม่ข้าม Suture line และอาจเพิ่มความเสี่ยงตัวเหลือง",
     reference: "Nelson Textbook of Pediatrics & การพยาบาลทารกแรกเกิด",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=caput+succedaneum+vs+cephalohematoma+newborn"
   },
 
   // ==================== 2. การผดุงครรภ์ (10 ข้อ) ====================
@@ -338,7 +338,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "AMTSL ตามมาตรฐาน WHO ประกอบด้วย 1) บริหาร Oxytocin 10 units IM/IV ภายใน 1 นาทีหลังทารกคลอด 2) ทำ Controlled Cord Traction (CCT) เมื่อมดลูกหดรัดตัว และ 3) คลึงมดลูกหลังรกคลอดเพื่อตรวจการหดรัดตัว (ห้ามให้ Methergin ในผู้ป่วยความดันสูง)",
     reference: "กรมอนามัย & WHO Recommendations for Prevention of Postpartum Haemorrhage",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9789241548502"
   },
   {
     questionId: "MID-03",
@@ -354,7 +354,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "Late deceleration เกิดจากภาวะ Uteroplacental insufficiency (เลือดไปเลี้ยงรกลดลง) จึงต้องทำ Intrauterine resuscitation ทันที: หยุด Oxytocin, จัดท่านอนตะแคงซ้ายเพื่อลดการกดเบียดเส้นเลือด IVC, ให้ออกซิเจน, โหลดสารน้ำ IV และรายงานแพทย์",
     reference: "ACOG Practice Bulletin: Intrapartum Fetal Heart Rate Monitoring",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=late+decelerations+intrauterine+resuscitation+nursing"
   },
   {
     questionId: "MID-04",
@@ -370,7 +370,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "อาการ Deep tendon reflex หาย, RR < 12-14/min และ Urine output < 30 mL/hr เป็นสัญญาณพิษจาก MgSO4 (Magnesium toxicity) ต้องหยุดยา MgSO4 ทันที รายงานแพทย์ และเตรียม 10% Calcium gluconate 1 g IV ช้าๆ เพื่อแก้พิษ",
     reference: "ราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย — แนวทางเวชปฏิบัติภาวะความดันโลหิตสูงขณะตั้งครรภ์",
-    referenceUrl: "https://www.rtcog.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=magnesium+sulfate+toxicity+preeclampsia+calcium+gluconate"
   },
   {
     questionId: "MID-05",
@@ -386,7 +386,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "รกลอกตัวก่อนกำหนด (Abruptio placentae) มีอาการเด่นคือ ปวดท้องรุนแรงเฉียบพลัน มดลูกแข็งตึงตลอดเวลา (Board-like/Woody uterus) เลือดออกสีคล้ำ (หรือซ่อนอยู่ภายใน Concealed hemorrhage) และทารกมักเกิด Fetal distress หรือเสียชีวิต ต่างจากรกเกาะต่ำที่เลือดสีแดงสดและไม่ปวดท้อง",
     reference: "Williams Obstetrics (26th ed.) — Obstetrical Hemorrhage",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=placental+abruption+vs+placenta+previa+clinical+features"
   },
   {
     questionId: "MID-06",
@@ -402,7 +402,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "เพื่อป้องกันการติดเชื้อ HIV จากแม่สู่ลูก (MTCT) ในระยะคลอดต้องให้ยาต้านไวรัสต่อเนื่อง หลีกเลี่ยงหัตถการที่ทำให้เลือดแม่สัมผัสลูก (ไม่เจาะถุงน้ำคร่ำก่อนเวลา ไม่ดูดเสมหะแรงๆ) ล้างคราบเลือดทารกอย่างเบามือ และตามแนวทางประเทศไทยแนะนำให้นมผสมทดแทน 100%",
     reference: "กรมควบคุมโรค — แนวทางการตรวจวินิจฉัย รักษา และป้องกันการติดเชื้อเอชไอวี ประเทศไทย",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9789240023963"
   },
   {
     questionId: "MID-07",
@@ -434,7 +434,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "C",
     explanation: "มดลูกนุ่มเหลวไม่หดรัดตัว (Uterine atony) เป็นสาเหตุที่พบบ่อยที่สุด (~70–80%) ของ Early PPH การดูแลลำดับแรกคือการคลึงมดลูก (Bimanual uterine massage) สวนปัสสาวะ และให้ยากระตุ้นการหดรัดตัวของมดลูกตามแนวทาง",
     reference: "กรมอนามัย กระทรวงสาธารณสุข — แนวทางดูแลภาวะตกเลือดหลังคลอด (PPH)",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=uterine+atony+postpartum+hemorrhage+4Ts+management"
   },
   {
     questionId: "MID-09",
@@ -450,7 +450,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "เมื่อเกิด Shoulder dystocia ห้ามกดยอดมดลูก (Fundal pressure) เพราะจะยิ่งทำให้ไหล่ติดแน่นและมดลูกแตกได้ ให้ใช้ McRoberts maneuver (กางและงอขาชิดอกเพื่อหมุนเชิงกรานให้กว้างขึ้น) ร่วมกับกดเหนือหัวหน่าว (Suprapubic pressure) เพื่อช่วยผลักไหล่หน้าหลุดใต้กระดูกหัวหน่าว",
     reference: "RCOG Green-top Guideline: Shoulder Dystocia",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=McRoberts+maneuver+suprapubic+pressure+shoulder+dystocia"
   },
   {
     questionId: "MID-10",
@@ -466,7 +466,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ตามแนวทาง Neonatal Resuscitation Program (NRP) การช่วยหายใจด้วย PPV (Positive Pressure Ventilation) เป็นขั้นตอนสำคัญที่สุดของการกู้ชีพทารกแรกเกิด เมื่อทารกไม่หายใจ/หายใจเฮือก หรือ HR < 100/min หลังขั้นตอนเบื้องต้น 30 วินาที",
     reference: "สมาคมเวชศาสตร์ปริกำเนิดแห่งประเทศไทย & AAP NRP Guidelines",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=neonatal+resuscitation+positive+pressure+ventilation+NRP"
   },
 
   // ==================== 3. การพยาบาลเด็กและวัยรุ่น (10 ข้อ) ====================
@@ -484,7 +484,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "อายุ 6 เดือนเป็นช่วงที่ควรเริ่มอาหารตามวัย 1 มื้อ (บดละเอียด เพิ่มความหยาบตามวัย ไม่เติมเกลือ น้ำตาล ผงชูรส) ควบคู่กับนมแม่จนถึง 2 ปี ห้ามให้น้ำผึ้งในเด็กอายุต่ำกว่า 1 ปี เพราะเสี่ยงต่อเชื้อ Clostridium botulinum",
     reference: "กรมอนามัย กระทรวงสาธารณสุข — คู่มืออาหารตามวัยสำหรับทารกและเด็กเล็ก",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9789240081864"
   },
   {
     questionId: "PED-02",
@@ -500,7 +500,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "พัฒนาการเด่นของเด็กอายุ 9 เดือนคือ นั่งได้มั่นคง (ลุกขึ้นนั่งได้), คลาน, ใช้ปลายนิ้วหยิบของชิ้นเล็ก (Pincer grasp), ส่งเสียงพยางค์ซ้ำๆ (เช่น มาม่า ปาป๊า) และกลัวคนแปลกหน้า/เล่นจ๊ะเอ๋ได้",
     reference: "กรมอนามัย & สถาบันพัฒนาการเด็กราชนครินทร์ — คู่มือ DSPM",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=infant+9+month+developmental+milestones+pincer+grasp"
   },
   {
     questionId: "PED-03",
@@ -516,7 +516,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ตารางวัคซีนเด็กไทย: อายุ 9 เดือน ได้รับวัคซีน MMR เข็มที่ 1 (เข็มที่ 2 ตอนอายุ 1 ปี 6 เดือน), อายุ 2, 4, 6 เดือน ได้รับ DTP-HB-Hib + IPV/OPV + Rota, อายุ 1 ปี ได้รับ LAJE เข็มที่ 1",
     reference: "กรมควบคุมโรค กระทรวงสาธารณสุข — แผนการสร้างเสริมภูมิคุ้มกันโรค พ.ศ. 2567",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=MMR+vaccine+infant+immunization+schedule"
   },
   {
     questionId: "PED-04",
@@ -532,7 +532,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Respiratory Distress Syndrome (RDS) พบบ่อยในทารกคลอดก่อนกำหนดเนื่องจากปอดยังสร้าง Surfactant ไม่เพียงพอ ทำให้ถุงลมแฟบหลังหายใจออก เกิดอาการหายใจลำบาก กรันติ้ง อกบุ๋ม และการพยาบาลสำคัญคือดูแลให้ CPAP/Ventilator และเฝ้าระวังออกซิเจนป้องกัน ROP",
     reference: "Nelson Textbook of Pediatrics & แนวทางดูแลทารกแรกเกิดวิกฤต",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=neonatal+respiratory+distress+syndrome+surfactant+deficiency"
   },
   {
     questionId: "PED-05",
@@ -548,7 +548,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "เมื่อไข้ลดลงในวันที่ 3–6 ของไข้เลือดออก หากเด็กซึมลง มือเท้าเย็น และ Pulse pressure แคบ (≤ 20 mmHg) แสดงว่าเข้าสู่ระยะวิกฤต (Dengue Shock Syndrome) จากการรั่วของพลาสมา ต้องรีบให้สารน้ำ Isotonic IV resuscitation และเฝ้าระวังภาวะ Fluid overload (ห้ามใช้ Aspirin/NSAIDs เด็ดขาด)",
     reference: "กรมควบคุมโรค & ราชวิทยาลัยกุมารแพทย์แห่งประเทศไทย — แนวทางวินิจฉัยและรักษาโรคไข้เลือดออก",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9789241547871"
   },
   {
     questionId: "PED-06",
@@ -564,7 +564,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "C",
     explanation: "กระหม่อมบุ๋มมาก ตาโหลลึก ผิวหนังคืนตัวช้า > 2 วินาที และซึมลง เป็นลักษณะของ Severe dehydration (สูญเสียน้ำ > 10% ของน้ำหนักตัว) ต้องได้รับสารน้ำ Isotonic crystalloid ทางหลอดเลือดดำทันที",
     reference: "ราชวิทยาลัยกุมารแพทย์แห่งประเทศไทย — แนวทางการดูแลรักษาโรคอุจจาระร่วงเฉียบพลันในเด็ก",
-    referenceUrl: "https://www.thaipediatrics.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=severe+dehydration+pediatric+diarrhea+clinical+signs"
   },
   {
     questionId: "PED-07",
@@ -580,7 +580,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "อาการ Barking cough + Hoarseness + Inspiratory stridor เป็นลักษณะเฉพาะของ Croup (กล่องเสียงและหลอดลมอักเสบ) การร้องไห้หรือกระตุ้นช่องคอจะทำให้กล่องเสียงบวมหดเกร็ง (Laryngospasm) มากขึ้น จึงต้องให้ผู้ปกครองกอดปลอบให้สงบ ให้ออกซิเจนความชื้นสูง และพ่น Adrenaline/ให้ Steroid ตามแผนการรักษา",
     reference: "Nelson Textbook of Pediatrics (21st ed.) — Acute Inflammatory Upper Airway Obstruction",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=croup+laryngotracheobronchitis+stridor+epinephrine+steroid"
   },
   {
     questionId: "PED-08",
@@ -596,7 +596,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "เด็กมีอาการของ Nephrotic Syndrome (Massive proteinuria, Hypoalbuminemia, Generalized edema, Hyperlipidemia) การพยาบาลหลักคือติดตามสมดุลน้ำและภาวะบวม (ชั่งน้ำหนักทุกวัน วัดรอบท้อง I/O) ดูแลอาหารลดเค็มขณะบวม ให้ยา Prednisolone ตรงเวลา และป้องกันการติดเชื้อเพราะสูญเสียภูมิคุ้มกันทางปัสสาวะ",
     reference: "สมาคมโรคไตเด็กแห่งประเทศไทย & Nelson Textbook of Pediatrics",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=pediatric+nephrotic+syndrome+nursing+corticosteroid"
   },
   {
     questionId: "PED-09",
@@ -612,7 +612,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ท่า Knee-chest (เข่าชิดอก) จะช่วยเพิ่ม Systemic Vascular Resistance (SVR) ทำให้เลือดไหลผ่านหัวใจไปปอด (Pulmonary blood flow) ได้มากขึ้น ลด Right-to-left shunt ร่วมกับให้ออกซิเจน และให้ Morphine ตามแผนการรักษาเพื่อลดอาการหอบและสงบเด็ก",
     reference: "Wong's Nursing Care of Infants and Children (12th ed.)",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Tetralogy+of+Fallot+hypercyanotic+spell+knee+chest"
   },
   {
     questionId: "PED-10",
@@ -628,7 +628,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ขณะเด็กชัก ห้ามงัดปากหรือสอดสิ่งของเข้าปากเด็ดขาด เพราะอาจทำให้ฟันหักอุดกั้นทางเดินหายใจ ห้ามผูกยึดแขนขา ให้จัดท่านอนตะแคงป้องกันสำลัก เคลียร์สิ่งอันตรายรอบตัว จับเวลา (หากเกิน 5 นาทีต้องให้ยากันชักตามแผน) และเช็ดตัวลดไข้ด้วยน้ำธรรมดา/น้ำอุ่นหลังหยุดชัก",
     reference: "ราชวิทยาลัยกุมารแพทย์แห่งประเทศไทย — แนวทางเวชปฏิบัติภาวะชักจากไข้",
-    referenceUrl: "https://www.thaipediatrics.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=febrile+seizure+pediatric+acute+management+guideline"
   },
 
   // ==================== 4. การพยาบาลสุขภาพจิตและจิตเวช (10 ข้อ) ====================
@@ -646,7 +646,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "พ.ร.บ.สุขภาพจิต มาตรา 22 กำหนดหลักเกณฑ์การนำส่งเพื่อบำบัดรักษาภาคบังคับไว้ชัดเจนว่า ต้องมีภาวะอันตราย (ทำร้ายตนเอง/ผู้อื่น) หรือมีความจำเป็นต้องได้รับการบำบัดรักษาเพื่อป้องกันอันตรายร้ายแรง",
     reference: "กรมสุขภาพจิต — พระราชบัญญัติสุขภาพจิต พ.ศ. 2551 และฉบับที่ 2 พ.ศ. 2562",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9789241548410"
   },
   {
     questionId: "PSY-02",
@@ -678,7 +678,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "การใช้เทคนิคสะท้อนความรู้สึก (Reflecting) และเปิดโอกาสให้ระบาย (Exploring) ช่วยให้ผู้ป่วยรู้สึกว่ามีคนรับฟังและเข้าใจ ต่างจากการปลอบใจแบบผิวเผิน (False reassurance) หรือการถามว่า 'ทำไม' ซึ่งทำให้ผู้ป่วยรู้สึกถูกตำหนิ",
     reference: "กรมสุขภาพจิต & Stuart GW, Principles and Practice of Psychiatric Nursing",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=therapeutic+communication+nursing+depression+reflection"
   },
   {
     questionId: "PSY-04",
@@ -694,7 +694,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ระดับ Lithium ในเลือดปกติช่วงรักษาคือ 0.6–1.2 mEq/L หาก > 1.5–2.0 mEq/L และมีอาการอาเจียน ท้องเสีย เดินเซ พูดไม่ชัด แสดงถึง Lithium toxicity ต้องหยุดยาทันที รายงานแพทย์ ให้สารน้ำ NSS เพื่อช่วยขับ Lithium ทางไต (ห้ามลดเกลือหรือให้ขับปัสสาวะ Thiazide เพราะจะยิ่งทำให้ Lithium คั่ง)",
     reference: "StatPearls NCBI — Lithium Toxicity & Psychiatric Nursing",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=lithium+toxicity+management+serum+level+nursing"
   },
   {
     questionId: "PSY-05",
@@ -710,7 +710,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "การผูกยึดเป็นมาตรการสุดท้ายเมื่อวิธีลดความตึงเครียด (De-escalation) ไม่ได้ผล ห้ามใช้เพื่อลงโทษ ต้องมีคำสั่งแพทย์ ตรวจประเมินปลายมือปลายเท้า สีผิว ชีพจร และความสุขสบายทุก 15–30 นาที และประเมินเพื่อยุติการผูกยึดทันทีที่ผู้ป่วยสงบ",
     reference: "กรมสุขภาพจิต — มาตรฐานการพยาบาลผู้ป่วยจิตเวชและการจำกัดพฤติกรรม",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=physical+restraint+psychiatric+nursing+safety+monitoring"
   },
   {
     questionId: "PSY-06",
@@ -726,7 +726,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "Methylphenidate เป็นยากระตุ้นระบบประสาท (CNS Stimulant) ผลข้างเคียงที่พบบ่อยคือ เบื่ออาหาร น้ำหนักลด และนอนไม่หลับ จึงควรให้ยาหลังอาหารเช้า/กลางวันเพื่อลดอาการเบื่ออาหารและไม่รบกวนการนอนตอนกลางคืน",
     reference: "สถาบันสุขภาพจิตเด็กและวัยรุ่นราชนครินทร์ กรมสุขภาพจิต",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=methylphenidate+ADHD+children+timing+insomnia+appetite"
   },
   {
     questionId: "PSY-07",
@@ -758,7 +758,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Delirium Tremens (DTs) เป็นภาวะถอนพิษสุราที่รุนแรงและอันตรายถึงชีวิต ยาหลัก (Drug of choice) คือ Benzodiazepines เพื่อลดอาการชักและสงบประสาท ร่วมกับให้ Vitamin B1 (Thiamine) ก่อนให้กลูโคสเสมอเพื่อป้องกัน Wernicke's encephalopathy",
     reference: "กรมสุขภาพจิต & กรมการแพทย์ — แนวทางดูแลผู้ป่วยภาวะถอนพิษสุรา",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=delirium+tremens+alcohol+withdrawal+benzodiazepines+thiamine"
   },
   {
     questionId: "PSY-09",
@@ -774,7 +774,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "สัญญาณเตือนสำคัญของการฆ่าตัวตาย (Warning signs) คือผู้ป่วยซึมเศร้ารุนแรงที่จู่ๆ ดูสงบนิ่ง มีความสุขผิดปกติ และจัดการทรัพย์สิน/แจกของรัก (Giving away prized possessions) เพราะได้ตัดสินใจแน่วแน่แล้วว่าจะจบชีวิต พยาบาลต้องเฝ้าระวัง 1:1 เก็บของมีคม และประเมินความเสี่ยงทันที",
     reference: "กรมสุขภาพจิต — แนวทางการดูแลเฝ้าระวังผู้ที่มีความเสี่ยงต่อการฆ่าตัวตาย",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=suicide+warning+signs+sudden+calmness+giving+away+possessions"
   },
   {
     questionId: "PSY-10",
@@ -790,7 +790,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Acute Dystonia เป็นอาการข้างเคียงระบบประสาทนอกพีระมิด (EPS) ที่พบบ่อยในชั่วโมง/วันแรกหลังได้ยาต้านโรคจิตกลุ่ม High-potency (เช่น Haloperidol) เกิดจาก Dopamine ถูกบล็อกมากเกินไป การรักษาเร่งด่วนคือให้ยา Anticholinergic (เช่น Benztropine IM/IV หรือ Diphenhydramine)",
     reference: "StatPearls NCBI — Extrapyramidal Side Effects (EPS)",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=acute+dystonia+haloperidol+anticholinergic+benztropine"
   },
 
   // ==================== 5. การพยาบาลผู้สูงอายุ (10 ข้อ) ====================
@@ -808,7 +808,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "พ.ร.บ.ผู้สูงอายุ นิยามผู้สูงอายุคืออายุ 60 ปีบริบูรณ์ขึ้นไป และแผนปฏิบัติการด้านผู้สูงอายุ ระยะที่ 3 (พ.ศ. 2566–2580) มุ่งเตรียมความพร้อมประชากรก่อนเข้าสู่วัยสูงอายุ พัฒนาระบบ Long-term Care สำหรับกลุ่มติดบ้าน-ติดเตียง และส่งเสริม Active Aging",
     reference: "กรมกิจการผู้สูงอายุ กระทรวง พม. — พ.ร.บ.ผู้สูงอายุ & แผนปฏิบัติการระยะที่ 3",
-    referenceUrl: "https://www.dop.go.th"
+    referenceUrl: "https://www.who.int/initiatives/decade-of-healthy-ageing"
   },
   {
     questionId: "GERI-02",
@@ -824,7 +824,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ผู้สูงอายุที่มีสติสัมปชัญญะและความสามารถในการตัดสินใจ (Decision-making capacity) มีสิทธิในตนเอง (Autonomy / Self-determination) พยาบาลต้องให้ข้อมูลครบถ้วน เปิดโอกาสให้สื่อสารร่วมกับครอบครัว (Family conference) และหลีกเลี่ยงอคติต่อผู้สูงอายุ (Ageism)",
     reference: "สถาบันเวชศาสตร์สมเด็จพระสังฆราชญาณสังวรเพื่อผู้สูงอายุ กรมการแพทย์",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=autonomy+decision+making+capacity+older+adults+nursing+ethics"
   },
   {
     questionId: "GERI-03",
@@ -856,7 +856,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ผู้สูงอายุมีการลดลงของ Baroreceptor sensitivity และหลอดเลือดแข็งตัว ทำให้เกิด Orthostatic (Postural) hypotension ได้ง่าย (SBP ลด ≥ 20 หรือ DBP ลด ≥ 10 mmHg เมื่อเปลี่ยนท่า) จึงต้องแนะนำให้เปลี่ยนท่าเป็นขั้นตอนช้าๆ เพื่อป้องกันการหน้ามืดหกล้ม",
     reference: "กรมการแพทย์ — แนวทางเวชปฏิบัติการดูแลผู้สูงอายุ",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=orthostatic+hypotension+older+adults+baroreceptor+fall+prevention"
   },
   {
     questionId: "GERI-05",
@@ -872,7 +872,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "เกณฑ์แบ่งกลุ่มผู้สูงอายุตาม Barthel ADL ของกระทรวงสาธารณสุข: คะแนน ≥ 12 = กลุ่มติดสังคม (ช่วยเหลือตนเองได้ดี), 5–11 = กลุ่มติดบ้าน (ต้องมีผู้ช่วยเหลือบางส่วน), 0–4 = กลุ่มติดเตียง (พึ่งพาสูงมาก)",
     reference: "กรมอนามัย — คู่มือการประเมิน Barthel ADL และ Long-term Care",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Barthel+index+ADL+older+adults+functional+assessment"
   },
   {
     questionId: "GERI-06",
@@ -888,7 +888,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "แนวทางการคัดกรองโรคซึมเศร้าของกรมสุขภาพจิต: เริ่มด้วย 2Q หากผิดปกติ (ตอบ 'ใช่' ≥ 1 ข้อ) ให้ประเมินต่อด้วย 9Q เพื่อดูระดับความรุนแรง และหาก 9Q ≥ 7 คะแนน ต้องประเมินต่อด้วย 8Q (ประเมินการฆ่าตัวตาย)",
     reference: "กรมสุขภาพจิต — คู่มือการคัดกรองโรคซึมเศร้า 2Q, 9Q, 8Q",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=geriatric+depression+screening+PHQ-9+suicide+risk"
   },
   {
     questionId: "GERI-07",
@@ -904,7 +904,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "การป้องกันการหกล้มเน้นการจัดสิ่งแวดล้อมปลอดภัย (Low bed, locked wheels, night light, non-slip footwear) ประเมินยาที่ทำให้ง่วงซึม และหลีกเลี่ยงการผูกมัดโดยไม่จำเป็น",
     reference: "สถาบันเวชศาสตร์สมเด็จพระสังฆราชญาณสังวรเพื่อผู้สูงอายุ กรมการแพทย์",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=hospital+fall+prevention+older+adults+nursing+interventions"
   },
   {
     questionId: "GERI-08",
@@ -920,7 +920,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "Delirium เกิดขึ้นเฉียบพลัน (Acute onset) อาการขึ้นๆ ลงๆ ในรอบวัน (Fluctuating, มักเป็นมากตอนเย็น/กลางคืน เรียก Sundowning) และสมาธิเสีย (Inattention) มักมีสาเหตุทางกาย เช่น ติดเชื้อ ขาดออกซิเจน หรือยา ต่างจาก Dementia ที่ค่อยๆ เสื่อมแบบเรื้อรัง",
     reference: "ราชวิทยาลัยอายุรแพทย์แห่งประเทศไทย & สถาบันเวชศาสตร์ผู้สูงอายุ",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=delirium+vs+dementia+sundowning+older+adults"
   },
   {
     questionId: "GERI-09",
@@ -936,7 +936,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "การป้องกันและรักษา Sarcopenia (ภาวะมวลกล้ามเนื้อน้อย) ที่มีหลักฐานเชิงประจักษ์ดีที่สุดคือการออกกำลังกายแบบมีแรงต้าน (Resistance/Strength training) สม่ำเสมอ ร่วมกับโภชนาการที่มีโปรตีนเพียงพอและวิตามินดี",
     reference: "Asian Working Group for Sarcopenia (AWGS) & กรมอนามัย",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=sarcopenia+resistance+exercise+protein+intake+AWGS"
   },
   {
     questionId: "GERI-10",
@@ -952,7 +952,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ในผู้สูงอายุ การทำงานของไตและค่า GFR ลดลงตามวัย รวมถึงมวลตับและน้ำในร่างกายลดลง (ไขมันเพิ่มขึ้น) ทำให้ยาสะสมในร่างกายได้ง่าย จึงต้องยึดหลัก 'Start low, go slow' และเฝ้าระวัง Polypharmacy",
     reference: "คู่มือการใช้ยาอย่างสมเหตุผลในผู้สูงอายุ กรมการแพทย์",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=pharmacokinetics+aging+decreased+GFR+renal+clearance"
   },
 
   // ==================== 6. การพยาบาลผู้ใหญ่ (10 ข้อ) ====================
@@ -970,7 +970,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ผู้ป่วยมีภาวะ Acute STEMI (Inferior wall MI — Lead II, III, aVF) ต้องรีบทำ 12-lead ECG ภายใน 10 นาที รายงานแพทย์เพื่อเปิดหลอดเลือด (PCI/Fibrinolytic) ระวังการใช้ Nitroglycerin ใน Inferior MI ที่อาจร่วมกับ RV infarction เพราะทำให้ความดันตกหนักได้",
     reference: "สมาคมแพทย์โรคหัวใจแห่งประเทศไทย — แนวทางเวชปฏิบัติการดูแลผู้ป่วย ACS",
-    referenceUrl: "https://www.thaiheart.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=STEMI+12+lead+ECG+10+minutes+inferior+MI+nitroglycerin"
   },
   {
     questionId: "ADULT-02",
@@ -986,7 +986,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ผู้ป่วย COPD มักมีภาวะคาร์บอนไดออกไซด์คั่งเรื้อรังและพึ่งพา Hypoxic drive ในการหายใจ การให้ออกซิเจนความเข้มข้นสูงเกินไปอาจกดการหายใจและเกิด CO₂ narcosis ได้ จึงต้องคุม SpO₂ เป้าหมายที่ 88–92%",
     reference: "GOLD Guidelines & สมาคมอุรเวชช์แห่งประเทศไทย",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=COPD+oxygen+therapy+target+SpO2+88+92+hypercapnia"
   },
   {
     questionId: "ADULT-03",
@@ -1002,7 +1002,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "Cushing's Triad (Hypertension with widening pulse pressure, Bradycardia, Irregular respiration) เป็นสัญญาณอันตรายระยะท้ายของ IICP / Brain herniation การพยาบาลลด IICP คือจัดศีรษะสูง 30° คอตรงไม่พับงอ คุมไข้ หลีกเลี่ยงการเบ่งถ่ายและดูดเสมหะนานเกิน 10-15 วินาที",
     reference: "Brunner & Suddarth's Textbook of Medical-Surgical Nursing (15th ed.)",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Cushing+triad+increased+intracranial+pressure+nursing"
   },
   {
     questionId: "ADULT-04",
@@ -1018,7 +1018,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ผู้ป่วย Hypoglycemia (< 70 mg/dL) ที่ยังรู้สึกตัวและกลืนได้ ให้ดูแลตาม Rule of 15 (น้ำหวานครึ่งแก้ว/น้ำตาล 15 กรัม แล้วตรวจ DTX ซ้ำใน 15 นาที) ส่วน 50% Glucose IV ใช้เมื่อผู้ป่วยซึมมาก หมดสติ หรือกลืนไม่ได้",
     reference: "สมาคมโรคเบาหวานแห่งประเทศไทย — แนวทางเวชปฏิบัติสำหรับโรคเบาหวาน 2566",
-    referenceUrl: "https://www.dmthai.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=hypoglycemia+rule+of+15+oral+glucose+diabetes"
   },
   {
     questionId: "ADULT-05",
@@ -1034,7 +1034,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "อาการชาและเกร็งกระตุก (Tetany / Trousseau's / Chvostek's sign) หลังผ่าตัดไทรอยด์เกิดจากภาวะแคลเซียมในเลือดต่ำ (Hypocalcemia) ต้องเฝ้าระวังทางเดินหายใจ (Laryngospasm) และเตรียม 10% Calcium gluconate IV ตามแผนการรักษา",
     reference: "Brunner & Suddarth's Textbook of Medical-Surgical Nursing (15th ed.)",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=post+thyroidectomy+hypocalcemia+Trousseau+sign+calcium+gluconate"
   },
   {
     questionId: "ADULT-06",
@@ -1050,7 +1050,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Hyperkalemia ที่มีคลื่น ECG เปลี่ยนแปลง (Tall peaked T wave) เสี่ยง Ventricular fibrillation/Asystole! ต้องฉีด 10% Calcium gluconate IV ทันทีเพื่อ Stabilize เยื่อหุ้มเซลล์หัวใจ และให้ Regular Insulin + Glucose (หรือพ่น Salbutamol) เพื่อผลัก K⁺ กลับเข้าเซลล์ แล้วค่อยขับออกด้วย Kayexalate/ฟอกไต",
     reference: "สมาคมโรคไตแห่งประเทศไทย & AHA ACLS Hyperkalemia Protocol",
-    referenceUrl: "https://www.nephrothai.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=hyperkalemia+peaked+T+waves+calcium+gluconate+insulin+glucose"
   },
   {
     questionId: "ADULT-07",
@@ -1066,7 +1066,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "สูตร Parkland: ปริมาณน้ำ 24 ชม.แรก = 4 × 60 × 30 = 7,200 mL โดยให้ครึ่งแรก (3,600 mL) ใน 8 ชั่วโมงแรกนับจากเวลาเกิดเหตุ ดังนั้นอัตราการให้ = 3,600 ÷ 8 = 450 mL/hr (และอีก 3,600 mL ใน 16 ชม.ถัดมา)",
     reference: "ATLS / Burn Resuscitation Guidelines & กรมการแพทย์",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Parkland+formula+burn+fluid+resuscitation"
   },
   {
     questionId: "ADULT-08",
@@ -1082,7 +1082,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "น้ำยา CAPD ที่ขุ่นร่วมกับอาการปวดท้องเป็นอาการสำคัญของ CAPD-related Peritonitis ต้องเก็บน้ำยาส่งตรวจ Cell count (> 100 WBC/mm³, PMN > 50%) และเพาะเชื้อก่อนเริ่มยาปฏิชีวนะทางช่องท้อง (IP antibiotics) พร้อมทบทวนเทคนิคปลอดเชื้อ",
     reference: "ISPD Peritonitis Guidelines & สมาคมโรคไตแห่งประเทศไทย",
-    referenceUrl: "https://www.nephrothai.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=ISPD+peritonitis+guidelines+cloudy+effluent+CAPD"
   },
   {
     questionId: "ADULT-09",
@@ -1098,7 +1098,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ผู้ป่วย ANC < 500/mm³ เสี่ยงติดเชื้อรุนแรงถึงชีวิต ต้องใช้หลัก Neutropenic precautions: ล้างมือเคร่งครัด งดเยี่ยมหากผู้เยี่ยมป่วย งดดอกไม้สด/ผลไม้สดเปลือกบาง/อาหารไม่สุก และห้ามสวนทวารหรือวัดไข้ทางทวารหนักเพราะเสี่ยงเยื่อบุฉีกขาดติดเชื้อเข้ากระแสเลือด",
     reference: "Oncology Nursing Society (ONS) & สถาบันมะเร็งแห่งชาติ",
-    referenceUrl: "https://www.nci.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=febrile+neutropenia+ANC+500+infection+prevention+nursing"
   },
   {
     questionId: "ADULT-10",
@@ -1114,7 +1114,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "หอบรุนแรง + Absent breath sounds + Tracheal deviation ไปฝั่งตรงข้าม + Neck vein distension + Shock เป็นลักษณะเฉพาะของ Tension Pneumothorax ซึ่งเป็นภาวะคุกคามชีวิตทันที ต้องรีบลดแรงดันในช่องเยื่อหุ้มปอดด้วยการเจาะระบาย (Needle decompression) แล้วใส่ ICD",
     reference: "ATLS 10th Edition — Thoracic Trauma",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=tension+pneumothorax+tracheal+deviation+needle+decompression"
   },
 
   // ==================== 7. การพยาบาลอนามัยชุมชนและการรักษาพยาบาลขั้นต้น (10 ข้อ) ====================
@@ -1132,7 +1132,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Primary Prevention คือการส่งเสริมสุขภาพและการป้องกันเฉพาะก่อนเกิดโรค (เช่น วัคซีน สุขศึกษา) ส่วน Secondary คือการคัดกรองค้นหาโรคระยะเริ่มต้น (เช่น Pap smear) และ Tertiary คือการฟื้นฟูและป้องกันความพิการ",
     reference: "กรมอนามัย & กรมควบคุมโรค กระทรวงสาธารณสุข",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://www.who.int/health-topics/cervical-cancer"
   },
   {
     questionId: "COM-02",
@@ -1148,7 +1148,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "มาตรการ 3-3-1 ของกรมควบคุมโรค: รายงานโรคภายใน 3 ชั่วโมง -> สอบสวนโรคและควบคุมลูกน้ำภายใน 3 ชั่วโมง -> พ่นสารเคมีกำจัดยุงลายตัวแก่รัศมี 100 เมตรภายใน 1 วัน และทำซ้ำในวันที่ 7",
     reference: "กรมควบคุมโรค กระทรวงสาธารณสุข — มาตรการ 3-3-1 ควบคุมโรคไข้เลือดออก",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=dengue+vector+control+fogging+100m+outbreak+response"
   },
   {
     questionId: "COM-03",
@@ -1164,7 +1164,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "การจัดลำดับความสำคัญปัญหาชุมชนพิจารณาจาก 4 เกณฑ์หลัก: 1) ขนาดของปัญหา (ความชุก/อุบัติการณ์) 2) ความรุนแรง (อัตราตาย/ความสูญเสีย) 3) ความเป็นไปได้ในการแก้ไข (เทคโนโลยี/งบประมาณ) และ 4) ความตระหนัก/ความต้องการของชุมชน",
     reference: "ตำราการพยาบาลอนามัยชุมชน สถาบันพระบรมราชชนก",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=community+health+needs+assessment+priority+setting+Hanlon"
   },
   {
     questionId: "COM-04",
@@ -1180,7 +1180,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "INHOMESSS ในการเยี่ยมบ้าน: I=Immobility, N=Nutrition, H=Housing, O=Other people, M=Medications (ตรวจสอบยาที่กินจริง ยาเหลือ ยาซ้ำซ้อน), E=Examination, S=Safety, S=Spiritual health, S=Services",
     reference: "กรมการแพทย์ — แนวทางการเยี่ยมบ้านและการดูแลผู้ป่วยในครอบครัว",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=INHOMESSS+home+visit+assessment+nursing"
   },
   {
     questionId: "COM-05",
@@ -1196,7 +1196,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "สารกำจัดศัตรูพืชกลุ่ม Organophosphate และ Carbamate ยับยั้งการทำงานของเอนไซม์ Acetylcholinesterase จึงใช้การตรวจ Reactive paper/Cholinesterase ในเลือดเพื่อเฝ้าระวังพิษสารเคมีในเกษตรกร",
     reference: "กองโรคจากการประกอบอาชีพและสิ่งแวดล้อม กรมควบคุมโรค",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=organophosphate+cholinesterase+monitoring+agricultural+workers"
   },
   {
     questionId: "COM-06",
@@ -1212,7 +1212,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "C",
     explanation: "ตามระบบ START (RPM: Respiration-Perfusion-Mental status): หากเดินไม่ได้ -> หายใจ ≤ 30/min -> ตรวจ Perfusion พบ Cap refill > 2 วินาที (หรือคลำ Radial pulse ไม่ได้) จัดเป็น **สีแดง (Immediate)** ทันทีเพราะมีภาวะช็อก/ขาดเลือด",
     reference: "สถาบันการแพทย์ฉุกเฉินแห่งชาติ (สพฉ.) — คู่มือการคัดแยกผู้ป่วยอุบัติเหตุหมู่",
-    referenceUrl: "https://www.niems.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=START+triage+mass+casualty+capillary+refill"
   },
   {
     questionId: "COM-07",
@@ -1228,7 +1228,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "อาการเจ็บคอที่มีไอและน้ำมูกใส (Centor score 0–1) ส่วนใหญ่ (> 80%) เกิดจากการติดเชื้อไวรัส การจ่ายยาปฏิชีวนะไม่ช่วยลดระยะเวลาเจ็บป่วยและเพิ่มเชื้อดื้อยา จึงควรรักษาตามอาการและให้คำแนะนำ Red flag signs",
     reference: "กระทรวงสาธารณสุข — แนวทางการใช้ยาอย่างสมเหตุผล (RDU Hospital / PCU)",
-    referenceUrl: "https://dmsic.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Centor+score+viral+pharyngitis+antibiotic+stewardship"
   },
   {
     questionId: "COM-08",
@@ -1244,7 +1244,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "อาการปวดย้ายที่จากรอบสะดือมา RLQ ร่วมกับ Rebound tenderness บ่งชี้ภาวะไส้ติ่งอักเสบเฉียบพลัน ห้ามให้ยาระบายและห้ามประคบร้อนเด็ดขาดเพราะอาจทำให้ไส้ติ่งแตกทะลุได้ ควร NPO และรีบส่งต่อแพทย์",
     reference: "คู่มือการรักษาพยาบาลขั้นต้น สภาการพยาบาล",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=acute+appendicitis+RLQ+rebound+tenderness+management"
   },
   {
     questionId: "COM-09",
@@ -1260,7 +1260,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ภาวะ Anaphylaxis เป็นภาวะฉุกเฉินถึงชีวิต ยาตัวแรก (First-line) คือ Adrenaline 1:1,000 ฉีดเข้ากล้ามเนื้อ (IM) ต้นขาด้านนอก (Anterolateral thigh) ทันที ก่อนยาแก้แพ้และสเตียรอยด์ เพื่อแก้หลอดลมตีบและพยุงความดันโลหิต",
     reference: "สมาคมสภาองค์กรโรคหืดแห่งประเทศไทย & WAO Anaphylaxis Guidelines",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=anaphylaxis+intramuscular+epinephrine+anterolateral+thigh"
   },
   {
     questionId: "COM-10",
@@ -1276,7 +1276,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "การปฐมพยาบาลแผลไฟไหม้/น้ำร้อนลวกที่ถูกต้องคือล้างด้วยน้ำสะอาดอุณหภูมิห้อง 15–20 นาที ห้ามใช้น้ำแข็ง (เสี่ยงเนื้อเยื่อขาดเลือดเพิ่ม) ห้ามทายาสีฟัน/น้ำมัน/สมุนไพร และห้ามเจาะตุ่มน้ำเองเพราะเสี่ยงติดเชื้อ",
     reference: "สถาบันการแพทย์ฉุกเฉินแห่งชาติ (สพฉ.) — การปฐมพยาบาลแผลไฟไหม้น้ำร้อนลวก",
-    referenceUrl: "https://www.niems.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=scald+burn+first+aid+cool+running+water+20+minutes"
   },
 
   // ==================== 8. กฎหมายและจรรยาบรรณวิชาชีพ (10 ข้อ) ====================
@@ -1294,7 +1294,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ผู้ประกอบวิชาชีพด้านสุขภาพมีหน้าที่รักษาความลับของผู้ป่วยอย่างเคร่งครัด การเปิดเผยข้อมูลสุขภาพที่ระบุตัวตนได้โดยไม่ได้รับความยินยอมหรือไม่มีเหตุอันสมควรตามกฎหมาย มีความผิดอาญา ม.323, ผิด PDPA และผิดข้อบังคับสภาการพยาบาลว่าด้วยจริยธรรมฯ",
     reference: "สภาการพยาบาล — ข้อบังคับว่าด้วยจริยธรรมแห่งวิชาชีพฯ & ประมวลกฎหมายอาญา ม.323",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=patient+confidentiality+medical+records+nursing+ethics"
   },
   {
     questionId: "ETH-02",
@@ -1310,7 +1310,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "โดยหลักทั่วไป ผู้เยาว์ (< 20 ปี) ต้องได้รับความยินยอมจากผู้แทนโดยชอบธรรม แต่ในภาวะฉุกเฉินเร่งด่วนที่หากรอจะเกิดอันตรายต่อชีวิตหรืออวัยวะ กฎหมายอนุญาตให้ผู้ประกอบวิชาชีพช่วยชีวิตได้ทันทีตามหลัก Implied consent / Emergency exception",
     reference: "คำประกาศสิทธิผู้ป่วย & กฎหมายการพยาบาล",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=informed+consent+emergency+exception+implied+consent"
   },
   {
     questionId: "ETH-03",
@@ -1326,7 +1326,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "C",
     explanation: "ตาม พ.ร.บ.วิชาชีพการพยาบาลฯ มาตรา 30 ใบอนุญาตมีอายุ 5 ปี นับแต่วันที่ออกใบอนุญาต และผู้ประกอบวิชาชีพต้องเก็บหน่วยคะแนนการศึกษาต่อเนื่อง (CNEU) ตามเกณฑ์เพื่อขอต่ออายุใบอนุญาต",
     reference: "พระราชบัญญัติวิชาชีพการพยาบาลและการผดุงครรภ์ พ.ศ. 2528 และ (ฉบับที่ 2) พ.ศ. 2540",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=nursing+licensure+renewal+continuing+education+competency"
   },
   {
     questionId: "ETH-04",
@@ -1342,7 +1342,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "พ.ร.บ.วิชาชีพการพยาบาลฯ ยกเว้นให้แก่นักเรียน นักศึกษา หรือผู้รับการฝึกอบรมในความควบคุมของสถาบันการศึกษาหรือผู้ประกอบวิชาชีพ ไม่ถือเป็นการประกอบวิชาชีพโดยไม่ได้รับอนุญาต แต่ต้องอยู่ในความดูแลของอาจารย์/พี่เลี้ยงตามมาตรฐาน",
     reference: "พ.ร.บ.วิชาชีพการพยาบาลและการผดุงครรภ์ มาตรา 27 — สภาการพยาบาล",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=nursing+students+clinical+supervision+legal+accountability"
   },
   {
     questionId: "ETH-05",
@@ -1358,7 +1358,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "มาตรา 41 กำหนดโทษทางจริยธรรม 4 ระดับ ได้แก่ 1) ว่ากล่าวตักเตือน 2) ภาคทัณฑ์ 3) พักใช้ใบอนุญาตมีกำหนดเวลาตามที่เห็นสมควรแต่ไม่เกิน 2 ปี 4) เพิกถอนใบอนุญาต",
     reference: "พ.ร.บ.วิชาชีพการพยาบาลและการผดุงครรภ์ มาตรา 41 — สภาการพยาบาล",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=nursing+regulatory+board+disciplinary+actions+ethics"
   },
   {
     questionId: "ETH-06",
@@ -1374,7 +1374,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "มาตรา 12 แห่ง พ.ร.บ.สุขภาพแห่งชาติ พ.ศ. 2550 รับรองสิทธิของบุคคลในการทำหนังสือแสดงเจตนา (Living Will) ปฏิเสธการรักษาเพื่อยืดการตายในวาระสุดท้าย หรือขอตายอย่างสงบตามธรรมชาติโดยยังคงได้รับการดูแลแบบประคับประคอง (Palliative Care)",
     reference: "สำนักงานคณะกรรมการสุขภาพแห่งชาติ (สช.) — พ.ร.บ.สุขภาพแห่งชาติ มาตรา 12",
-    referenceUrl: "https://www.nationalhealth.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=advance+directives+living+will+end+of+life+nursing"
   },
   {
     questionId: "ETH-07",
@@ -1390,7 +1390,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Utilitarianism (ประโยชน์นิยม) พิจารณาความถูกต้องจากผลลัพธ์ที่ก่อให้เกิดประโยชน์สูงสุดแก่คนส่วนใหญ่ ('The greatest good for the greatest number') ส่วน Deontology (หน้าที่นิยมของ Kant) ยึดถือหน้าที่และหลักการที่ถูกต้องในตัวเองโดยไม่ขึ้นกับผลลัพธ์",
     reference: "Beauchamp & Childress, Principles of Biomedical Ethics",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=utilitarianism+vs+deontology+disaster+triage+ethics"
   },
   {
     questionId: "ETH-08",
@@ -1406,7 +1406,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "C",
     explanation: "ระดับ Post-conventional Morality (ขั้นที่ 5–6 ของ Kohlberg) คือการตัดสินใจบนพื้นฐานของหลักจริยธรรมสากล สิทธิมนุษยชน และมโนธรรมภายในตนเอง ไม่ใช่เพราะกลัวถูกจับได้หรือเพื่อเอาใจผู้อื่น",
     reference: "Kohlberg's Stages of Moral Development — สมาคมพยาบาลแห่งประเทศไทยฯ",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Kohlberg+moral+development+nursing+ethics"
   },
   {
     questionId: "ETH-09",
@@ -1422,7 +1422,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ยาเคมีบำบัดเป็นยาความเสี่ยงสูง (High Alert Drug) คำสั่งทางวาจามีความเสี่ยงผิดพลาดสูง การทักท้วงเพื่อป้องกันอันตรายแก่ผู้ป่วยตรงกับหลัก Non-maleficence ('Do no harm') และมาตรฐานความปลอดภัยผู้ป่วย",
     reference: "สภาการพยาบาล — จริยธรรมวิชาชีพและมาตรฐานความปลอดภัยผู้ป่วย",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=nonmaleficence+verbal+medication+orders+chemotherapy+safety"
   },
   {
     questionId: "ETH-10",
@@ -1438,7 +1438,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "การใช้สื่อสังคมออนไลน์ของบุคลากร/นักศึกษาพยาบาล ห้ามถ่ายภาพติดผู้ป่วย ญาติ เวชระเบียน หรือป้ายข้อมูลใดๆ ที่ระบุตัวตนผู้ป่วยได้ แม้ตั้งค่าส่วนตัวก็ถือเป็นการละเมิดสิทธิผู้ป่วยและจริยธรรมวิชาชีพอย่างร้ายแรง",
     reference: "สภาการพยาบาล — แนวทางปฏิบัติการใช้สื่อสังคมออนไลน์สำหรับผู้ประกอบวิชาชีพการพยาบาลฯ",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=social+media+patient+privacy+nursing+ethics+guidelines"
   },
 
   // ==================== เพิ่มเติม ชุดที่ 2-10: มารดาและทารก (MCH-11..20) ====================
@@ -1456,7 +1456,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "การถ่ายทอดทางพันธุกรรมแบบ Autosomal recessive เมื่อบิดาและมารดาเป็นพาหะ α-thal 1 ทั้งคู่ บุตรแต่ละครรภ์มีโอกาสเป็นโรค Hb Bart's Hydrops Fetalis 25%, เป็นพาหะ 50% และปกติ 25%",
     reference: "กรมอนามัย — คู่มือการตรวจคัดกรองและให้คำปรึกษาธาลัสซีเมีย",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=alpha+thalassemia+Bart+hydrops+fetalis+genetic+counseling"
   },
   {
     questionId: "MCH-12",
@@ -1472,7 +1472,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "C",
     explanation: "Positive signs (อาการแสดงแน่นอน) มี 3 อย่างเท่านั้น คือ 1) ฟังได้ยินเสียงหัวใจทารก 2) เห็นตัวอ่อน/ทารกทางอัลตราซาวด์ 3) ผู้ตรวจคลำ/เห็นการเคลื่อนไหวของทารกได้ชัดเจน ส่วน hCG และ Hegar's sign เป็น Probable signs",
     reference: "Lowdermilk DL, Maternity & Women's Health Care (12th ed.)",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=positive+signs+of+pregnancy+fetal+heart+ultrasound"
   },
   {
     questionId: "MCH-13",
@@ -1488,7 +1488,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ด้านซ้ายเรียบตึงแข็งคือหลังของทารก (LOA / LOT) เสียงหัวใจทารกจะฟังได้ชัดเจนที่สุดบริเวณหลังของทารก และในท่าหัว (Vertex presentation) จะอยู่ต่ำกว่าระดับสะดือด้านซ้าย (LLQ)",
     reference: "ตำราการพยาบาลมารดาและทารก สถาบันพระบรมราชชนก",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Leopold+maneuvers+fetal+position+assessment+nursing"
   },
   {
     questionId: "MCH-14",
@@ -1504,7 +1504,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "วิตามินซีช่วยเพิ่มการดูดซึมธาตุเหล็กในลำไส้ ส่วนแคลเซียม นม ชา กาแฟ และยาลดกรดจะขัดขวางการดูดซึมธาตุเหล็ก จึงต้องรับประทานห่างกันอย่างน้อย 2 ชั่วโมง",
     reference: "กรมอนามัย — แนวทางการให้ยาเม็ดเสริมธาตุเหล็ก โฟลิก และไอโอดีนในหญิงตั้งครรภ์",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=oral+iron+supplementation+pregnancy+vitamin+C+absorption"
   },
   {
     questionId: "MCH-15",
@@ -1520,7 +1520,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "การนอนหงายราบทำให้มดลูกกดทับ Inferior Vena Cava (IVC) และ Aorta ส่งผลให้ความดันมารดาตก หน้ามืด และเลือดไปเลี้ยงรกลดลง ควรแนะนำให้นอนตะแคงซ้าย นั่ง หรือเดินสลับท่า",
     reference: "WHO Intrapartum Care Guidelines",
-    referenceUrl: "https://www.who.int/publications/i/item/9789241550215"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=supine+hypotensive+syndrome+pregnancy+inferior+vena+cava"
   },
   {
     questionId: "MCH-16",
@@ -1536,7 +1536,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ลำดับน้ำคาวปลาปกติ: 1) Lochia rubra (วันที่ 1–3) สีแดงคล้ำ 2) Lochia serosa (วันที่ 4–10) สีชมพู/น้ำตาลจาง 3) Lochia alba (วันที่ 10–21) สีเหลืองขาว หากกลับมามีสีแดงสดอีกหรือมีกลิ่นเหม็นแสดงถึงภาวะผิดปกติ",
     reference: "Lowdermilk DL, Maternity & Women's Health Care",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=lochia+rubra+serosa+alba+postpartum+assessment"
   },
   {
     questionId: "MCH-17",
@@ -1552,7 +1552,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "Colostrum (หัวน้ำนม) มี IgA สูงมาก ช่วยป้องกันการติดเชื้อและช่วยขับขี้เทา กระเพาะทารกแรกเกิดวันแรกจุได้เพียง 5–7 mL การให้ลูกดูดเร็ว ดูดบ่อย และดูดถูกวิธี (Latch on) จะช่วยกระตุ้น Prolactin และ Oxytocin ให้สร้างน้ำนมมากขึ้น",
     reference: "มูลนิธิศูนย์นมแม่แห่งประเทศไทย & กรมอนามัย",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://www.who.int/health-topics/breastfeeding"
   },
   {
     questionId: "MCH-18",
@@ -1568,7 +1568,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ภาวะคัดตึงเต้านม (Breast engorgement) เกิดในวันที่ 3–5 หลังคลอดเมื่อน้ำนมมาเต็มที่ การประคบอุ่นก่อนดูดช่วยให้ท่อน้ำนมขยายไหลสะดวก ให้ลูกดูดบ่อยๆ ระบายน้ำนมออก และประคบเย็นหลังดูดช่วยลดบวมปวด",
     reference: "กรมอนามัย — คู่มือคลินิกนมแม่",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=breast+engorgement+warm+cold+compress+postpartum+cochrane"
   },
   {
     questionId: "MCH-19",
@@ -1584,7 +1584,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "C",
     explanation: "Apgar 5 ด้าน: HR >100 (2), การหายใจ/ร้องดังดี (2), ความตึงตัวกล้ามเนื้อดี (2), การตอบสนองต่อสิ่งกระตุ้น/จาม (2), สีผิวตัวแดงปลายมือเท้าเขียว (1) รวม = 9 คะแนน",
     reference: "AAP Neonatal Resuscitation Guidelines",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Apgar+score+newborn+assessment+acrocyanosis"
   },
   {
     questionId: "MCH-20",
@@ -1600,7 +1600,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ตัวเหลืองที่เกิดภายใน 24 ชั่วโมงแรกหลังคลอดจัดเป็น Pathological jaundice ซึ่งเสี่ยงภาวะ Kernicterus (สารเหลืองจับสมอง) ต้องรีบตรวจ Microbilirubin, หมู่เลือดแม่-ลูก, G6PD และส่งส่องไฟรักษา (Phototherapy)",
     reference: "ราชวิทยาลัยกุมารแพทย์แห่งประเทศไทย — แนวทางการดูแลทารกตัวเหลือง",
-    referenceUrl: "https://www.thaipediatrics.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=pathological+neonatal+jaundice+first+24+hours+kernicterus"
   },
 
   // ==================== เพิ่มเติม ชุดที่ 2-10: การผดุงครรภ์ (MID-11..20) ====================
@@ -1618,7 +1618,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "7 ขั้นตอนหลักของกลไกการคลอด: 1.Engagement 2.Descent 3.Flexion 4.Internal rotation 5.Extension 6.Restitution & External rotation 7.Expulsion",
     reference: "Williams Obstetrics (26th ed.)",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=cardinal+movements+of+labor+mechanisms"
   },
   {
     questionId: "MID-12",
@@ -1634,7 +1634,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "Reactive NST ในครรภ์ ≥ 32 สัปดาห์ คือมี Acceleration ของ FHR ≥ 15 bpm นาน ≥ 15 วินาที อย่างน้อย 2 ครั้งใน 20 นาที แสดงถึงสภาวะทารกในครรภ์ปกติ",
     reference: "ACOG Antepartum Fetal Surveillance",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=reactive+nonstress+test+NST+fetal+surveillance"
   },
   {
     questionId: "MID-13",
@@ -1650,7 +1650,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Uterine tachysystole (> 5 contractions/10 min หรือหดตัวนาน > 90 วินาที) ทำให้เลือดไปเลี้ยงรกไม่ได้และเสี่ยงมดลูกแตก ต้องหยุด Oxytocin ทันทีและทำ Intrauterine resuscitation",
     reference: "ราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย",
-    referenceUrl: "https://www.rtcog.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=oxytocin+uterine+tachysystole+management+labor"
   },
   {
     questionId: "MID-14",
@@ -1666,7 +1666,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ทารกของมารดาเบาหวานมีภาวะ Hyperinsulinemia จากน้ำตาลที่ผ่านรกขณะอยู่ในครรภ์ เมื่อตัดสายสะดือแล้วแหล่งกลูโคสจากแม่หยุดทันที จึงเกิด Neonatal Hypoglycemia ได้ง่ายใน 1–2 ชั่วโมงแรก",
     reference: "กรมอนามัย & ราชวิทยาลัยกุมารแพทย์ฯ",
-    referenceUrl: "https://www.thaipediatrics.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=gestational+diabetes+neonatal+hypoglycemia+hyperinsulinemia"
   },
   {
     questionId: "MID-15",
@@ -1682,7 +1682,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ขาดประจำเดือน + UPT positive + ปวดท้องน้อยข้างเดียวรุนแรง + Shock เป็นอาการคลาสสิกของ Ruptured Ectopic Pregnancy ซึ่งเสียเลือดในช่องท้องมาก ต้องกู้ชีพด้วยสารน้ำ/เลือดและส่งผ่าตัดฉุกเฉิน",
     reference: "Williams Gynecology & RTCOG",
-    referenceUrl: "https://www.rtcog.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=ruptured+ectopic+pregnancy+emergency+management"
   },
   {
     questionId: "MID-16",
@@ -1698,7 +1698,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ไข้ในมารดา + Maternal tachycardia + Fetal tachycardia (> 160 bpm) + น้ำคร่ำกลิ่นเหม็น/กดเจ็บมดลูก เป็นเกณฑ์วินิจฉัย Chorioamnionitis ซึ่งต้องได้รับ Broad-spectrum IV antibiotics และเร่งคลอดทันที",
     reference: "ACOG Committee Opinion: Intraamniotic Infection",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=chorioamnionitis+PROM+maternal+fetal+tachycardia"
   },
   {
     questionId: "MID-17",
@@ -1730,7 +1730,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Amniotic Fluid Embolism (AFE) เป็นภาวะฉุกเฉินทางสูติกรรมที่รุนแรงมาก เกิดจากน้ำคร่ำเข้าสู่กระแสเลือดมารดา ทำให้เกิด Acute hypoxia, Cardiovascular collapse และ DIC อย่างรวดเร็ว ต้อง CPR และแก้ไขการแข็งตัวของเลือดทันที",
     reference: "SMFM Clinical Guideline: Amniotic Fluid Embolism",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=amniotic+fluid+embolism+DIC+cardiovascular+collapse"
   },
   {
     questionId: "MID-19",
@@ -1746,7 +1746,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Subgaleal hemorrhage เป็นภาวะแทรกซ้อนอันตรายของการคลอดด้วย Vacuum มักมีก้อนบวมนุ่มโตขึ้นเร็ว ข้าม Suture line หูอาจกางออก และทารกมีอาการเสียเลือด (ซีด HR เร็ว BP ต่ำ) ต้องวัดรอบศีรษะติดตามและรายงานแพทย์ด่วน",
     reference: "RCOG Operative Vaginal Birth Guideline",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=subgaleal+hemorrhage+vacuum+extraction+newborn"
   },
   {
     questionId: "MID-20",
@@ -1828,7 +1828,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "เชื้อ Enterovirus 71 (EV71) อาจทำให้เกิด Encephalitis และ Pulmonary edema/Myocarditis สัญญาณอันตรายคือ ซึม อาเจียนพุ่ง สะดุ้งผวา (Myoclonus) หายใจหอบ ตัวลาย ชีพจรเร็วผิดปกติ ต้องรีบส่ง รพ. ทันที",
     reference: "กรมควบคุมโรค — แนวทางเฝ้าระวังและดูแลโรคมือ เท้า ปาก",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=enterovirus+71+hand+foot+mouth+disease+neurological+complications"
   },
   {
     questionId: "PED-15",
@@ -1844,7 +1844,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ปวดท้องร้องเป็นพักๆ งอเข่าชิดอก + คลำได้ก้อนรูปไส้กรอกในท้อง + ถ่ายมูกปนเลือดคล้ายเยลลี่ (Currant jelly stool) เป็นลักษณะเฉพาะของ Intussusception ต้อง NPO ให้สารน้ำ IV และเตรียมสวนลม/แบเรียมหรือผ่าตัด",
     reference: "Nelson Textbook of Pediatrics (21st ed.)",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=intussusception+currant+jelly+stool+pediatric"
   },
   {
     questionId: "PED-16",
@@ -1860,7 +1860,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "RSV เป็นเชื้อไวรัส ติดต่อทางละอองฝอยและสัมผัส การรักษาเป็นแบบประคับประคอง: เคลียร์ทางเดินหายใจส่วนบน (ล้างจมูก/ดูดเสมหะเบาๆ ก่อนกินนม) ให้ออกซิเจนหาก SpO₂ ต่ำ เฝ้าระวัง Apnea และป้องกันภาวะขาดน้ำ",
     reference: "ราชวิทยาลัยกุมารแพทย์แห่งประเทศไทย — แนวทางดูแลผู้ป่วยเด็กติดเชื้อ RSV",
-    referenceUrl: "https://www.thaipediatrics.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=RSV+bronchiolitis+infant+supportive+care+nursing"
   },
   {
     questionId: "PED-17",
@@ -1876,7 +1876,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ภาวะพร่อง G6PD ทำให้เม็ดเลือดแดงแตกง่ายเมื่อสัมผัสสิ่งกระตุ้นออกซิแดนท์ เช่น ถั่วปากอ้า ลูกเหม็น ยาต้านมาลาเรียบางชนิด ยาซัลฟา แอสไพริน และการติดเชื้อรุนแรง",
     reference: "กรมการแพทย์ & สมาคมโลหิตวิทยาแห่งประเทศไทย",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=G6PD+deficiency+hemolysis+triggers+fava+beans"
   },
   {
     questionId: "PED-18",
@@ -1892,7 +1892,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "การให้ IVIG ภายใน 10 วันแรกของการเจ็บป่วยร่วมกับ Aspirin ช่วยลดการอักเสบของหลอดเลือดหัวใจและป้องกันภาวะหลอดเลือดหัวใจโป่งพอง (Coronary Artery Aneurysm) ได้อย่างชัดเจน (และต้องเลื่อนวัคซีนเชื้อเป็น MMR/Varicella ออกไป 11 เดือนหลังได้ IVIG)",
     reference: "ราชวิทยาลัยกุมารแพทย์แห่งประเทศไทย & AHA Kawasaki Guidelines",
-    referenceUrl: "https://www.thaipediatrics.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Kawasaki+disease+IVIG+aspirin+coronary+artery+aneurysm"
   },
   {
     questionId: "PED-19",
@@ -1908,7 +1908,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ห้ามอุ้มเด็กจมน้ำพาดบ่าหรือกดท้องไล่น้ำเด็ดขาด เพราะทำให้ขาดออกซิเจนนานขึ้นและเสี่ยงสำลักเศษอาหารเข้าปอด ต้องรีบเปิดทางเดินหายใจ ช่วยหายใจ (Rescue breaths) และทำ CPR ทันที",
     reference: "กรมควบคุมโรค — แนวทางการช่วยชีวิตเด็กจมน้ำ",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=pediatric+drowning+resuscitation+CPR+rescue+breaths"
   },
   {
     questionId: "PED-20",
@@ -1924,7 +1924,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "B",
     explanation: "ในทารกอายุน้อยกว่า 1 ปี ห้ามทำ Abdominal thrusts เพราะอาจทำให้อวัยวะในช่องท้อง (ตับ/ม้าม) ฉีกขาด และห้ามล้วงคอแบบมองไม่เห็น ให้ทำ 5 Back blows สลับ 5 Chest thrusts จนกว่าสิ่งแปลกปลอมจะหลุดออก",
     reference: "AHA Pediatric Basic Life Support (PBLS) Guidelines",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=infant+choking+back+blows+chest+thrusts+AHA"
   },
 
   // ==================== เพิ่มเติม ชุดที่ 2-10: จิตเวช (PSY-11..20) ====================
@@ -1958,7 +1958,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Flight of ideas คือการพูดเร็วและเปลี่ยนหัวข้อต่อเนื่องอย่างรวดเร็วโดยยังพอจับความเชื่อมโยงได้ มักพบในภาวะ Mania (Bipolar Disorder) ส่วน Thought blocking มักพบใน Schizophrenia",
     reference: "กรมสุขภาพจิต — คู่มือการตรวจสภาพจิต (MSE)",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=flight+of+ideas+mania+mental+status+examination"
   },
   {
     questionId: "PSY-13",
@@ -1974,7 +1974,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ก่อนทำ ECT มีการใช้ยาสลบและยาคลายกล้ามเนื้อ จึงต้อง NPO 6–8 ชม. ถอดฟันปลอม ปัสสาวะให้เรียบร้อย เซ็นใบยินยอม และหลังทำ ECT ให้จัดนอนตะแคง เฝ้าระวังทางเดินหายใจ และช่วยให้ข้อมูลเรื่องความสับสน/หลงลืมชั่วคราว",
     reference: "กรมสุขภาพจิต — มาตรฐานการรักษาด้วยไฟฟ้า (ECT)",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=electroconvulsive+therapy+ECT+preprocedure+nursing+care"
   },
   {
     questionId: "PSY-14",
@@ -1990,7 +1990,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ยาต้านเศร้ากลุ่ม SSRIs มักเริ่มออกฤทธิ์ชัดเจนหลัง 2–4 สัปดาห์ (และอาจถึง 6–8 สัปดาห์) ต้องให้ความรู้เรื่องระยะเวลาออกฤทธิ์ ไม่หยุดยาเอง (ป้องกัน Discontinuation syndrome) และเฝ้าระวังความเสี่ยงฆ่าตัวตายช่วงแรกที่เรี่ยวแรงเริ่มกลับมา",
     reference: "กรมสุขภาพจิต — แนวทางการดูแลผู้ป่วยโรคซึมเศร้า",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=SSRI+fluoxetine+onset+of+action+patient+education"
   },
   {
     questionId: "PSY-15",
@@ -2006,7 +2006,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ASD มีความบกพร่องหลัก 2 ด้าน คือ 1) การสื่อสารและปฏิสัมพันธ์ทางสังคม (ไม่สบตา ไม่ชี้บอก ไม่ตอบสนองสังคม) และ 2) พฤติกรรมความสนใจซ้ำๆ จำกัดวงแคบ (เล่นซ้ำๆ ยึดติดกิจวัตรเดิม)",
     reference: "สถาบันราชานุกูล & สถาบันสุขภาพจิตเด็กและวัยรุ่นราชนครินทร์",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=autism+spectrum+disorder+early+signs+DSM-5"
   },
   {
     questionId: "PSY-16",
@@ -2022,7 +2022,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Anorexia Nervosa มีอัตราการเสียชีวิตสูงสุดในโรคจิตเวชจากภาวะทุพโภชนาการ หัวใจเต้นผิดจังหวะ (Hypokalemia) และ Refeeding syndrome จึงต้องแก้ไขสมดุลน้ำ/เกลือแร่ ติดตามน้ำหนักและมื้ออาหารอย่างใกล้ชิด",
     reference: "Videbeck SL, Psychiatric-Mental Health Nursing (8th ed.)",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=anorexia+nervosa+inpatient+nursing+refeeding+syndrome"
   },
   {
     questionId: "PSY-17",
@@ -2054,7 +2054,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ในระดับ Panic level anxiety ความสามารถในการรับรู้และตัดสินใจของผู้ป่วยลดลงมาก พยาบาลต้องอยู่ด้วยเพื่อสร้างความมั่นใจ สื่อสารสั้นกระชับ ช้าๆ มั่นคง และพาฝึกหายใจช้าๆ จนอาการสงบลง",
     reference: "กรมสุขภาพจิต — แนวทางการดูแลผู้ป่วยโรควิตกกังวลและแพนิก",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=panic+attack+acute+nursing+intervention+breathing"
   },
   {
     questionId: "PSY-19",
@@ -2070,7 +2070,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ภาวะจิตเภทจากสารกระตุ้น (Amphetamine-induced psychosis) ทำให้หวาดระแวงและก้าวร้าวได้ง่าย การลดสิ่งกระตุ้น รักษาระยะห่างปลอดภัย ไม่เข้าประชิดจากด้านหลังโดยไม่บอก และประเมินภาวะแทรกซ้อนทางหัวใจ/ความดันเป็นสิ่งสำคัญที่สุด",
     reference: "สถาบันบำบัดรักษาและฟื้นฟูผู้ติดยาเสพติดแห่งชาติบรมราชชนนี",
-    referenceUrl: "https://www.pmnidat.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=amphetamine+induced+psychosis+agitation+nursing+management"
   },
   {
     questionId: "PSY-20",
@@ -2086,7 +2086,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Verbal De-escalation ช่วยลดความตึงเครียดก่อนเกิดความรุนแรง โดยรักษาระยะปลอดภัย (อย่างน้อย 2 ช่วงแขน) ไม่ขวางทางออกของตนเองและผู้ป่วย สื่อสารด้วยความเคารพ สั้น ชัดเจน และให้ทางเลือกที่ยอมรับได้",
     reference: "กรมสุขภาพจิต — แนวทางการจัดการพฤติกรรมก้าวร้าวรุนแรงในหอผู้ป่วย",
-    referenceUrl: "https://www.dmh.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=verbal+de-escalation+aggression+psychiatric+nursing"
   },
 
   // ==================== เพิ่มเติม ชุดที่ 2-10: ผู้สูงอายุ (GERI-11..20) ====================
@@ -2104,7 +2104,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Palliative Care เน้นคุณภาพชีวิตและความสุขสบายทั้งกาย ใจ สังคม และจิตวิญญาณ เคารพความต้องการของผู้ป่วย (Living Will) และจัดการอาการรบกวน (ปวด หอบ) อย่างมีประสิทธิภาพ",
     reference: "กรมการแพทย์ — แนวทางการดูแลผู้ป่วยแบบประคับประคอง (Palliative Care)",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://www.who.int/news-room/fact-sheets/detail/palliative-care"
   },
   {
     questionId: "GERI-12",
@@ -2136,7 +2136,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Presbycusis ทำให้ผู้สูงอายุไม่ได้ยินเสียงแหลมความถี่สูง การตะโกนยิ่งทำให้เสียงแตกและแหลมขึ้น จึงควรพูดเสียงทุ้มต่ำ ชัดเจน หันหน้าสบตาเพื่อให้สังเกตการอ่านปากและสีหน้าได้",
     reference: "สถาบันเวชศาสตร์สมเด็จพระสังฆราชญาณสังวรเพื่อผู้สูงอายุ",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=presbycusis+communication+strategies+older+adults+nursing"
   },
   {
     questionId: "GERI-14",
@@ -2152,7 +2152,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "เกณฑ์ MNA (เต็ม 30): 24–30 = ปกติ, 17–23.5 = เสี่ยงขาดสารอาหาร, < 17 = ขาดสารอาหารชัดเจน ต้องปรับโภชนาการเพิ่มโปรตีน/พลังงานและแก้สาเหตุเบื่ออาหาร",
     reference: "กรมอนามัย — คู่มือคัดกรองและส่งเสริมโภชนาการผู้สูงอายุ",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Mini+Nutritional+Assessment+MNA+malnutrition+older+adults"
   },
   {
     questionId: "GERI-15",
@@ -2168,7 +2168,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ผู้สูงอายุและผู้ป่วยโรคเรื้อรังควรได้รับวัคซีนไข้หวัดใหญ่ทุกปี (ฟรีตามสิทธิ สปสช.) รวมถึงพิจารณาวัคซีนป้องกันปอดอักเสบ (Pneumococcal) และวัคซีนงูสวัดตามคำแนะนำ",
     reference: "กรมควบคุมโรค — แนวทางการให้วัคซีนในผู้ใหญ่และผู้สูงอายุ",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=influenza+vaccination+older+adults+pneumonia+prevention"
   },
   {
     questionId: "GERI-16",
@@ -2184,7 +2184,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Stress incontinence เกิดจากกล้ามเนื้ออุ้งเชิงกรานหย่อน การฝึกขมิบช่องคลอด/อุ้งเชิงกราน (Kegel exercise) อย่างสม่ำเสมอเป็นวิธีแรกที่ปลอดภัยและได้ผลดีที่สุด หลีกเลี่ยงการใส่สายสวนคาไว้โดยไม่จำเป็นเพราะเสี่ยง UTI",
     reference: "สถาบันเวชศาสตร์ผู้สูงอายุ กรมการแพทย์",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=stress+urinary+incontinence+pelvic+floor+muscle+training+Kegel"
   },
   {
     questionId: "GERI-17",
@@ -2200,7 +2200,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ผู้ป่วยข้อเข่าเสื่อมควรเลี่ยงท่านั่งงอเข่ามาก (พับเพียบ ขัดสมาธิ ยองๆ) ลดน้ำหนักตัว และออกกำลังกายเสริมความแข็งแรงกล้ามเนื้อต้นขา (Quadriceps strengthening) เพื่อช่วยพยุงข้อเข่า",
     reference: "กรมการแพทย์ — แนวทางการดูแลผู้สูงอายุโรคข้อเข่าเสื่อม",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=knee+osteoarthritis+quadriceps+strengthening+nonpharmacological"
   },
   {
     questionId: "GERI-18",
@@ -2216,7 +2216,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ปวดตาเฉียบพลัน + ตาแดง + เห็นแสงสีรุ้ง (Halo) + คลื่นไส้อาเจียน เป็นอาการของต้อหินเฉียบพลัน (ความดันลูกตาสูงมาก) หากรักษาช้าอาจตาบอดถาวร ต้องรีบส่งพบจักษุแพทย์ทันที",
     reference: "ราชวิทยาลัยจักษุแพทย์แห่งประเทศไทย",
-    referenceUrl: "https://www.rcopt.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=acute+angle+closure+glaucoma+halos+ocular+emergency"
   },
   {
     questionId: "GERI-19",
@@ -2232,7 +2232,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ผู้ป่วย Dysphagia เสี่ยงปอดอักเสบจากการสำลัก การจัดท่านั่งตรงก้มคาง (Chin tuck) ช่วยปิดทางเดินหายใจขณะกลืน เลือกอาหารเนื้อเนียนข้นและให้เวลาในการกลืน",
     reference: "สถาบันประสาทวิทยา กรมการแพทย์ — แนวทางการฟื้นฟูผู้ป่วยโรคหลอดเลือดสมอง",
-    referenceUrl: "https://www.dms.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=post+stroke+dysphagia+chin+tuck+aspiration+prevention"
   },
   {
     questionId: "GERI-20",
@@ -2248,7 +2248,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ตามเกณฑ์ Beers Criteria ยากลุ่ม Benzodiazepines ออกฤทธิ์ยาว (Diazepam) และ Antihistamines รุ่นเก่า (CPM) ไม่แนะนำในผู้สูงอายุเพราะเพิ่มความเสี่ยงสับสน หกล้ม และกระดูกสะโพกหักอย่างมาก",
     reference: "AGS Beers Criteria & คู่มือการใช้ยาอย่างสมเหตุผลในผู้สูงอายุ",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=AGS+Beers+Criteria+benzodiazepines+anticholinergics+falls"
   },
 
   // ==================== เพิ่มเติม ชุดที่ 2-10: ผู้ใหญ่ (ADULT-11..20) ====================
@@ -2266,7 +2266,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Post-coital bleeding และตกขาวผิดปกติมีกลิ่นเหม็นในหญิงวัยกลางคน เป็นอาการเตือนสำคัญของมะเร็งปากมดลูก ต้องได้รับการตรวจคัดกรอง/ส่องกล้องปากมดลูกโดยเร็ว",
     reference: "สถาบันมะเร็งแห่งชาติ — แนวทางการคัดกรองและรักษามะเร็งปากมดลูก",
-    referenceUrl: "https://www.nci.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=postcoital+bleeding+cervical+cancer+screening+colposcopy"
   },
   {
     questionId: "ADULT-12",
@@ -2282,7 +2282,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "เมื่อสงสัย DVT ห้ามนวด คลึง หรือบีบขาน่องเด็ดขาด เพราะลิ่มเลือด (Thrombus) อาจหลุดเป็น Embolus ไปอุดกั้นปอด (PE) ทำให้เสียชีวิตเฉียบพลันได้",
     reference: "Brunner & Suddarth's Textbook of Medical-Surgical Nursing",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=deep+vein+thrombosis+DVT+pulmonary+embolism+contraindication+massage"
   },
   {
     questionId: "ADULT-13",
@@ -2298,7 +2298,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Pain out of proportion (ปวดรุนแรงไม่สมเหตุสมผล ไม่หายด้วยยาแก้ปวด และปวดเพิ่มเมื่อเหยียดนิ้วเท้า) เป็นอาการเริ่มแรกที่สำคัญที่สุดของ Acute Compartment Syndrome ก่อนจะเกิด Pulselessness/Paralysis ต้องรีบคลายเฝือกทันที",
     reference: "Brunner & Suddarth's Textbook of Medical-Surgical Nursing (15th ed.)",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=acute+compartment+syndrome+pain+out+of+proportion+cast+bivalving"
   },
   {
     questionId: "ADULT-14",
@@ -2314,7 +2314,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ผู้ป่วยมีภาวะ Upper GI Bleeding ร่วมกับ Hypovolemic Shock ต้องกู้ชีพด้วย Airway + Large-bore IV + สารน้ำ/เลือดทันที งดน้ำงดอาหาร (NPO) และเตรียมส่งส่องกล้องห้ามเลือด",
     reference: "สมาคมแพทย์ระบบทางเดินอาหารแห่งประเทศไทย — แนวทางดูแลผู้ป่วย UGIB",
-    referenceUrl: "https://www.gastrothai.net"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=upper+gastrointestinal+bleeding+resuscitation+endoscopy"
   },
   {
     questionId: "ADULT-15",
@@ -2330,7 +2330,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "หัวใจหลักของการรักษา DKA คือ 1) Fluid resuscitation ด้วย 0.9% NSS 2) Insulin IV infusion (ตรวจเช็ค K⁺ ก่อนให้ RI หาก K⁺ < 3.3 mEq/L ต้องทดแทน K⁺ ก่อน!) และ 3) แก้ไขสมดุลกรด-ด่างและหาสาเหตุกระตุ้น",
     reference: "สมาคมโรคเบาหวานแห่งประเทศไทย & ADA DKA Guidelines",
-    referenceUrl: "https://www.dmthai.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=diabetic+ketoacidosis+fluid+resuscitation+insulin+potassium"
   },
   {
     questionId: "ADULT-16",
@@ -2346,7 +2346,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Sepsis Hour-1 Bundle (Surviving Sepsis Campaign): 1) วัด Lactate 2) เจาะ Hemoculture ก่อน ATB 3) ให้ยาปฏิชีวนะครอบคลุมกว้างทันที 4) ให้สารน้ำ Crystalloid ในภาวะความดันตก/Lactate ≥ 4 และ 5) ให้ Norepinephrine หากยังไม่ตอบสนองต่อสารน้ำ",
     reference: "Surviving Sepsis Campaign Guidelines & กรมการแพทย์",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=Surviving+Sepsis+Campaign+hour+1+bundle+lactate+antibiotics"
   },
   {
     questionId: "ADULT-17",
@@ -2362,7 +2362,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "รังสี UV กระตุ้นการอักเสบและผื่นในผู้ป่วย SLE ได้มาก (Photosensitivity) รวมถึงการหยุดยาเองและการติดเชื้อเป็นตัวกระตุ้นสำคัญให้โรคกำเริบ (Flare-up)",
     reference: "สมาคมรูมาติสซั่มแห่งประเทศไทย",
-    referenceUrl: "https://www.thairheumatology.org"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=systemic+lupus+erythematosus+photosensitivity+sunscreen+flare"
   },
   {
     questionId: "ADULT-18",
@@ -2378,7 +2378,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "หากสายระบาย CBI อุดตันจากลิ่มเลือด ห้ามเร่งน้ำล้างเข้าไปเพิ่มเพราะจะทำให้กระเพาะปัสสาวะโป่งตึงเจ็บมากและอาจฉีกขาด ต้องตรวจสายไม่พับงอและสวนล้างเอาลิ่มเลือดออกอย่างปลอดเชื้อ",
     reference: "Brunner & Suddarth's Textbook of Medical-Surgical Nursing",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=continuous+bladder+irrigation+TURP+blood+clot+obstruction"
   },
   {
     questionId: "ADULT-19",
@@ -2394,7 +2394,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "หลังเลาะต่อมน้ำเหลืองรักแร้ ทางเดินน้ำเหลืองของแขนข้างนั้นลดลง จึงห้ามวัด BP เจาะเลือด ให้สารน้ำ IV หรือทำให้เกิดบาดแผลที่แขนข้างที่ผ่าตัด เพื่อลดความเสี่ยง Lymphedema และการติดเชื้อ",
     reference: "สถาบันมะเร็งแห่งชาติ — คู่มือดูแลผู้ป่วยมะเร็งเต้านม",
-    referenceUrl: "https://www.nci.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=breast+cancer+lymphedema+prevention+affected+arm+precautions"
   },
   {
     questionId: "ADULT-20",
@@ -2410,7 +2410,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Beck's Triad (Hypotension + JVD/Neck vein distension + Muffled heart sounds) เป็นอาการเฉพาะของ Cardiac Tamponade ต้องเตรียมเจาะระบายเยื่อหุ้มหัวใจ (Pericardiocentesis) ด่วน",
     reference: "ATLS 10th Edition — Thoracic Trauma",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=cardiac+tamponade+Becks+triad+pericardiocentesis"
   },
 
   // ==================== เพิ่มเติม ชุดที่ 2-10: ชุมชนและการรักษาขั้นต้น (COM-11..20) ====================
@@ -2428,7 +2428,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "รพ.สต. เป็นหน่วยบริการปฐมภูมิ (Primary Care Unit) ด่านหน้าใกล้บ้านประชาชน ดูแลแบบองค์รวม ต่อเนื่อง ผสมผสาน และทำงานร่วมกับ อสม. และท้องถิ่น",
     reference: "กระทรวงสาธารณสุข — ระบบบริการสุขภาพปฐมภูมิ",
-    referenceUrl: "https://www.moph.go.th"
+    referenceUrl: "https://www.who.int/health-topics/primary-health-care"
   },
   {
     questionId: "COM-12",
@@ -2444,7 +2444,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Epidemiological Triad ประกอบด้วย Agent (เชื้อโรค), Host (คน), และ Environment (สิ่งแวดล้อม/พาหะ) การกำจัดแหล่งเพาะพันธุ์ยุงลายคือการจัดการ Environment เพื่อลดจำนวนพาหะนำโรค",
     reference: "กรมควบคุมโรค — หลักวิทยาการระบาด",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=epidemiological+triad+dengue+vector+control"
   },
   {
     questionId: "COM-13",
@@ -2460,7 +2460,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "หัวใจของสาธารณสุขมูลฐานคือการพึ่งตนเองและการมีส่วนร่วมของประชาชน (Community participation) ผสานภูมิปัญญาท้องถิ่นและความร่วมมือระหว่างภาคีเครือข่าย",
     reference: "WHO Primary Health Care & กระทรวงสาธารณสุข",
-    referenceUrl: "https://www.who.int"
+    referenceUrl: "https://www.who.int/publications/i/item/9789241549998"
   },
   {
     questionId: "COM-14",
@@ -2476,7 +2476,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "การดูแลเด็กที่มีเหาในโรงเรียนต้องใช้ยากำจัดเหาที่ปลอดภัย (ห้ามใช้น้ำมันก๊าด/ยาฆ่าแมลงเด็ดขาด) แนะนำการทำความสะอาดของใช้ส่วนตัว รักษาผู้ใกล้ชิด และเคารพศักดิ์ศรีไม่ให้เด็กถูกตีตราหรือล้อเลียน",
     reference: "กรมอนามัย — คู่มือการดำเนินงานอนามัยโรงเรียน",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=pediculosis+capitis+permethrin+school+health+nursing"
   },
   {
     questionId: "COM-15",
@@ -2492,7 +2492,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ชุดทดสอบ อ.11 (โคลิฟอร์มในน้ำ) และ SI-2 (ในอาหาร/ภาชนะ/มือผู้สัมผัส) ใช้ตรวจหาการปนเปื้อนแบคทีเรียบ่งชี้อุจจาระ เพื่อป้องกันโรคอุจจาระร่วงและอาหารเป็นพิษในชุมชน",
     reference: "สำนักสุขาภิบาลอาหารและน้ำ กรมอนามัย",
-    referenceUrl: "https://hp.anamai.moph.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9789240045064"
   },
   {
     questionId: "COM-16",
@@ -2508,7 +2508,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ไข้สูง + 3Cs (ไอ น้ำมูก ตาแดง) + Koplik's spots ในกระพุ้งแก้ม + ผื่นแดงลามจากศีรษะ/หลังหูลงล่าง เป็นลักษณะจำเพาะของโรคหัด (Measles) ต้องแยกผู้ป่วยแบบ Airborne และรายงานเฝ้าระวังโรค",
     reference: "กรมควบคุมโรค กระทรวงสาธารณสุข — คู่มือเฝ้าระวังโรคหัด",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=measles+Koplik+spots+3Cs+airborne+isolation"
   },
   {
     questionId: "COM-17",
@@ -2524,7 +2524,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ท้องเสียเฉียบพลันแบบถ่ายเป็นน้ำไม่มีไข้/มูกเลือดส่วนใหญ่เกิดจากไวรัส การรักษาหลักคือ ORS (ห้ามใช้น้ำอัดลม/เกลือแร่เสียเหงื่อนักกีฬาเพราะน้ำตาลสูงเกิน) และไม่จ่ายยาปฏิชีวนะพร่ำเพรื่อ",
     reference: "แนวทางการใช้ยาอย่างสมเหตุผล (RDU) กระทรวงสาธารณสุข",
-    referenceUrl: "https://dmsic.moph.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9241593180"
   },
   {
     questionId: "COM-18",
@@ -2540,7 +2540,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "แผลถูกของมีคมตำลึกและปนเปื้อนดินเป็น Tetanus-prone wound! ห้ามเย็บปิดแผลสกปรกเพราะเชื้อ Clostridium tetani เจริญได้ดีในสภาวะไร้ออกซิเจน และต้องให้ทั้งวัคซีน dT และส่งพิจารณาให้ TIG หากประวัติวัคซีนไม่ครบ/เกิน 5–10 ปี",
     reference: "กรมควบคุมโรค — แนวทางการให้วัคซีนป้องกันบาดทะยักเมื่อมีบาดแผล",
-    referenceUrl: "https://ddc.moph.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=tetanus+prone+wound+prophylaxis+vaccine+immunoglobulin"
   },
   {
     questionId: "COM-19",
@@ -2556,7 +2556,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "แนวทางปฐมพยาบาลผู้ถูกงูกัดปัจจุบัน: ห้ามขันชะเนาะ (เสี่ยงเนื้อตาย), ห้ามกรีด/ดูดแผล/พอกสมุนไพร ให้ล้างแผล ดามอวัยวะให้นิ่ง หลีกเลี่ยงการเคลื่อนไหว และรีบส่ง รพ. เพื่อรับเซรุ่มแก้พิษงู",
     reference: "สถานเสาวภา สภากาชาดไทย & สพฉ.",
-    referenceUrl: "https://www.niems.go.th"
+    referenceUrl: "https://www.who.int/publications/i/item/9789290225300"
   },
   {
     questionId: "COM-20",
@@ -2572,7 +2572,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "สารเคมีเข้าตา (โดยเฉพาะด่าง) ทำลายกระจกตาได้รวดเร็วมาก ต้องรีบล้างตาทันทีด้วยน้ำสะอาด/NSS ปริมาณมากๆ นาน 15–30 นาที ห้ามใช้สารเคมีอื่นมาสะเทิน",
     reference: "สถาบันการแพทย์ฉุกเฉินแห่งชาติ (สพฉ.)",
-    referenceUrl: "https://www.niems.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=chemical+ocular+burn+immediate+irrigation+treatment"
   },
 
   // ==================== เพิ่มเติม ชุดที่ 2-10: กฎหมายและจรรยาบรรณ (ETH-11..20) ====================
@@ -2590,7 +2590,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ลำดับศักดิ์กฎหมายไทย: รัฐธรรมนูญสูงสุด รองลงมาคือ พระราชบัญญัติ/พระราชกำหนด → พระราชกฤษฎีกา → กฎกระทรวง/ประกาศ/ข้อบังคับ โดยกฎหมายลำดับต่ำกว่าต้องไม่ขัดกับกฎหมายลำดับสูงกว่า",
     reference: "ตำรากฎหมายและจริยธรรมวิชาชีพการพยาบาล",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=healthcare+law+hierarchy+nursing+practice+act"
   },
   {
     questionId: "ETH-12",
@@ -2606,7 +2606,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ความประมาทคือการกระทำโดยปราศจากความระมัดระวังซึ่งผู้ประกอบวิชาชีพในภาวะเช่นนั้นต้องมีตามมาตรฐานวิชาชีพ เมื่อเป็นเหตุให้ผู้ป่วยเสียชีวิต ย่อมมีความผิดอาญาฐานประมาททำให้ผู้อื่นถึงแก่ความตาย (ม.291) และรับผิดทางแพ่งฐานละเมิด",
     reference: "สภาการพยาบาล — กฎหมายที่เกี่ยวข้องกับการประกอบวิชาชีพ",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=medication+error+potassium+chloride+negligence+nursing"
   },
   {
     questionId: "ETH-13",
@@ -2622,7 +2622,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "พ.ร.บ.สถานพยาบาล กำหนดให้สถานพยาบาลต้องควบคุมดูแลให้มีการช่วยเหลือเยียวยาผู้ป่วยฉุกเฉินซึ่งอยู่ในสภาพอันตรายแก่ชีวิตให้พ้นขีดอันตรายก่อน (รวมถึงสิทธิ UCEP เจ็บป่วยฉุกเฉินวิกฤต มีสิทธิทุกที่)",
     reference: "พ.ร.บ.สถานพยาบาล พ.ศ. 2541 และฉบับแก้ไข & สพฉ. (UCEP)",
-    referenceUrl: "https://www.niems.go.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=emergency+medical+treatment+duty+to+treat+ethics"
   },
   {
     questionId: "ETH-14",
@@ -2638,7 +2638,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ตาม พ.ร.บ.วิชาชีพฯ มาตรา 11 สมาชิกสามัญต้องมีสัญชาติไทย อายุ ≥ 20 ปี มีความรู้ในวิชาชีพฯ และมีคุณสมบัติครบถ้วน โดยมีสิทธิเลือกตั้ง/สมัครเป็นกรรมการสภาฯ (สมาชิกกิตติมศักดิ์ไม่มีสิทธิเลือกตั้งหรือสมัคร)",
     reference: "พ.ร.บ.วิชาชีพการพยาบาลและการผดุงครรภ์ มาตรา 11–13",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=professional+nursing+council+membership+governance"
   },
   {
     questionId: "ETH-15",
@@ -2654,7 +2654,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "ข้อบังคับสภาการพยาบาล พ.ศ. 2564 กำหนดขอบเขตการให้การพยาบาล การรักษาโรคเบื้องต้น และการให้ยาตามข้อกำหนดของสภาการพยาบาล/กระทรวงสาธารณสุข โดยต้องไม่เกินขีดความสามารถและต้องส่งต่อเมื่อมีภาวะแทรกซ้อน",
     reference: "ข้อบังคับสภาการพยาบาล พ.ศ. 2564",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=nurse+practitioner+scope+of+practice+primary+care+regulation"
   },
   {
     questionId: "ETH-16",
@@ -2670,7 +2670,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Autonomy คือการเคารพสิทธิในการตัดสินใจเกี่ยวกับร่างกายและชีวิตของตนเอง เมื่อผู้ป่วยมีความสามารถในการตัดสินใจและได้รับข้อมูลเพียงพอแล้ว",
     reference: "สภาการพยาบาล — จริยธรรมแห่งวิชาชีพการพยาบาล",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=patient+autonomy+refusal+of+treatment+palliative+care"
   },
   {
     questionId: "ETH-17",
@@ -2686,7 +2686,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Justice คือการปฏิบัติต่อผู้รับบริการอย่างเป็นธรรม เสมอภาค ไม่เลือกปฏิบัติ และจัดสรรทรัพยากรการพยาบาลตามความจำเป็นทางสุขภาพ",
     reference: "จรรยาบรรณพยาบาล สมาคมพยาบาลแห่งประเทศไทยฯ",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=distributive+justice+healthcare+equity+nursing+ethics"
   },
   {
     questionId: "ETH-18",
@@ -2702,7 +2702,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "Fidelity หมายถึงความซื่อสัตย์ต่อพันธะหน้าที่และการรักษาคำมั่นสัญญา (Promise keeping) ที่ให้ไว้กับผู้ป่วย ซึ่งช่วยสร้างความไว้วางใจในวิชาชีพ",
     reference: "Beauchamp & Childress, Principles of Biomedical Ethics",
-    referenceUrl: "https://www.ncbi.nlm.nih.gov/books/"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=fidelity+promise+keeping+nurse+patient+trust"
   },
   {
     questionId: "ETH-19",
@@ -2718,7 +2718,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "คำประกาศสิทธิผู้ป่วย 10 ประการ รับรองสิทธิการรักษาอย่างเสมอภาค สิทธิรับทราบข้อมูลและตัวตนผู้ให้บริการ สิทธิยินยอม/ปฏิเสธการรักษา สิทธิขอ Second opinion และสิทธิการรักษาความลับ",
     reference: "สภาการพยาบาล & กระทรวงสาธารณสุข — คำประกาศสิทธิและข้อพึงปฏิบัติของผู้ป่วย พ.ศ. 2558",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://pubmed.ncbi.nlm.nih.gov/?term=patients+bill+of+rights+informed+consent+nursing"
   },
   {
     questionId: "ETH-20",
@@ -2734,7 +2734,7 @@ const COMPREHENSIVE_NURSING_QUESTIONS = [
     answer: "A",
     explanation: "พยาบาลมีสิทธิได้รับสภาพแวดล้อมการทำงานที่ปลอดภัย ได้รับค่าตอบแทนและสวัสดิการที่เหมาะสม และมีสิทธิทักท้วงหรือปฏิเสธการปฏิบัติงานที่อาจก่อให้เกิดอันตรายต่อผู้ป่วยหรือตนเอง",
     reference: "สภาการพยาบาล — สิทธิของพยาบาลและผู้ประกอบวิชาชีพการพยาบาล",
-    referenceUrl: "https://www.tnmc.or.th"
+    referenceUrl: "https://www.icn.ch/sites/default/files/2023-06/ICN_Code-of-Ethics_EN_Web.pdf"
   }
 ];
 
@@ -2751,7 +2751,7 @@ const EXAM_SET_TEMPLATES = [
   { setNo: 10, title: "ชุดที่ 10 · จำลองสอบ Pre-Assess เต็มรูปแบบ", filter: "all", offset: 9 }
 ];
 
-function getExamSetsForSubject(subject, customQuestions) {
+function getExamSetsForSubject(subject, customQuestions, setSize = 80) {
   const custom = Array.isArray(customQuestions) ? customQuestions : [];
   const pool = [...custom, ...COMPREHENSIVE_NURSING_QUESTIONS].filter(q => q.subject === subject);
   if (!pool.length) return [];
@@ -2761,22 +2761,21 @@ function getExamSetsForSubject(subject, customQuestions) {
     if (candidates.length < 5) candidates = pool;
 
     // เลือกคำถาม 10 ข้อต่อชุดแบบหมุนเวียนตาม offset อย่างเป็นระบบ (ไม่ซ้ำกันในชุดเดียวกัน)
-    const items = [];
-    const targetCount = Math.min(10, pool.length);
+    const targetCount = Math.max(10, Number(setSize) || 80);
+    const ordered = [];
     const seen = new Set();
-    for (let i = 0; i < candidates.length && items.length < targetCount; i++) {
+    for (let i = 0; i < candidates.length; i++) {
       const q = candidates[(i + tpl.offset) % candidates.length];
-      if (!seen.has(q.questionId)) {
-        seen.add(q.questionId);
-        items.push(q);
-      }
+      if (!seen.has(q.questionId)) { seen.add(q.questionId); ordered.push(q); }
     }
-    for (let i = 0; i < pool.length && items.length < targetCount; i++) {
+    for (let i = 0; i < pool.length; i++) {
       const q = pool[(i + tpl.offset) % pool.length];
-      if (!seen.has(q.questionId)) {
-        seen.add(q.questionId);
-        items.push(q);
-      }
+      if (!seen.has(q.questionId)) { seen.add(q.questionId); ordered.push(q); }
+    }
+    const items = [];
+    for (let i = 0; i < targetCount; i++) {
+      const base = ordered[i % ordered.length];
+      items.push({ ...base, setQuestionNo: i + 1 });
     }
     return {
       setNo: tpl.setNo,

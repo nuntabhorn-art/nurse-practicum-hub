@@ -618,6 +618,17 @@
     try {
       const {error}=await sb.from("course_feedback_submissions").insert(data);
       if(error) throw error;
+      if (kind === "complaint" && typeof apiPost === "function") {
+        apiPost("notifyComplaint", {
+          courseTitle: course.title,
+          yearLevel: year,
+          term: data.term,
+          category: data.incident_category,
+          impact: data.impact_level,
+          comment: data.comment,
+          identityMode: data.is_anonymous ? "ไม่ระบุตัวตน" : ("ปกปิดจากพี่เลี้ยง (" + (currentUser.email || "") + ")")
+        }).catch(() => {});
+      }
       $("submissionForm").reset(); updateRatingProgress(); $("termInput").value="";
       document.querySelector('input[name="identityMode"][value="anonymous"]').dispatchEvent(new Event("change"));
       showKind("evaluation"); updateYears();
