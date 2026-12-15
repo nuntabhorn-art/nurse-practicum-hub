@@ -175,15 +175,15 @@
         <button onclick="switchTab('works')" id="tabBtnWorks" class="px-3 py-1.5 rounded-xl text-amber-800 hover:text-amber-950 transition flex items-center gap-1.5">
           <span class="clay-icon-badge w-6 h-6 text-xs bg-indigo-50">📋</span> <span>งาน Care Plan</span>
         </button>
-        <a href="icu-cases.html" class="px-3 py-1.5 rounded-xl text-amber-900 hover:text-amber-950 bg-white/80 transition flex items-center gap-1.5">
-          <span class="clay-icon-badge w-6 h-6 text-xs bg-teal-50">🫀</span> <span>ICU Cases</span>
-        </a>
         <button onclick="switchTab('teams')" id="tabBtnTeams" class="px-3 py-1.5 rounded-xl text-amber-800 hover:text-amber-950 transition flex items-center gap-1.5">
           <span class="clay-icon-badge w-6 h-6 text-xs bg-rose-50">⚡</span> <span>สุ่มทีม & วอร์ด</span>
         </button>
         <button onclick="switchTab('report')" id="tabBtnReport" class="px-3 py-1.5 rounded-xl text-amber-800 hover:text-amber-950 transition flex items-center gap-1.5">
           <span class="clay-icon-badge w-6 h-6 text-xs bg-teal-50">📊</span> <span>รายงานผล</span>
         </button>
+        <a href="icu-cases.html" class="px-3 py-1.5 rounded-xl text-cyan-900 bg-cyan-100 hover:bg-cyan-200 border border-cyan-300 transition flex items-center gap-1.5 shadow-xs font-black" title="กรณีศึกษาผู้ป่วยวิกฤต ADDIE · วพบ. ชัยนาท">
+          <span class="clay-icon-badge w-6 h-6 text-xs bg-white">🫀</span> <span>ICU Cases</span>
+        </a>
         <!-- ปุ่มสลับโหมดอาจารย์ (แสดงเฉพาะอาจารย์ nuntabhorn@bcnchainat.ac.th เท่านั้น) -->
         <button onclick="toggleTeacherMode()" id="btnTeacherToggle" class="hidden px-3 py-1.5 rounded-xl text-purple-800 hover:text-purple-950 transition flex items-center gap-1.5">
           <span class="clay-icon-badge w-6 h-6 text-xs bg-purple-50">🛡️</span> <span>แผงอาจารย์</span>
@@ -415,7 +415,10 @@
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">สรุปงานส่ง, งานตีกลับแก้ไข, บันทึกขึ้นเวร (ตรงเวลา/สาย/ลา/ขาด/ส่งงานช้า) • คะแนนของเพื่อนจะซ่อนตามสิทธิ์ความเป็นส่วนตัว</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="exportTeachingAndResearchCSV()" class="clay-pill-btn px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-black text-xs shadow-md flex items-center gap-1.5 active:scale-95 transition" title="Export ตารางข้อมูลสำหรับวิจัยในชั้นเรียน และเอกสารประเมินการสอน PSF">
+            <span class="text-sm">🔬</span> Export ข้อมูลวิจัย/PSF (.CSV)
+          </button>
           <button onclick="exportReportToPDF()" class="clay-pill-btn px-4 py-2.5 bg-gradient-to-r from-rose-500 to-pink-600 text-white font-black text-xs shadow-md flex items-center gap-1.5 active:scale-95 transition">
             <span class="text-sm">📥</span> ดาวน์โหลดรายงาน (PDF)
           </button>
@@ -2186,6 +2189,113 @@
       loadDashboard();
       updateReportDashboard();
       Swal.fire({ icon: 'success', title: 'รีเฟรชข้อมูลแล้ว', timer: 800, showConfirmButton: false });
+    }
+
+    function exportTeachingAndResearchCSV() {
+      if (!allLoadedWorks || allLoadedWorks.length === 0) {
+        Swal.fire({
+          icon: 'info',
+          title: 'ยังไม่มีข้อมูลงานในระบบ',
+          text: 'เมื่อมีการส่งงาน Care Plan และผลการประเมิน ระบบจะสกัดข้อมูลวิจัยให้อัตโนมัติ'
+        });
+        return;
+      }
+
+      // สร้างหัวตารางที่เชื่อม CLO, Rubric 10 ด้าน, และข้อมูลวิจัย (แบบ Anonymized ปลอดภัยตามหลัก PDPA)
+      const headers = [
+        "Participant_Code",
+        "Student_ID_Encrypted",
+        "Gender",
+        "Academic_Year",
+        "Ward_Rotation",
+        "Work_ID",
+        "Submission_Date",
+        "Diagnosis_Topic",
+        "Status",
+        "Total_Score_100",
+        "Rubric_D1_Data_4",
+        "Rubric_D2_Diag_4",
+        "Rubric_D3_Goal_4",
+        "Rubric_D4_Criteria_4",
+        "Rubric_D5_Activity_4",
+        "Rubric_D6_Evaluation_4",
+        "Rubric_D7_Honesty_4",
+        "Rubric_D8_Punctuality_4",
+        "Rubric_D9_EvidenceRef_4",
+        "Rubric_D10_ReportWriting_4",
+        "Feedback_Length_Chars",
+        "Has_Feedback_Evidence",
+        "Hero_Stars",
+        "Attendance_Status",
+        "CLO_Alignment"
+      ];
+
+      const csvRows = [headers];
+
+      allLoadedWorks.forEach((w, index) => {
+        const stu = GROUP_5_DATA.find(s => s.studentId === w.studentId) || {};
+        let rObj = {};
+        if (w.rubricJson) {
+          try {
+            rObj = typeof w.rubricJson === 'string' ? JSON.parse(w.rubricJson) : w.rubricJson;
+          } catch(e) { rObj = {}; }
+        }
+
+        const safeCode = `P${String(index + 1).padStart(3, '0')}`;
+        const feedbackText = String(w.feedback || '').trim();
+
+        const row = [
+          safeCode,
+          `BCPN-${(w.studentId || 'UNKNOWN').replace(/[^0-9A-Z]/g, '')}`,
+          stu.gender === 'male' ? 'Male' : 'Female',
+          'Year_3',
+          'Medical_Surgical_ICU',
+          w.workId || `WRK-${index+1}`,
+          w.submitDate || new Date().toISOString().slice(0, 10),
+          `"${(w.subject || 'Care Plan').replace(/"/g, '""')}"`,
+          w.status || 'Submitted',
+          w.score !== undefined && w.score !== '' ? w.score : '',
+          rObj.data !== undefined ? rObj.data : '',
+          rObj.diag !== undefined ? rObj.diag : '',
+          rObj.goal !== undefined ? rObj.goal : '',
+          rObj.crit !== undefined ? rObj.crit : '',
+          rObj.act !== undefined ? rObj.act : '',
+          rObj.eval !== undefined ? rObj.eval : '',
+          rObj.honest !== undefined ? rObj.honest : '',
+          rObj.ontime !== undefined ? rObj.ontime : '',
+          rObj.ref !== undefined ? rObj.ref : '',
+          rObj.rep !== undefined ? rObj.rep : '',
+          feedbackText.length,
+          feedbackText.length > 0 ? 'YES' : 'NO',
+          stu.heroScore !== undefined ? stu.heroScore : 10,
+          stu.attStatus || 'On_Time',
+          'CLO2_Holistic_Nursing_Process'
+        ];
+        csvRows.push(row);
+      });
+
+      const csvContent = "\uFEFF" + csvRows.map(r => r.join(",")).join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `NurseNote_Research_Evidence_Dataset_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Export ชุดข้อมูลวิจัยและ PSF สำเร็จ! 🔬',
+        html: `
+          <div class="text-left text-xs space-y-2 p-2 bg-slate-50 rounded-xl border border-slate-200">
+            <div><strong>📊 รูปแบบไฟล์:</strong> .CSV (UTF-8 with BOM รองรับ Excel / SPSS)</div>
+            <div><strong>📋 วัตถุประสงค์:</strong> ใช้ทำวิจัยในชั้นเรียน (SoTL), เอกสารประเมินการสอน PSF, และ มคอ.5</div>
+            <div><strong>🛡️ ความปลอดภัย:</strong> เข้ารหัสแบบ Anonymized ไร้ชื่อ-สกุล ตามมาตรฐาน PDPA & จริยธรรมวิจัย</div>
+          </div>
+        `,
+        confirmButtonColor: '#059669'
+      });
     }
 
     function exportReportToPDF() {

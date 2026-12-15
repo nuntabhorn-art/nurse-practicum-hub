@@ -185,17 +185,17 @@
           <span id="expText" class="font-mono">0 / 150 EXP</span>
         </div>
         <div class="w-full h-3 exp-track rounded-full p-0.5 border border-white/15 overflow-hidden">
-          <div class="exp-neon-fill h-full rounded-full transition-all duration-700" style="width: 55%;"></div>
+          <div id="expProgressFill" class="exp-neon-fill h-full rounded-full transition-all duration-700" style="width: 4%;"></div>
         </div>
       </div>
     </div>
 
-    <!-- 3. กริดไอคอนเมนูหลัก -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 pt-1">
+    <!-- 3. กริดไอคอนเมนูหลัก (6 การ์ดสมมาตร 3x2 บนจอใหญ่ / 2x3 บนมือถือ) -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-1">
 
       <!-- 1. ฝึกปฏิบัติบนวอร์ด -->
-      <div onclick="navigateTo('practicum.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[190px]">
-        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
+      <div onclick="navigateTo('practicum.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+        <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           ปี 2-3-4
         </span>
         <div class="icon-stage-large">
@@ -209,9 +209,32 @@
         </div>
       </div>
 
-      <!-- 2. คลังข้อสอบเสมือน (ตัดคำว่าสภาฯ ออก) -->
-      <div onclick="navigateTo('exam.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[190px]">
-        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-amber-500 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
+      <!-- 2. ICU Virtual Lab (Body Interact-Style Simulator) -->
+      <div onclick="navigateTo('icu-cases.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+        <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-cyan-600 to-teal-500 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
+          LIVE SIM
+        </span>
+        <div class="icon-stage-large bg-gradient-to-br from-slate-900 via-cyan-950 to-indigo-950 border border-cyan-400/30 shadow-inner">
+          <div class="flex flex-col items-center justify-center gap-1.5">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-400 to-teal-300 flex items-center justify-center text-3xl shadow-lg shadow-cyan-500/40 border-2 border-white/80">
+              🫀
+            </div>
+            <div class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/50 text-emerald-300 font-mono font-black text-[9px] tracking-wider">
+              ECG · ABCDE · SBAR
+            </div>
+          </div>
+        </div>
+        <div class="w-full mt-1">
+          <div class="text-xs sm:text-sm font-black text-slate-800 truncate">ICU Virtual Lab</div>
+          <div class="text-[10px] text-cyan-600 font-bold mt-0.5 flex items-center justify-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span> จำลองเคสผู้ป่วยวิกฤต
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. คลังข้อสอบเสมือน -->
+      <div onclick="navigateTo('exam.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+        <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           8 วิชา
         </span>
         <div class="icon-stage-large">
@@ -225,9 +248,9 @@
         </div>
       </div>
 
-      <!-- 3. คลังความรู้ (Knowledge Hub รวมเว็บวิทยาลัยและ FONMIS พร้อมเอกสาร อินโฟกราฟิก) -->
-      <div onclick="navigateTo('knowledge.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[190px]">
-        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-cyan-600 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
+      <!-- 4. คลังความรู้พยาบาล -->
+      <div onclick="navigateTo('knowledge.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+        <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           คลังความรู้
         </span>
         <div class="icon-stage-large">
@@ -235,15 +258,15 @@
         </div>
         <div class="w-full mt-1">
           <div class="text-xs sm:text-sm font-black text-slate-800 truncate">คลังความรู้พยาบาล</div>
-          <div class="text-[10px] text-cyan-600 font-bold mt-0.5 flex items-center justify-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span> เอกสาร/ลิงก์ระบบ
+          <div class="text-[10px] text-sky-600 font-bold mt-0.5 flex items-center justify-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span> เอกสาร/ลิงก์ระบบ
           </div>
         </div>
       </div>
 
-      <!-- 4. สแกนหน้า/GPS -->
-      <div onclick="navigateTo('attendance.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[190px]">
-        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-purple-700 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
+      <!-- 5. สแกนหน้า/GPS -->
+      <div onclick="navigateTo('attendance.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+        <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-purple-700 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
           AI FACE
         </span>
         <div class="icon-stage-large">
@@ -257,15 +280,26 @@
         </div>
       </div>
 
-      <!-- ประเมินรายวิชาและแจ้งข้อกังวล -->
-      <div onclick="navigateTo('course-evaluation.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[190px]">
-        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-rose-600 text-white font-black text-[9px] tracking-wider shadow-xs z-10">เสียงนักศึกษา</span>
-        <div class="icon-stage-large flex items-center justify-center">
-          <img src="data:image/jpeg;base64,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" width="100" height="100" class="w-24 h-24 rounded-3xl object-contain" alt="">
+      <!-- 6. ประเมินรายวิชาและเสียงนักศึกษา -->
+      <div onclick="navigateTo('course-evaluation.html')" class="squircle-card p-3.5 sm:p-4 flex flex-col items-center justify-between text-center relative cursor-pointer min-h-[192px]">
+        <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-black text-[9px] tracking-wider shadow-xs z-10">
+          เสียงนักศึกษา
+        </span>
+        <div class="icon-stage-large bg-gradient-to-br from-rose-50 via-pink-50 to-indigo-50 border border-rose-100">
+          <div class="flex flex-col items-center justify-center gap-1.5">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-400 flex items-center justify-center text-3xl shadow-lg shadow-rose-400/35 border-2 border-white">
+              💬
+            </div>
+            <div class="px-2.5 py-0.5 rounded-full bg-white/90 border border-rose-200 text-rose-700 font-black text-[9px] shadow-2xs">
+              Anonymous · PDPA
+            </div>
+          </div>
         </div>
         <div class="w-full mt-1">
-          <div class="text-xs sm:text-sm font-black text-slate-800">ประเมินรายวิชา</div>
-          <div class="text-[10px] text-rose-600 font-bold mt-0.5">ข้อเสนอแนะ/ร้องเรียน</div>
+          <div class="text-xs sm:text-sm font-black text-slate-800 truncate">ประเมินรายวิชา</div>
+          <div class="text-[10px] text-rose-600 font-bold mt-0.5 flex items-center justify-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> ข้อเสนอแนะ/ร้องเรียน
+          </div>
         </div>
       </div>
 
@@ -520,17 +554,6 @@
         openLoginModal();
       }
     }
-      // ป้องกันการคลิกขวาและการใช้ปุ่มลัดเพื่อตรวจสอบโค้ด
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.addEventListener('keydown', function (e) {
-            if (
-                (e.ctrlKey && (e.key === 'u' || e.key === 'c' || e.key === 's')) ||
-                (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i') ||
-                (e.key === 'F12')
-            ) {
-                e.preventDefault();
-            }
-        });
   </script>
 </body>
 </html>
