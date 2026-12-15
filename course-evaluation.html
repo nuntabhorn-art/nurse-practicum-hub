@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ประเมินรายวิชาและส่งข้อเสนอแนะ | Nursenote</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <style>
+    * { font-family: Prompt, sans-serif; box-sizing:border-box; }
+    body { background:linear-gradient(135deg,#eff6ff,#f5f3ff 55%,#fff7ed); min-height:100vh; color:#1e293b; }
+    .panel { background:rgba(255,255,255,.94); border:1px solid #e2e8f0; box-shadow:0 12px 35px rgba(30,64,175,.08); }
+    .tab[aria-selected="true"] { background:#1d4ed8;color:white; }
+    .rating input { position:absolute;opacity:0;pointer-events:none; }
+    .rating label { cursor:pointer; min-height:44px; display:grid; place-items:center; }
+    .rating input:checked + span { background:#1d4ed8;color:white;border-color:#1d4ed8; }
+  </style>
+</head>
+<body>
+  <header class="max-w-5xl mx-auto px-4 pt-5">
+    <a href="index.html" class="inline-flex items-center gap-2 text-blue-700 font-bold">← กลับหน้า Nursenote</a>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 py-6 pb-14">
+    <section class="panel rounded-3xl p-5 sm:p-8 mb-5">
+      <p class="text-sm font-bold text-blue-700">พื้นที่รับฟังเสียงนักศึกษา</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">ประเมินรายวิชาและส่งข้อร้องเรียน</h1>
+      <p class="mt-3 text-slate-600 leading-relaxed">ใช้เพื่อพัฒนาการจัดการเรียนรู้และดูแลความปลอดภัยในการฝึก นักศึกษาสามารถเลือกส่งแบบไม่ระบุตัวตนหรือแบบปกปิดจากพี่เลี้ยง โดยผู้ดูแลที่ได้รับอนุญาตเท่านั้นจะเห็นข้อมูลติดต่อในกรณีเลือกแบบปกปิด</p>
+      <div class="mt-4 rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-950">
+        <strong>เรื่องความเป็นส่วนตัว:</strong> แบบไม่ระบุตัวตนจะไม่บันทึกชื่อ อีเมล หรือรหัสนักศึกษาคู่กับคำตอบ แต่ระบบยืนยันอีเมลและผู้ให้บริการอาจเก็บบันทึกทางเทคนิคได้ จึงไม่ควรใส่ข้อมูลที่ระบุตัวบุคคลในข้อความ หากมีอันตรายเร่งด่วน ให้ติดต่ออาจารย์ที่ไว้ใจหรือช่องทางช่วยเหลือของวิทยาลัยโดยตรง
+      </div>
+    </section>
+
+    <section id="loginPanel" class="panel rounded-3xl p-5 sm:p-8 mb-5">
+      <h2 class="text-xl font-bold">เข้าสู่ระบบสำหรับแบบประเมิน</h2>
+      <p class="text-sm text-slate-600 mt-1">ใช้ OTP จาก Supabase เพื่อป้องกันการเข้าถึงกล่องรับเรื่องโดยไม่ได้รับอนุญาต</p>
+      <div class="mt-4 grid sm:grid-cols-[1fr_auto] gap-3">
+        <input id="emailInput" type="email" autocomplete="email" placeholder="อีเมลวิทยาลัย @bcnchainat.ac.th" class="w-full rounded-xl border border-slate-300 px-4 py-3">
+        <button id="sendOtpBtn" class="rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800">ส่งลิงก์ยืนยัน</button>
+      </div>
+      <div id="loginMessage" class="text-sm mt-3 text-slate-600" aria-live="polite"></div>
+      <div id="callbackBox" class="hidden mt-4 rounded-xl bg-blue-50 p-3">
+        <label for="otpInput" class="block text-sm font-semibold">ถ้าอีเมลส่งรหัสตัวเลข ให้กรอกรหัสที่นี่</label>
+        <div class="flex gap-2 mt-2">
+          <input id="otpInput" inputmode="numeric" autocomplete="one-time-code" class="min-w-0 flex-1 rounded-xl border px-3 py-2" placeholder="รหัส OTP">
+          <button id="verifyOtpBtn" class="rounded-xl bg-blue-700 px-4 py-2 font-bold text-white">ยืนยัน</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <div class="panel rounded-3xl p-4 sm:p-6 mb-5 flex flex-wrap justify-between items-center gap-3">
+        <div><div id="userLabel" class="font-bold"></div><div id="roleLabel" class="text-xs text-slate-500"></div></div>
+        <button id="signOutBtn" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold">ออกจากระบบ</button>
+      </div>
+      <div id="staffTabs" class="hidden panel rounded-2xl p-2 mb-4 flex flex-wrap gap-2">
+        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="evaluate" aria-selected="true">ส่งแบบประเมิน</button>
+        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="inbox" aria-selected="false">กล่องรับเรื่อง</button>
+        <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-tab="courses" aria-selected="false">จัดการรายวิชา</button>
+      </div>
+
+      <section id="evaluateView" class="panel rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-wrap gap-2 mb-5" role="tablist">
+          <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-kind="evaluation" aria-selected="true">ประเมินรายวิชา</button>
+          <button class="tab rounded-xl px-4 py-2 text-sm font-bold" data-kind="complaint" aria-selected="false">ร้องเรียน/แจ้งเหตุ</button>
+        </div>
+        <form id="submissionForm" class="space-y-5">
+          <input type="hidden" id="submissionType" value="evaluation">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block text-sm font-semibold">รายวิชา
+              <select id="courseSelect" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-3 bg-white"></select>
+            </label>
+            <label class="block text-sm font-semibold">ชั้นปี
+              <select id="yearSelect" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-3 bg-white"></select>
+            </label>
+            <label class="block text-sm font-semibold sm:col-span-2">ภาคการศึกษา/ปีการศึกษา
+              <input id="termInput" maxlength="40" required placeholder="เช่น ภาคเรียนที่ 1/2569" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-3">
+            </label>
+          </div>
+
+          <fieldset id="ratingFieldset" class="space-y-4">
+            <legend class="font-bold text-lg mb-2">ด้านการจัดการเรียนรู้</legend>
+            <p class="text-sm text-slate-500">ให้คะแนน 1 = ควรปรับปรุงมาก ถึง 5 = ดีมาก</p>
+            <div id="ratingRows" class="space-y-3"></div>
+          </fieldset>
+
+          <div id="complaintFields" class="hidden space-y-4">
+            <label class="block text-sm font-semibold">ลักษณะเรื่อง
+              <select id="incidentCategory" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-3 bg-white">
+                <option value="ไม่ให้คำแนะนำหรือสอนไม่เพียงพอ">ไม่ได้รับคำแนะนำ/การสอนไม่เพียงพอ</option>
+                <option value="พูดจาดูหมิ่นหรือทำให้อับอาย">พูดจาดูหมิ่น/ดุด่า/ทำให้อับอาย</option>
+                <option value="ภาระงานไม่เหมาะสม">ภาระงานไม่เหมาะสมหรือกระทบโอกาสเรียนรู้</option>
+                <option value="ปฏิบัติไม่เป็นธรรม">ปฏิบัติไม่เป็นธรรมหรือเลือกปฏิบัติ</option>
+                <option value="ความปลอดภัยของผู้ป่วยหรือนักศึกษา">ความปลอดภัยของผู้ป่วยหรือนักศึกษา</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </label>
+            <label class="block text-sm font-semibold">เล่าเหตุการณ์ สิ่งที่เกิดขึ้น และผลกระทบ
+              <textarea id="narrativeInput" minlength="10" maxlength="5000" rows="6" placeholder="ระบุวัน/ช่วงเวลาและบริบทเท่าที่จำเป็น กรุณาหลีกเลี่ยงชื่อผู้ป่วย และอย่าใส่ชื่อบุคคลหากไม่จำเป็น" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-3"></textarea>
+            </label>
+            <label class="block text-sm font-semibold">ระดับความเร่งด่วน
+              <select id="impactSelect" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-3 bg-white">
+                <option value="ทั่วไป">ทั่วไป</option>
+                <option value="ต้องการให้ติดต่อกลับ">ต้องการให้ผู้ดูแลติดต่อกลับ</option>
+                <option value="กระทบความปลอดภัย">เกี่ยวข้องกับความปลอดภัย</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset class="rounded-2xl border border-slate-200 p-4">
+            <legend class="px-1 font-bold">การเปิดเผยตัวตน</legend>
+            <div class="space-y-3 text-sm">
+              <label class="flex gap-3 items-start"><input type="radio" name="identityMode" value="anonymous" checked class="mt-1"><span><strong>ไม่ระบุตัวตน</strong><br><span class="text-slate-600">ไม่บันทึกบัญชีของคุณกับคำตอบในฐานข้อมูล</span></span></label>
+              <label class="flex gap-3 items-start"><input type="radio" name="identityMode" value="confidential" class="mt-1"><span><strong>ปกปิดจากพี่เลี้ยง</strong><br><span class="text-slate-600">ผู้ดูแลระบบที่ได้รับอนุญาตจะเห็นอีเมลวิทยาลัยของคุณเพื่อประสานงาน</span></span></label>
+            </div>
+            <label id="consentRow" class="hidden mt-3 flex gap-2 text-sm text-slate-700"><input id="consentCheck" type="checkbox" class="mt-1"><span>ยินยอมให้อีเมลวิทยาลัยปรากฏแก่ผู้ดูแลระบบที่ได้รับอนุญาตเพื่อใช้ติดตามเรื่องนี้</span></label>
+          </fieldset>
+          <label id="commentLabel" class="block text-sm font-semibold">ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)
+            <textarea id="commentInput" maxlength="3000" rows="4" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-3"></textarea>
+          </label>
+          <button id="submitBtn" class="w-full rounded-xl bg-blue-700 px-5 py-3.5 font-bold text-white hover:bg-blue-800">ส่งข้อมูลอย่างปลอดภัย</button>
+        </form>
+      </section>
+
+      <section id="inboxView" class="hidden panel rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div><h2 class="text-xl font-extrabold">กล่องรับเรื่องและผลประเมิน</h2><p class="text-sm text-slate-500">แสดงเฉพาะผู้ดูแล/อาจารย์ที่ได้รับสิทธิ์</p></div>
+          <button id="refreshInboxBtn" class="rounded-xl border px-4 py-2 text-sm font-semibold">โหลดใหม่</button>
+        </div>
+        <div id="inboxList" class="mt-5 space-y-4"></div>
+      </section>
+
+      <section id="coursesView" class="hidden panel rounded-3xl p-5 sm:p-8">
+        <h2 class="text-xl font-extrabold">จัดการรายวิชา</h2>
+        <p class="text-sm text-slate-500 mt-1">เพิ่มรายวิชาและกำหนดชั้นปีที่เปิดประเมิน</p>
+        <form id="courseForm" class="mt-5 grid sm:grid-cols-2 gap-4">
+          <label class="block text-sm font-semibold sm:col-span-2">ชื่อรายวิชา<input id="newCourseName" required maxlength="180" class="mt-1 w-full rounded-xl border px-3 py-3"></label>
+          <label class="block text-sm font-semibold sm:col-span-2">หลักสูตร<input id="newProgramName" required maxlength="180" value="พยาบาลศาสตรบัณฑิต" class="mt-1 w-full rounded-xl border px-3 py-3"></label>
+          <fieldset class="sm:col-span-2"><legend class="text-sm font-semibold mb-2">ชั้นปีที่เปิดประเมิน</legend><div class="flex gap-5 flex-wrap text-sm">${[1,2,3,4].map(y=>`<label class="flex gap-2 items-center"><input type="checkbox" name="courseYear" value="${y}" ${y===4?"checked":""}>ปี ${y}</label>`).join("")}</div></fieldset>
+          <button class="sm:col-span-2 rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white">เพิ่มรายวิชา</button>
+        </form>
+        <div id="courseAdminList" class="mt-6 space-y-2"></div>
+      </section>
+    </section>
+  </main>
+
+<script>
+(() => {
+  const config = window.SUPABASE_CONFIG || {};
+  const hasConfig = Boolean(config.url && config.anonKey && window.supabase);
+  const sb = hasConfig ? window.supabase.createClient(config.url, config.anonKey) : null;
+  const $ = id => document.getElementById(id);
+  let currentUser = null, profile = null, courses = [], kind = "evaluation";
+  const ratingItems = [
+    ["teaching","การได้รับคำสอน คำแนะนำ และการนิเทศที่เพียงพอ"],
+    ["respect","การสื่อสารด้วยความเคารพและไม่ทำให้อับอาย"],
+    ["learning","การมอบหมายงานเอื้อต่อการเรียนรู้และเหมาะสมกับชั้นปี"],
+    ["fairness","การประเมินและปฏิบัติต่อนักศึกษาอย่างเป็นธรรม"],
+    ["safety","ความใส่ใจต่อความปลอดภัยของนักศึกษาและผู้ป่วย"]
+  ];
+  $("ratingRows").innerHTML = ratingItems.map(([key,label]) => `
+    <fieldset class="rounded-2xl border border-slate-200 p-3"><legend class="px-1 text-sm font-semibold">${label}</legend>
+      <div class="rating mt-2 grid grid-cols-5 gap-2">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="rating_${key}" value="${n}" required><span class="w-full rounded-xl border border-slate-300 py-2 text-center font-bold">${n}</span></label>`).join("")}</div>
+    </fieldset>`).join("");
+
+  function setMessage(message, isError=false) { $("loginMessage").textContent=message; $("loginMessage").className="text-sm mt-3 "+(isError?"text-red-700":"text-slate-600"); }
+  function showKind(next) {
+    kind=next; $("submissionType").value=next;
+    document.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.kind===next)));
+    $("ratingFieldset").classList.toggle("hidden",next!=="evaluation");
+    $("complaintFields").classList.toggle("hidden",next!=="complaint");
+    $("narrativeInput").required=next==="complaint";
+    $("commentLabel").classList.toggle("hidden",next==="complaint");
+    $("incidentCategory").required=next==="complaint";
+    document.querySelectorAll('input[name^="rating_"]').forEach(i=>i.required=next==="evaluation");
+  }
+  function showView(name) {
+    ["evaluate","inbox","courses"].forEach(k=>$(k+"View").classList.toggle("hidden",k!==name));
+    document.querySelectorAll("#staffTabs .tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));
+  }
+  function domainAllowed(email) { return String(email||"").trim().toLowerCase().endsWith("@bcnchainat.ac.th"); }
+  async function sendLink() {
+    if (!sb) return setMessage("หน้านี้ยังไม่ได้ตั้งค่า Supabase กรุณาแจ้งผู้ดูแลระบบ",true);
+    const email=$("emailInput").value.trim().toLowerCase();
+    if (!domainAllowed(email)) return setMessage("กรุณาใช้อีเมลวิทยาลัย @bcnchainat.ac.th",true);
+    $("sendOtpBtn").disabled=true;
+    try {
+      const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.href,shouldCreateUser:true}});
+      if (error) throw error;
+      setMessage("ส่งลิงก์ยืนยันไปยังอีเมลวิทยาลัยแล้ว เปิดลิงก์จากอุปกรณ์นี้เพื่อเข้าสู่ระบบ");
+      $("callbackBox").classList.remove("hidden");
+    } catch(e) { setMessage(e.message||"ส่งลิงก์ไม่สำเร็จ กรุณาลองใหม่",true); }
+    finally { $("sendOtpBtn").disabled=false; }
+  }
+  async function verifyCode() {
+    const email=$("emailInput").value.trim().toLowerCase(), token=$("otpInput").value.trim();
+    if (!domainAllowed(email)||!token) return setMessage("ตรวจสอบอีเมลวิทยาลัยและรหัส OTP",true);
+    const {error}=await sb.auth.verifyOtp({email,token,type:"email"});
+    if (error) setMessage(error.message||"รหัสไม่ถูกต้อง",true);
+  }
+  async function refreshCourses() {
+    const {data,error}=await sb.from("course_feedback_courses").select("id,title,program,year_levels,is_active").eq("is_active",true).order("title");
+    if (error) throw error;
+    courses=data||[];
+    $("courseSelect").innerHTML=courses.length?courses.map(c=>`<option value="${c.id}">${escapeHtml(c.title)} — ${escapeHtml(c.program)}</option>`).join(""):'<option value="">ยังไม่มีรายวิชา</option>';
+    updateYears(); renderCourseAdmin();
+  }
+  function updateYears() {
+    const course=courses.find(c=>c.id===$("courseSelect").value) || courses[0];
+    const ys=(course?.year_levels||[]).filter(n=>[1,2,3,4].includes(Number(n)));
+    $("yearSelect").innerHTML=ys.map(y=>`<option value="${y}">ปี ${y}</option>`).join("");
+    if (!ys.length) $("yearSelect").innerHTML='<option value="">ไม่มีชั้นปีที่เปิด</option>';
+  }
+  function escapeHtml(value) { return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  async function loadSession(session) {
+    currentUser=session?.user||null;
+    if (!currentUser) {
+      $("loginPanel").classList.remove("hidden"); $("appPanel").classList.add("hidden"); return;
+    }
+    if (!domainAllowed(currentUser.email)) {
+      await sb.auth.signOut(); setMessage("ระบบนี้จำกัดสำหรับบัญชีอีเมลวิทยาลัย",true); return;
+    }
+    const {data,error}=await sb.from("profiles").select("id,email,full_name,role,is_active").eq("id",currentUser.id).maybeSingle();
+    if(error||!data||!data.is_active) { await sb.auth.signOut(); setMessage("ไม่สามารถตรวจสอบสิทธิ์บัญชีได้ กรุณาติดต่อผู้ดูแล",true); return; }
+    profile=data;
+    const isStaff=["admin","teacher"].includes(profile.role);
+    $("loginPanel").classList.add("hidden"); $("appPanel").classList.remove("hidden");
+    $("userLabel").textContent=profile.full_name||profile.email;
+    $("roleLabel").textContent=isStaff?"อาจารย์/ผู้ดูแล":"นักศึกษา • "+profile.email;
+    $("staffTabs").classList.toggle("hidden",!isStaff);
+    document.querySelectorAll("#staffTabs .tab").forEach(b=>b.classList.toggle("hidden",!isStaff&&b.dataset.tab!=="evaluate"));
+    try { await refreshCourses(); } catch(e) { Swal.fire("ยังโหลดรายวิชาไม่ได้",e.message,"error"); }
+    showView("evaluate"); showKind("evaluation");
+  }
+  async function submitForm(event) {
+    event.preventDefault();
+    if (!currentUser) return Swal.fire("กรุณาเข้าสู่ระบบ","","info");
+    const course=courses.find(c=>c.id===$("courseSelect").value);
+    if (!course) return Swal.fire("ยังไม่มีรายวิชา","ให้ผู้ดูแลเพิ่มรายวิชาก่อน","warning");
+    const year=Number($("yearSelect").value);
+    if (!(course.year_levels||[]).includes(year)) return Swal.fire("ชั้นปีไม่ตรงกับรายวิชา","","warning");
+    const confidential=document.querySelector('input[name="identityMode"]:checked').value==="confidential";
+    if(confidential&&!$("consentCheck").checked) return Swal.fire("กรุณายืนยันความยินยอม","ข้อมูลติดต่อจะเห็นได้เฉพาะผู้ดูแลที่ได้รับอนุญาต","warning");
+    const data={
+      course_id:course.id, year_level:year, term:$("termInput").value.trim(),
+      response_type:kind, is_anonymous:!confidential,
+      ratings:kind==="evaluation"?Object.fromEntries(ratingItems.map(([k])=>[k,Number(document.querySelector(`input[name="rating_${k}"]:checked`)?.value)])):null,
+      comment:kind==="evaluation"?$("commentInput").value.trim():$("narrativeInput").value.trim(),
+      incident_category:kind==="complaint"?$("incidentCategory").value:null,
+      impact_level:kind==="complaint"?$("impactSelect").value:null
+    };
+    if(kind==="complaint"&&data.comment.length<10) return Swal.fire("ขอรายละเอียดเพิ่มเติม","โปรดอธิบายเหตุการณ์อย่างน้อย 10 ตัวอักษร","warning");
+    $("submitBtn").disabled=true; $("submitBtn").textContent="กำลังส่ง...";
+    try {
+      const {error}=await sb.from("course_feedback_submissions").insert(data);
+      if(error) throw error;
+      $("submissionForm").reset(); $("termInput").value=""; showKind("evaluation");
+      await Swal.fire({icon:"success",title:"ส่งข้อมูลแล้ว",text:"ระบบบันทึกข้อมูลโดยจำกัดสิทธิ์การอ่านไว้สำหรับผู้ดูแลที่ได้รับอนุญาต",confirmButtonText:"ปิด"});
+    } catch(e) { Swal.fire("ส่งข้อมูลไม่สำเร็จ",e.message||"กรุณาลองใหม่", "error"); }
+    finally { $("submitBtn").disabled=false; $("submitBtn").textContent="ส่งข้อมูลอย่างปลอดภัย"; updateYears(); }
+  }
+  async function loadInbox() {
+    $("inboxList").innerHTML='<p class="text-slate-500">กำลังโหลด...</p>';
+    const {data,error}=await sb.from("course_feedback_submissions")
+      .select("id,created_at,response_type,course_id,year_level,term,is_anonymous,ratings,comment,incident_category,impact_level,reporter_email,status,staff_note,course_feedback_courses(title)")
+      .order("created_at",{ascending:false}).limit(100);
+    if(error) { $("inboxList").textContent="โหลดกล่องรับเรื่องไม่ได้: "+error.message; return; }
+    if(!data?.length) { $("inboxList").innerHTML='<p class="text-slate-500">ยังไม่มีรายการ</p>'; return; }
+    $("inboxList").innerHTML=data.map(row=>{
+      const title=row.response_type==="complaint"?"ร้องเรียน/แจ้งเหตุ":"ประเมินรายวิชา";
+      const ratings=row.ratings?Object.entries(row.ratings).map(([k,v])=>`<span class="inline-block rounded-lg bg-blue-50 px-2 py-1 mr-1 mb-1">${escapeHtml(k)}: ${escapeHtml(v)}/5</span>`).join(""):"";
+      return `<article class="rounded-2xl border border-slate-200 p-4" data-id="${row.id}">
+        <div class="flex flex-wrap justify-between gap-2"><div><span class="font-bold">${title}</span> · ${escapeHtml(row.course_feedback_courses?.title||"รายวิชา")} · ปี ${row.year_level} · ${escapeHtml(row.term||"")}</div><time class="text-xs text-slate-500">${new Date(row.created_at).toLocaleString("th-TH")}</time></div>
+        <div class="mt-2 text-xs text-slate-600">${row.is_anonymous?"ไม่ระบุตัวตน":"ปกปิดจากพี่เลี้ยง"} ${row.reporter_email?" · ติดต่อ: "+escapeHtml(row.reporter_email):""} · สถานะ: ${escapeHtml(row.status)}</div>
+        ${row.incident_category?`<p class="mt-2 font-semibold">${escapeHtml(row.incident_category)} · ${escapeHtml(row.impact_level||"")}</p>`:""}
+        ${ratings?`<div class="mt-3">${ratings}</div>`:""}
+        <p class="mt-3 whitespace-pre-wrap text-sm">${escapeHtml(row.comment||"")}</p>
+        <div class="mt-4 grid sm:grid-cols-[180px_1fr_auto] gap-2">
+          <select class="statusInput rounded-lg border px-2 py-2 text-sm"><option value="new" ${row.status==="new"?"selected":""}>รับเรื่องใหม่</option><option value="reviewing" ${row.status==="reviewing"?"selected":""}>กำลังพิจารณา</option><option value="resolved" ${row.status==="resolved"?"selected":""}>ดำเนินการแล้ว</option></select>
+          <input class="noteInput rounded-lg border px-3 py-2 text-sm" maxlength="2000" value="${escapeHtml(row.staff_note||"")}" placeholder="บันทึกภายในสำหรับผู้ดูแล">
+          <button class="saveCase rounded-lg bg-slate-800 px-3 py-2 text-sm font-bold text-white">บันทึก</button>
+        </div></article>`;
+    }).join("");
+    $("inboxList").querySelectorAll(".saveCase").forEach(btn=>btn.addEventListener("click",async()=>{
+      const card=btn.closest("[data-id]"), id=card.dataset.id;
+      const status=card.querySelector(".statusInput").value, staff_note=card.querySelector(".noteInput").value.trim();
+      btn.disabled=true;
+      const {error}=await sb.from("course_feedback_submissions").update({status,staff_note}).eq("id",id);
+      btn.disabled=false;
+      if(error) Swal.fire("บันทึกไม่สำเร็จ",error.message,"error"); else Swal.fire({icon:"success",title:"บันทึกแล้ว",timer:900,showConfirmButton:false});
+    }));
+  }
+  function renderCourseAdmin() {
+    if(!profile||!["admin","teacher"].includes(profile.role)) return;
+    $("courseAdminList").innerHTML=courses.map(c=>`<div class="flex flex-wrap justify-between items-center gap-2 rounded-xl border p-3"><div><strong>${escapeHtml(c.title)}</strong><div class="text-xs text-slate-500">${escapeHtml(c.program)} · ปี ${(c.year_levels||[]).join(", ")}</div></div><button data-archive="${c.id}" class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-700">ปิดรับประเมิน</button></div>`).join("")||'<p class="text-sm text-slate-500">ยังไม่มีรายวิชา</p>';
+    $("courseAdminList").querySelectorAll("[data-archive]").forEach(btn=>btn.addEventListener("click",async()=>{
+      if(!(await Swal.fire({title:"ปิดรายวิชานี้?",text:"ผู้เรียนจะไม่เห็นวิชาในแบบประเมิน",icon:"warning",showCancelButton:true,confirmButtonText:"ปิดรับประเมิน",cancelButtonText:"ยกเลิก"})).isConfirmed)return;
+      const {error}=await sb.from("course_feedback_courses").update({is_active:false}).eq("id",btn.dataset.archive);
+      if(error) return Swal.fire("ทำรายการไม่สำเร็จ",error.message,"error");
+      await refreshCourses();
+    }));
+  }
+  async function addCourse(event) {
+    event.preventDefault();
+    if(!profile||!["admin","teacher"].includes(profile.role)) return;
+    const years=[...document.querySelectorAll('input[name="courseYear"]:checked')].map(e=>Number(e.value));
+    if(!years.length) return Swal.fire("เลือกชั้นปี","","warning");
+    const {error}=await sb.from("course_feedback_courses").insert({title:$("newCourseName").value.trim(),program:$("newProgramName").value.trim(),year_levels:years,created_by:currentUser.id});
+    if(error) return Swal.fire("เพิ่มรายวิชาไม่สำเร็จ",error.message,"error");
+    $("courseForm").reset(); $("newProgramName").value="พยาบาลศาสตรบัณฑิต";
+    document.querySelector('input[name="courseYear"][value="4"]').checked=true;
+    await refreshCourses(); Swal.fire({icon:"success",title:"เพิ่มรายวิชาแล้ว",timer:1000,showConfirmButton:false});
+  }
+  document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>showKind(b.dataset.kind)));
+  document.querySelectorAll("#staffTabs [data-tab]").forEach(b=>b.addEventListener("click",()=>{showView(b.dataset.tab);if(b.dataset.tab==="inbox")loadInbox();}));
+  $("courseSelect").addEventListener("change",updateYears);
+  $("sendOtpBtn").addEventListener("click",sendLink);
+  $("verifyOtpBtn").addEventListener("click",verifyCode);
+  $("signOutBtn").addEventListener("click",()=>sb.auth.signOut());
+  $("submissionForm").addEventListener("submit",submitForm);
+  $("courseForm").addEventListener("submit",addCourse);
+  $("refreshInboxBtn").addEventListener("click",loadInbox);
+  document.querySelectorAll('input[name="identityMode"]').forEach(r=>r.addEventListener("change",()=>{
+    const confidential=document.querySelector('input[name="identityMode"]:checked').value==="confidential";
+    $("consentRow").classList.toggle("hidden",!confidential); $("consentCheck").required=confidential;
+  }));
+  if(!hasConfig) setMessage("ยังไม่ได้ตั้งค่า Supabase ในหน้านี้",true);
+  else sb.auth.getSession().then(({data})=>loadSession(data.session));
+  if(hasConfig) sb.auth.onAuthStateChange((_event,session)=>loadSession(session));
+})();
+</script>
+</body>
+</html>
