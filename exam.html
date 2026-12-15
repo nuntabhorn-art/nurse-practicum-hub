@@ -391,9 +391,18 @@
             <h3 class="text-sm sm:text-base font-black text-slate-900">👩‍🏫 ประวัติและผลคะแนนนักศึกษารายคน (เฉพาะอาจารย์ผู้ดูแล)</h3>
             <p class="text-[11px] text-slate-500 font-medium">ดูได้ว่านักศึกษาคนใดเข้าทำข้อสอบ ช่วงเวลาใด รายวิชา/ชุดใด ได้คะแนนเท่าไร และส่งออกเป็น CSV เพื่อเปิดใน Google Sheets ได้ทันที</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button onclick="exportStudentLogsCsv()" class="clay-pill px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-black shadow-sm">
               📥 Export CSV (Google Sheets / Excel)
+            </button>
+            <button onclick="clearMyTestLogs()" class="clay-pill px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-black">
+              🧹 ลบข้อมูลทดสอบของฉัน
+            </button>
+            <button onclick="resetMyLocalStats()" class="clay-pill px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-black">
+              🔄 รีเซ็ตสถิติเครื่องฉัน
+            </button>
+            <button onclick="clearAllExamLogs()" class="clay-pill px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-black">
+              🗑️ ล้างประวัติทั้งหมด
             </button>
           </div>
         </div>
@@ -412,6 +421,7 @@
                 <th class="p-2.5 border-b">รายวิชา / ชุด</th>
                 <th class="p-2.5 border-b">ผลคะแนน</th>
                 <th class="p-2.5 border-b">เวลาที่ใช้</th>
+                <th class="p-2.5 border-b text-center">จัดการ</th>
               </tr>
             </thead>
             <tbody id="adminLogsTbody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -1340,16 +1350,30 @@
         box.innerHTML = `<div class="p-4 text-center text-xs text-slate-400 font-bold">ยังไม่มีรีวิว — เป็นคนแรกที่ให้ดาวข้อสอบเสมือนได้เลย!</div>`;
         return;
       }
-      box.innerHTML = reviews.slice(0, 15).map(r => `
+      box.innerHTML = reviews.slice(0, 15).map((r, idx) => `
         <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1">
           <div class="flex justify-between items-center font-bold">
             <span class="text-indigo-800">${esc(r.subject)}</span>
-            <span class="text-amber-500">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-amber-500">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+              ${session?.isAdmin ? `<button type="button" onclick="deleteReviewAt(${idx})" class="text-[10px] px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-black hover:bg-rose-100">🗑️ ลบ</button>` : ""}
+            </div>
           </div>
           <p class="text-slate-700 font-medium">${esc(r.comment)}</p>
           <div class="text-[10px] text-slate-400">โดย ${esc(r.author)} · ${new Date(r.createdAt).toLocaleString("th-TH")}</div>
         </div>
       `).join("");
+    }
+
+    function deleteReviewAt(idx) {
+      if (!session?.isAdmin) return;
+      let reviews = [];
+      try { reviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "[]"); } catch (e) {}
+      if (!Array.isArray(reviews)) return;
+      reviews.splice(idx, 1);
+      localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+      renderReviews();
+      Swal.fire({ icon: "success", title: "ลบรีวิวแล้ว", timer: 900, showConfirmButton: false });
     }
 
     // ================= 5. TAB SWITCH & ADD QUESTION =================
@@ -1483,7 +1507,7 @@
         return matchQ && matchSub;
       });
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400 font-bold">ยังไม่มีประวัติการทำข้อสอบในตัวกรองนี้</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400 font-bold">ยังไม่มีประวัติการทำข้อสอบในตัวกรองนี้</td></tr>';
         return;
       }
       tbody.innerHTML = filtered.slice(0, 100).map(r => `
@@ -1493,8 +1517,71 @@
           <td class="p-2.5"><div class="font-bold text-indigo-800">${esc(r.subject)}</div><div class="text-[10px] text-slate-500">${esc(r.setName)}</div></td>
           <td class="p-2.5 font-black ${r.accuracyPct >= 60 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}/${r.total} (${r.accuracyPct}%)</td>
           <td class="p-2.5 font-mono text-slate-600">${r.durationSec ? formatHMS(r.durationSec) : '-'}</td>
+          <td class="p-2.5 text-center">
+            <button type="button" onclick="deleteSingleExamLog('${esc(r.timestamp)}', '${esc(r.email)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-black">🗑️ ลบ</button>
+          </td>
         </tr>
       `).join("");
+    }
+
+    async function persistAdminLogs(nextLogs) {
+      cachedAdminLogs = Array.isArray(nextLogs) ? nextLogs : [];
+      localStorage.setItem(LOGS_KEY, JSON.stringify(cachedAdminLogs));
+      try {
+        if (window.NurseSupabase && NurseSupabase.enabled) {
+          const client = await NurseSupabase.init();
+          if (client) {
+            await client.from("system_settings").upsert({
+              key: LOGS_KEY,
+              value: cachedAdminLogs,
+              description: "ประวัติการทำข้อสอบเสมือนของนักศึกษา"
+            }, { onConflict: "key" });
+          }
+        }
+      } catch (e) {}
+      renderAdminLogsTable();
+    }
+
+    async function deleteSingleExamLog(ts, email) {
+      if (!session?.isAdmin) return;
+      const res = await Swal.fire({ icon: "warning", title: "ลบรายการนี้?", showCancelButton: true, confirmButtonText: "ลบ", cancelButtonText: "ยกเลิก", confirmButtonColor: "#dc2626" });
+      if (!res.isConfirmed) return;
+      const next = cachedAdminLogs.filter(r => !(r.timestamp === ts && r.email === email));
+      await persistAdminLogs(next);
+      Swal.fire({ icon: "success", title: "ลบรายการแล้ว", timer: 900, showConfirmButton: false });
+    }
+
+    async function clearMyTestLogs() {
+      if (!session?.isAdmin) return;
+      const res = await Swal.fire({ icon: "warning", title: "ลบประวัติที่อาจารย์ทดลองเล่นทั้งหมด?", text: "ข้อมูลของนักศึกษาคนอื่นจะยังอยู่ครบ", showCancelButton: true, confirmButtonText: "ลบเฉพาะของฉัน", cancelButtonText: "ยกเลิก" });
+      if (!res.isConfirmed) return;
+      const next = cachedAdminLogs.filter(r => r.email !== userEmail);
+      await persistAdminLogs(next);
+      Swal.fire({ icon: "success", title: "ลบข้อมูลทดสอบของอาจารย์แล้ว", timer: 1100, showConfirmButton: false });
+    }
+
+    async function clearAllExamLogs() {
+      if (!session?.isAdmin) return;
+      const res = await Swal.fire({ icon: "warning", title: "ล้างประวัติการทำข้อสอบทั้งหมด?", text: "ประวัติทั้งหมดในตารางจะถูกลบถาวร", showCancelButton: true, confirmButtonText: "ยืนยันล้างทั้งหมด", cancelButtonText: "ยกเลิก", confirmButtonColor: "#dc2626" });
+      if (!res.isConfirmed) return;
+      await persistAdminLogs([]);
+      Swal.fire({ icon: "success", title: "ล้างประวัติทั้งหมดแล้ว", timer: 1100, showConfirmButton: false });
+    }
+
+    async function resetMyLocalStats() {
+      if (!session?.isAdmin) return;
+      const res = await Swal.fire({ icon: "warning", title: "รีเซ็ตสถิติและคะแนนในเครื่องฉัน?", text: "จำนวนครั้ง, ข้อที่ทำ, ความแม่นยำ, Coins/EXP และตั๋วรางวัลในเครื่องนี้จะกลับเป็น 0", showCancelButton: true, confirmButtonText: "รีเซ็ตเลย", cancelButtonText: "ยกเลิก" });
+      if (!res.isConfirmed) return;
+      localStorage.removeItem(PROGRESS_KEY);
+      localStorage.removeItem(USAGE_KEY);
+      localStorage.removeItem(BP_CHECK_KEY);
+      const fresh = readProgress();
+      updateHeroUI(fresh);
+      renderSubjectCards();
+      renderSubjectSets();
+      renderBlueprint();
+      refreshLiveMonitor();
+      Swal.fire({ icon: "success", title: "รีเซ็ตสถิติเรียบร้อยแล้ว", timer: 1100, showConfirmButton: false });
     }
 
     function exportStudentLogsCsv() {
