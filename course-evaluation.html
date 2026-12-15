@@ -286,7 +286,9 @@
     try {
       const {error}=await sb.from("course_feedback_submissions").insert(data);
       if(error) throw error;
-      $("submissionForm").reset(); $("termInput").value=""; showKind("evaluation");
+      $("submissionForm").reset(); $("termInput").value="";
+      document.querySelector('input[name="identityMode"][value="anonymous"]').dispatchEvent(new Event("change"));
+      showKind("evaluation"); updateYears();
       await Swal.fire({icon:"success",title:"ส่งข้อมูลแล้ว",text:"ระบบบันทึกข้อมูลโดยจำกัดสิทธิ์การอ่านไว้สำหรับผู้ดูแลที่ได้รับอนุญาต",confirmButtonText:"ปิด"});
     } catch(e) { Swal.fire("ส่งข้อมูลไม่สำเร็จ",e.message||"กรุณาลองใหม่", "error"); }
     finally { $("submitBtn").disabled=false; $("submitBtn").textContent="ส่งข้อมูลอย่างปลอดภัย"; updateYears(); }
